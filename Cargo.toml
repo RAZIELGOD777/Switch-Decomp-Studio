@@ -1,0 +1,24 @@
+[package]
+name = "switch-decomp-studio"
+version = "1.0.0"
+edition = "2021"
+description = "Nintendo Switch (AArch64) Decompilation & Reverse Engineering Studio powered by Ghidra and Rust"
+
+[dependencies]
+eframe = "0.31.1"
+egui = "0.31.1"
+rfd = "0.15.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.8"
+hex = "0.4.3"
+regex = "1.12.3"
+dirs-next = "1.0.2"
+aes = "0.8"
+xts-mode = "0.5"
+ctr = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
