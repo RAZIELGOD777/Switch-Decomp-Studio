@@ -37,3 +37,7 @@ cargo build --release        # needs Rust; gcc for the Build page; Ghidra for de
 ```
 
 The output is code for studying the game; it is not a playable port.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

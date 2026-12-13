@@ -2,6 +2,7 @@
 name = "switch-decomp-studio"
 version = "1.0.0"
 edition = "2021"
+license = "MIT"
 description = "Nintendo Switch (AArch64) Decompilation & Reverse Engineering Studio powered by Ghidra and Rust"
 
 [dependencies]
