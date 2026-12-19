@@ -6,6 +6,8 @@ license = "MIT"
 description = "Nintendo Switch (AArch64) Decompilation & Reverse Engineering Studio powered by Ghidra and Rust"
 
 [dependencies]
+tempfile = "3.27"
+rustix = { version = "1.1", features = ["fs"] }
 eframe = "0.31.1"
 egui = "0.31.1"
 rfd = "0.15.4"
