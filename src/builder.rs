@@ -44,8 +44,8 @@ pub struct BuildReport {
 }
 
 impl BuildReport {
-    pub fn load(project_dir: &Path) -> Option<BuildReport> {
-        serde_json::from_str(&fs::read_to_string(project_dir.join("build").join("report.json")).ok()?).ok()
+    pub fn load(project_dir: &Path, target:crate::target::Target) -> Option<BuildReport> {
+        serde_json::from_str(&fs::read_to_string(project_dir.join(target.folder()).join("report.json")).ok()?).ok()
     }
 }
 
@@ -115,7 +115,7 @@ pub fn ghidra_h() -> String {
         "typedef uint64_t uint6; typedef int64_t int6; typedef uint64_t uint7; typedef int64_t int7;".into(),
         "typedef __int128 int16; typedef unsigned __int128 uint16;".into(),
         "typedef long double float10; typedef uint16_t wchar16; typedef uint32_t wchar32;".into(),
-        "typedef uint64_t code(); typedef void *pointer; typedef uint64_t pointer64;".into(),
+        "#if defined(__cplusplus) || defined(SWITCH_C2RUST)\ntypedef uint64_t code(...);\n#else\ntypedef uint64_t code();\n#endif\ntypedef void *pointer; typedef uint64_t pointer64;".into(),
         "void halt_baddata(void); void halt_unimplemented(void);".into(),
         String::new(),
     ];
@@ -174,11 +174,11 @@ fn own_types(types_h: &str) -> String {
     types_h.lines().filter(|l| !basic.is_match(l.trim())).collect::<Vec<_>>().join("\n") + "\n"
 }
 
-fn compiles(cc: &str, dir: &Path, header: &str) -> Result<(), String> {
+fn compiles(cc: &str, dir: &Path, header: &str, cpp:bool) -> Result<(), String> {
     let probe = dir.join("probe.c");
     fs::write(&probe, format!("#include \"{}\"\nint dummy_probe;\n", header)).map_err(|e| e.to_string())?;
     let out = Command::new(cc)
-        .args(["-std=gnu17", "-w", "-fsyntax-only", "-I"])
+        .args(if cpp {["-x","c++","-std=gnu++17","-w","-fsyntax-only","-I"]}else{["-x","c","-std=gnu17","-w","-fsyntax-only","-I"]})
         .arg(dir)
         .arg(&probe)
         .output()
@@ -266,11 +266,12 @@ fn loose_prototype(sig: &str) -> String {
     }
 }
 
-pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool>) -> Result<BuildReport, String> {
+pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool>) -> Result<BuildReport, String> {
     let t0 = std::time::Instant::now();
     let log = |m: String| {
         let _ = tx.send(BuildEvent::Log(m));
     };
+    target.check()?;
     let cc = find_compiler().ok_or("No C compiler found: install gcc or clang (sudo pacman -S gcc)")?;
     let export = project_dir.join("export");
     let funcs: Vec<Func> = serde_json::from_str(
@@ -285,7 +286,7 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
         log("This project was decompiled before the Build feature: globals are guessed. Decompile it again for a better build.".into());
     }
 
-    let build = project_dir.join("build");
+    let build = project_dir.join(target.folder());
     let inc = build.join("include");
     let obj = build.join("obj");
     let errs = build.join("errors");
@@ -301,7 +302,7 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     if let Ok(t) = fs::read_to_string(export.join("types.h")) {
         if !t.starts_with("/* the data types could not") {
             fs::write(inc.join("types.h"), format!("#pragma once\n#include \"ghidra.h\"\n{}", own_types(&t))).map_err(|e| e.to_string())?;
-            match compiles(&cc, &inc, "types.h") {
+            match compiles(&cc, &inc, "types.h",false) {
                 Ok(()) => with_types = true,
                 Err(e) => log(format!("The program's data types do not compile as a whole, so they are left out:\n{}", e)),
             }
@@ -309,6 +310,9 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     }
 
     let units: Vec<&Func> = funcs.iter().filter(|f| f.decompiled && !f.c_file.is_empty()).collect();
+    if units.iter().any(|u| [&u.c_file,&u.name].iter().any(|v|Path::new(v).file_name().and_then(|s|s.to_str())!=Some(v.as_str()))) {
+        return Err("Invalid file name in functions.json".into());
+    }
     let not_decompiled = funcs.len() - units.len();
     let ident = Regex::new(r"^[A-Za-z_]\w*$").unwrap();
     let fnames: HashSet<String> = funcs.iter().map(|f| f.name.clone()).filter(|n| ident.is_match(n)).collect();
@@ -390,32 +394,58 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
             own_sig.insert(units[*i].name.clone(), sig);
         }
     }
+    let assign=Regex::new(r"(?m)^\s*(\w+) = (FUN_[0-9a-fA-F]+)\(").unwrap();
+    let mut vectors = HashSet::new();
+    let mut scalar = HashSet::new();
+    for (_,text) in &texts {
+        for cap in assign.captures_iter(text) {
+            if text.contains(&format!("undefined1 {} [16];",&cap[1])) && text.contains(&format!("return {};",&cap[1])) {
+                vectors.insert(cap[2].to_string());
+            } else {scalar.insert(cap[2].to_string());}
+        }
+    }
+    vectors.retain(|n|!scalar.contains(n) && !own_sig.contains_key(n));
     let mut seen = HashSet::new();
+    let mut decls = std::collections::HashMap::new();
     for f in &funcs {
         if !ident.is_match(&f.name) || !seen.insert(f.name.clone()) {
             continue;
         }
         let sig = own_sig.get(&f.name).cloned().unwrap_or_else(|| f.decomp_sig.clone());
-        if sig.is_empty() || !sig.contains(&f.name) {
-            h.push(format!("undefined8 {}();", f.name));
+        let prototype = if vectors.contains(&f.name) {
+            let params=if target==crate::target::Target::C {""}else{"..."};
+            format!("undefined16 {}({params});",f.name)
+        } else if target != crate::target::Target::C && !own_sig.contains_key(&f.name) {
+            format!("undefined8 {}(...);",f.name)
+        } else if sig.is_empty() || !sig.contains(&f.name) {
+            format!("undefined8 {}();", f.name)
+        } else if target == crate::target::Target::C {
+            format!("{};", loose_prototype(sig.trim_end_matches(';')))
         } else {
-            h.push(format!("{};", loose_prototype(sig.trim_end_matches(';'))));
-        }
+            format!("{};",sig.trim_end_matches(';'))
+        };
+        decls.insert(f.name.clone(),prototype);
     }
     for n in &externals {
         if !seen.contains(n) {
-            h.push(format!("undefined8 {}();", n));
+            let params=if target==crate::target::Target::C {""}else{"..."};
+            decls.insert(n.clone(),format!("undefined8 {n}({params});"));
         }
+    }
+    if target!=crate::target::Target::Rust {
+        let mut values:Vec<_>=decls.values().cloned().collect();
+        values.sort();
+        h.extend(values);
     }
     let _ = &funcs.iter().map(|f| &f.signature).count();
     fs::write(inc.join("game.h"), h.join("\n") + "\n").map_err(|e| e.to_string())?;
-    if let Err(e) = compiles(&cc, &inc, "game.h") {
+    if let Err(e) = compiles(&cc, &inc, "game.h",target==crate::target::Target::Cpp) {
         return Err(format!("The generated game.h does not compile, so nothing can be built:\n{}", e));
     }
     log(format!(
         "Compiling {} functions with {} ({} globals declared{}) …",
         units.len(),
-        cc,
+        target.label(),
         gl.len(),
         if with_types { ", the program's data types included" } else { "" }
     ));
@@ -425,9 +455,40 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     let _ = fs::remove_dir_all(&src);
     fs::create_dir_all(&src).map_err(|e| e.to_string())?;
     let declared: HashSet<String> = gl.keys().cloned().collect();
+    // A function returning a 16-byte register pair cannot return a C array.
+    // Only promote temporaries whose complete value is returned, with no indexed accesses.
+    let pair = Regex::new(r"undefined1\s+(\w+)\s*\[16\];").unwrap();
+    let pair_call = Regex::new(r"(?m)^\s*(\w+) = (FUN_[a-fA-F0-9]+)\(").unwrap();
+    let scoped_table = Regex::new(r"\bswitchD_[0-9a-fA-F]+::(switchdataD_[0-9a-fA-F]+)").unwrap();
+    let tokens=Regex::new(r"[A-Za-z_]\w*").unwrap();
     let jobs: Vec<(String, String, String)> = texts
         .iter()
-        .map(|(i, t)| (units[*i].name.clone(), units[*i].c_file.clone(), fix_function(t, &declared)))
+         .map(|(i,t)|{
+            let mut code=scoped_table.replace_all(&fix_function(t,&declared),"$1").into_owned();
+            if code.trim_start().starts_with("undefined16") {
+                let pairs:BTreeSet<String>=pair.captures_iter(&code).filter(|c|{
+                    code.contains(&format!("return {};", &c[1])) &&
+                    !code.contains(&format!("{}[", &c[1]))
+                }).map(|c|c[1].to_string()).collect();
+                let calls:Vec<_>=pair_call.captures_iter(&code).filter(|c|pairs.contains(&c[1])).map(|c| c[2].to_owned()).collect();
+                if calls.iter().all(|callee| vectors.contains(callee)) {
+                    code=pair.replace_all(&code,|c:&regex::Captures|if pairs.contains(&c[1]){format!("undefined16 {};",&c[1])}else{c[0].to_string()}).into_owned();
+                }
+            }
+            // Verified against the matching AArch64 disassembly. x0 holds the allocation
+            // result across mov x20,x0 until the constructor is called.
+            if units[*i].name=="FUN_710002d520" && fs::read_to_string(export.join("disasm/710002d520.asm")).is_ok_and(|s|
+                s.contains("0x710002d69c:  mov        x20,x0")&&s.contains("0x710002d6a0:  bl         0x710002dd0c")){
+                code=code.replace("uVar10 = thunk_FUN_7100f69ffc(*DAT_71029993c8);\n  FUN_710002dd0c();","uVar10 = thunk_FUN_7100f69ffc(*DAT_71029993c8);\n  FUN_710002dd0c((long *)uVar10);");
+            }
+            if code.contains("auStack_") { code = adapt_stack_calls(&code, &decls); }
+            if target==crate::target::Target::Rust {
+                let used:BTreeSet<_>=tokens.find_iter(&code).filter_map(|word|decls.get(word.as_str())).collect();
+                let header=used.into_iter().map(String::as_str).collect::<Vec<_>>().join("\n");
+                code=format!("{header}\n{code}");
+            }
+            (units[*i].name.clone(),units[*i].c_file.clone(),code)
+        })
         .collect();
     let total = jobs.len();
     let next = Arc::new(AtomicUsize::new(0));
@@ -435,6 +496,7 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     let failed: Arc<Mutex<Vec<BuildFailure>>> = Arc::new(Mutex::new(Vec::new()));
     let jobs = Arc::new(jobs);
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4);
+    let threads=threads.min(12);
     let mut hs = Vec::new();
     for _ in 0..threads {
         let (jobs, next, done, failed, cancel, tx) = (jobs.clone(), next.clone(), done.clone(), failed.clone(), cancel.clone(), tx.clone());
@@ -449,23 +511,7 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
             }
             let (name, c_file, code) = &jobs[i];
             let stem = c_file.trim_end_matches(".c");
-            let cpath = src.join(format!("{}.c", stem));
-            let _ = fs::write(&cpath, format!("#include \"game.h\"\n\n{}", code));
-            let out = Command::new(&cc)
-                // Ghidra's C converts freely between integers and pointers: allowed, as C was before GCC 14
-                .args(["-std=gnu17", "-w", "-O0", "-fno-builtin", "-Wno-error=int-conversion",
-                       "-Wno-error=incompatible-pointer-types", "-Wno-error=implicit-function-declaration",
-                       "-Wno-error=return-mismatch", "-Wno-error=implicit-int", "-c", "-I"])
-                .arg(&inc)
-                .arg(&cpath)
-                .arg("-o")
-                .arg(obj.join(format!("{}.o", stem)))
-                .output();
-            let err = match out {
-                Ok(o) if o.status.success() => None,
-                Ok(o) => Some(String::from_utf8_lossy(&o.stderr).to_string()),
-                Err(e) => Some(e.to_string()),
-            };
+            let err = target.compile(&cc,&src,&inc,&obj,stem,code).err();
             if let Some(e) = err {
                 let _ = fs::write(errs.join(format!("{}.txt", name)), &e);
                 let first = e.lines().find(|l| l.contains("error")).unwrap_or("").to_string();
@@ -479,7 +525,7 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
         }));
     }
     for h in hs {
-        let _ = h.join();
+        h.join().map_err(|_|"Compiler worker failed")?;
     }
     if cancel.load(Ordering::Relaxed) {
         return Err("Build cancelled".into());
@@ -493,20 +539,13 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     let _ = fs::remove_file(&lib);
     let objs: Vec<PathBuf> = fs::read_dir(&obj).into_iter().flatten().flatten().map(|e| e.path()).collect();
     if !objs.is_empty() {
-        let mut ar = Command::new("ar");
-        ar.arg("rcs").arg(&lib);
         for chunk in objs.chunks(2000) {
-            let mut c = Command::new("ar");
-            c.arg("rcs").arg(&lib).args(chunk);
-            if let Err(e) = c.output() {
-                log(format!("ar: {}", e));
-                break;
-            }
+            let out = Command::new("ar").arg("rcs").arg(&lib).args(chunk).output().map_err(|e|e.to_string())?;
+            if !out.status.success(){return Err(String::from_utf8_lossy(&out.stderr).into_owned());}
         }
-        let _ = ar;
     }
     let report = BuildReport {
-        compiler: cc,
+        compiler: match target {crate::target::Target::C=>cc,crate::target::Target::Cpp=>"g++ (C++17)".into(),crate::target::Target::Rust=>"C2Rust + rustc".into()},
         total,
         ok,
         failed,
@@ -532,4 +571,75 @@ pub fn build(project_dir: &Path, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool
     let _ = fs::write(build.join("report.txt"), txt);
     let _ = fs::write(build.join("report.json"), serde_json::to_string_pretty(&report).unwrap_or_default());
     Ok(report)
+}
+
+// Ghidra sometimes models a stack object as bytes at the caller and as a
+// typed pointer in the callee. Limit repairs to simple calls with bare stack array arguments.
+fn adapt_stack_calls(code: &str, decls: &std::collections::HashMap<String, String>) -> String {
+    use std::sync::LazyLock;
+    static STACK: LazyLock<Regex> = LazyLock::new(|| Regex::new(
+        r"(?m)^([ \t]*)undefined1[ \t]+(auStack_[0-9a-fA-F]+)[ \t]*\[([0-9]+)\];"
+    ).unwrap());
+    static CALL: LazyLock<Regex> = LazyLock::new(|| Regex::new(
+        r#"(?s)/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(FUN_[0-9a-fA-F]+)\(([a-zA-Z0-9_, \t]+)\)"#
+    ).unwrap());
+    static POINTER: LazyLock<Regex> = LazyLock::new(|| Regex::new(
+        r"^(undefined[1248]|int|uint|float|double|long|ulong)\s*\*\s*param_[0-9]+$"
+    ).unwrap());
+    let arrays: BTreeMap<_,_> = STACK.captures_iter(code)
+        .map(|c| (c[2].to_string(), c[3].parse::<usize>().unwrap_or(0))).collect();
+    if arrays.is_empty() { return code.into(); }
+    let mut aligned = HashSet::new();
+    let result = CALL.replace_all(code, |c: &regex::Captures| {
+        let original = || c[0].to_owned();
+        let Some(name) = c.get(1).map(|m| m.as_str()) else { return original() };
+        let Some(sig) = decls.get(name) else { return original() };
+        let Some(params) = sig.split_once('(').and_then(|(_,p)| p.strip_suffix(");")) else { return original() };
+        let mut args: Vec<_> = c[2].split(',').map(|a| a.trim().to_owned()).collect();
+        // A bare array expression has no side effects. Keep expressions and
+        // unknown signatures intact for review in the compiler report.
+        if params == "void" && args.len() == 1 && arrays.contains_key(&args[0]) {
+            return format!("{name}()");
+        }
+        if params.split(',').count() != args.len() { return original(); }
+        let mut changed = false;
+        for (arg, param) in args.iter_mut().zip(params.split(',')) {
+            let Some(&size) = arrays.get(arg) else { continue };
+            let Some(cap) = POINTER.captures(param.trim()) else { continue };
+            let ty = &cap[1];
+            let required = match ty {
+                "undefined1" => continue,
+                "undefined2" => 2,
+                "undefined4" | "int" | "uint" | "float" => 4,
+                _ => 8,
+            };
+            if size < required { continue; }
+            aligned.insert(arg.clone());
+            *arg = format!("({ty} *){arg}");
+            changed = true;
+        }
+        if changed { format!("{name}({})", args.join(", ")) } else { original() }
+    });
+    STACK.replace_all(&result, |c: &regex::Captures| {
+        if aligned.contains(&c[2]) {
+            format!("{}undefined1 {}[{}] __attribute__((aligned(8)));", &c[1], &c[2], &c[3])
+        } else { c[0].to_owned() }
+    }).into_owned()
+}
+
+#[test]
+fn stack_arguments_follow_the_known_signature() {
+    let decls = std::collections::HashMap::from([
+        ("FUN_10".into(), "void FUN_10(int *param_1);".into()),
+        ("FUN_20".into(), "void FUN_20(void);".into()),
+    ]);
+    let result = adapt_stack_calls("undefined1 auStack_a [8];\nundefined1 auStack_b [2];\nFUN_10(auStack_a);\nFUN_10(auStack_b);\nFUN_20(auStack_a);\nFUN_20(next());\nFUN_30(auStack_a);\nvalue = FUN_10(auStack_a);\n// FUN_20(auStack_a);", &decls);
+    assert!(result.contains("value = FUN_10((int *)auStack_a);"));
+    assert!(result.contains("// FUN_20(auStack_a);"));
+    assert!(result.contains("FUN_10((int *)auStack_a);"));
+    assert!(result.contains("aligned(8)"));
+    assert!(result.contains("FUN_10(auStack_b);"));
+    assert!(result.contains("FUN_20();"));
+    assert!(result.contains("FUN_20(next());"));
+    assert!(result.contains("FUN_30(auStack_a);"));
 }

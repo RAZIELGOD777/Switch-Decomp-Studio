@@ -1,0 +1,2162 @@
+main offset	size	candidate	evidence
+0x80c	4	ksys::act::Actor::preDelete1_	size pattern
+0x810	32	ksys::act::BaseProc::hasJobType_(ksys::act::JobType)	size pattern
+0x830	156	uking::act::ActorOption::getParentActor	size pattern
+0x8cc	12	Actor::m32	size pattern
+0x8d8	8	Actor::m33	size pattern
+0x8e0	4	Actor::m34n	size pattern
+0x8e4	8	ksys::act::Actor::getGuardableAngle	size pattern
+0x8ec	8	Actor::m39	size pattern
+0x11e5c	216	uking::act::Dragon::checkDerivedRuntimeTypeInfo	size pattern
+0x11f34	92	uking::act::Dragon::getRuntimeTypeInfo	size pattern
+0x11f90	8	uking::act::Dragon::hasCustomBoundingSphere	size pattern
+0x11f98	36	uking::act::Dragon::getBoundingSphere	size pattern
+0x11fbc	24	uking::act::Enemy::requestNoticeUIState	size pattern
+0x1b364	4	uking::act::MapDynamicPassive::postSensorCalc	size pattern
+0x1b368	4	uking::act::MapDynamicPassive::preCalcBegin	size pattern
+0x225a0	8	uking::act::NPC::getContactCollector	size pattern
+0x225a8	8	uking::act::NPC::getDamageMgr	size pattern
+0x2d970	204	uking::act::GiantEnemyLegsIk::InitArg::checkDerivedRuntimeTypeInfo	size pattern
+0x2da98	140	uking::act::GiantEnemyLegsIk::InitArg::RuntimeTypeInfo::isDerived	size pattern
+0x3fd0c	204	uking::act::GuardianLegPart::checkDerivedRuntimeTypeInfo_thunk10	size pattern
+0x54218	216	uking::action::AnimalElectricParalysis::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x542f0	92	uking::action::AnimalElectricParalysis::getRuntimeTypeInfo() const	size pattern
+0x5434c	140	sead::RuntimeTypeInfo::Derive<uking::action::HorseElectricParalysis>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x543d8	52	uking::action::AnimalFollow::ctor	size pattern
+0x5440c	4	uking::action::AnimalFollow::~AnimalFollow()	size pattern
+0x54410	36	uking::action::AnimalFollow::~AnimalFollow()	size pattern
+0x54434	4	uking::action::AnimalFollow::init_(sead::Heap*)	size pattern
+0x81e64	92	uking::action::BattleCloseExplosivesGuardRun::getRuntimeTypeInfo() const	size pattern
+0x81ec0	48	uking::action::BattleCloseGuardRun::BattleCloseGuardRun(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x81ef0	4	uking::action::BattleCloseGuardRun::~BattleCloseGuardRun()	size pattern
+0x81ef4	36	uking::action::BattleCloseGuardRun::~BattleCloseGuardRun()	size pattern
+0x81f18	60	uking::action::BattleCloseGuardRun::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x81f54	216	uking::action::BattleCloseGuardRun::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x8202c	92	uking::action::BattleCloseGuardRun::getRuntimeTypeInfo() const	size pattern
+0x849d0	48	uking::action::BattleCloseMoveAction::BattleCloseMoveAction(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x84a00	4	uking::action::BattleCloseMoveAction::init_(sead::Heap*)	size pattern
+0x84a04	4	uking::action::BattleCloseMoveAction::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x84a08	4	uking::action::BattleCloseMoveAction::calc_()	size pattern
+0x84a0c	4	uking::action::BattleCloseMoveAction::leave_()	size pattern
+0x84a10	36	uking::action::BattleCloseMoveAction::getNearbyActor	size pattern
+0x84a34	60	uking::action::BattleCloseMoveAction::isIgnoredNearbyActor	size pattern
+0x84a70	132	uking::action::BattleCloseMoveAction::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x84af4	92	uking::action::BattleCloseMoveAction::getRuntimeTypeInfo() const	size pattern
+0x84b50	36	uking::action::BattleCloseMoveAction::~BattleCloseMoveAction()	size pattern
+0x84b74	48	uking::action::BattleCloseSlippedMoveBase::ctor	size pattern
+0x84ba4	4	uking::action::BattleCloseSlippedMoveBase::~BattleCloseSlippedMoveBase()	size pattern
+0x84ba8	36	uking::action::BattleCloseSlippedMoveBase::~BattleCloseSlippedMoveBase()	size pattern
+0x84bcc	4	uking::action::BattleCloseSlippedMoveBase::init_(sead::Heap*)	size pattern
+0x8501c	140	sead::RuntimeTypeInfo::Derive<uking::action::BattleCloseSlippedMoveBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x850a8	48	uking::action::BattleCloseWalk::BattleCloseWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x850d8	4	uking::action::BattleCloseWalk::init_(sead::Heap*)	size pattern
+0x850dc	60	uking::action::BattleCloseWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x85118	4	uking::action::BattleCloseWalk::calc_()	size pattern
+0x8511c	4	uking::action::BattleCloseWalk::leave_()	size pattern
+0x9a8f8	4	uking::action::CallOvserveActorTag::calc_()	size pattern
+0x9a8fc	4	uking::action::CallOvserveActorTag::leave_()	size pattern
+0x9a900	204	uking::action::CallOvserveActorTag::observeActor	size pattern
+0x9a9cc	8	uking::action::CallOvserveActorTag::observeActor_thunk20	size pattern
+0x9a9d4	216	uking::action::CallOvserveActorTag::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xb3a44	216	uking::action::DisappearAndEscapeBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xba6bc	132	uking::action::DragonReleaseGrudgeForDemo::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xba740	92	uking::action::DragonReleaseGrudgeForDemo::getRuntimeTypeInfo() const	size pattern
+0xba79c	140	sead::RuntimeTypeInfo::Derive<uking::action::DragonPlayASForDemo>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xba828	52	uking::action::DRCAppNoUseTag::DRCAppNoUseTag(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0xba85c	4	uking::action::DRCAppNoUseTag::~DRCAppNoUseTag()	size pattern
+0xcb904	64	uking::action::MessageSenderFortressChatTurn::dtor	size pattern
+0xcb944	96	uking::action::EnemyFortressChatTurn::~EnemyFortressChatTurn()	size pattern
+0xcb9a4	124	uking::action::EnemyFortressChatTurn::init_(sead::Heap*)	size pattern
+0xcba20	4	uking::action::EnemyFortressChatTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0xd583c	300	uking::action::EquipHornUseBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xd5968	92	uking::action::EquipHornUseBase::getRuntimeTypeInfo() const	size pattern
+0xf2678	4	uking::action::FlyingBalloonObserverTag::leave_()	size pattern
+0xf267c	56	uking::action::FlyingBalloonObserverTag::isObserveTarget	size pattern
+0xf26b4	216	uking::action::FlyingBalloonObserverTag::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xf278c	92	uking::action::FlyingBalloonObserverTag::getRuntimeTypeInfo() const	size pattern
+0xf27e8	64	uking::action::FlyingBirdDie::ctor	size pattern
+0xf2828	4	uking::action::FlyingBirdDie::~FlyingBirdDie()	size pattern
+0xf282c	36	uking::action::FlyingBirdDie::~FlyingBirdDie()	size pattern
+0xf2850	4	uking::action::FlyingBirdDie::init_(sead::Heap*)	size pattern
+0xf3244	132	uking::action::FlyingCharacterBlownOffDie::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xf32c8	92	uking::action::FlyingCharacterBlownOffDie::getRuntimeTypeInfo() const	size pattern
+0xf3324	140	sead::RuntimeTypeInfo::Derive<uking::action::FlyingCharacterBlownOff>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xf33b0	48	uking::action::FlyingCharacterDamage::FlyingCharacterDamage(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0xf33e0	4	uking::action::FlyingCharacterDamage::init_(sead::Heap*)	size pattern
+0xf33e4	4	uking::action::FlyingCharacterDamage::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0xf33e8	4	uking::action::FlyingCharacterDamage::calc_()	size pattern
+0xf33ec	4	uking::action::FlyingCharacterDamage::leave_()	size pattern
+0xf33f0	4	uking::action::FlyingCharacterDamage::loadParams_()	size pattern
+0xf33f4	132	uking::action::FlyingCharacterDamage::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xf3478	92	uking::action::FlyingCharacterDamage::getRuntimeTypeInfo() const	size pattern
+0xf34d4	36	uking::action::FlyingCharacterDamage::~FlyingCharacterDamage()	size pattern
+0xf3554	4	uking::action::FlyingCharacterDie::leave_()	size pattern
+0xf3558	4	uking::action::FlyingCharacterDie::loadParams_()	size pattern
+0xf355c	132	uking::action::FlyingCharacterDie::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xf35e0	92	uking::action::FlyingCharacterDie::getRuntimeTypeInfo() const	size pattern
+0xf363c	36	uking::action::FlyingCharacterDie::~FlyingCharacterDie()	size pattern
+0xf3660	48	uking::action::FlyingCharacterFreeFall::ctor	size pattern
+0xf3690	4	uking::action::FlyingCharacterFreeFall::~FlyingCharacterFreeFall()	size pattern
+0xfe59c	8	uking::action::ForkAlwaysTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xfe5a4	92	uking::action::ForkAlwaysTurn::getRuntimeTypeInfo() const	size pattern
+0xfe600	52	uking::action::ForkAlwaysTurnUDLimit::ctor	size pattern
+0xfe634	4	uking::action::ForkAlwaysTurnUDLimit::~ForkAlwaysTurnUDLimit()	size pattern
+0x11dbe4	8	uking::action::ForkMoveDistanceCheckByDistance::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x11dbec	92	uking::action::ForkMoveDistanceCheckByDistance::getRuntimeTypeInfo() const	size pattern
+0x11dc48	8	uking::action::ForkMoveDistanceCheckByDistance::getDistanceThreshold	size pattern
+0x11dc50	52	uking::action::ForkMoveDistanceCheckByMapUnit::ctor	size pattern
+0x11dc84	4	uking::action::ForkMoveDistanceCheckByMapUnit::~ForkMoveDistanceCheckByMapUnit()	size pattern
+0x11dc88	36	uking::action::ForkMoveDistanceCheckByMapUnit::~ForkMoveDistanceCheckByMapUnit()	size pattern
+0x11dcac	4	uking::action::ForkMoveDistanceCheckByMapUnit::init_(sead::Heap*)	size pattern
+0x11dcb0	4	uking::action::ForkMoveDistanceCheckByMapUnit::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x11dcb4	4	uking::action::ForkMoveDistanceCheckByMapUnit::calc_()	size pattern
+0x11dcb8	4	uking::action::ForkMoveDistanceCheckByMapUnit::leave_()	size pattern
+0x11dcbc	84	uking::action::ForkMoveDistanceCheckByMapUnit::loadParams_()	size pattern
+0x11dd10	132	uking::action::ForkMoveDistanceCheckByMapUnit::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x11dd94	92	uking::action::ForkMoveDistanceCheckByMapUnit::getRuntimeTypeInfo() const	size pattern
+0x11f380	76	uking::action::ForkNoSlowTimer::getTimerRate	size pattern
+0x11f3cc	216	uking::action::ForkNoSlowTimer::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x11f4a4	92	uking::action::ForkNoSlowTimer::getRuntimeTypeInfo() const	size pattern
+0x11f500	52	uking::action::ForkNoWeaponAttack::ctor	size pattern
+0x11f9d4	52	uking::action::ForkNoWeaponAttackAllTimeMinSet::ctor	size pattern
+0x11fa08	4	uking::action::ForkNoWeaponAttackAllTimeMinSet::~ForkNoWeaponAttackAllTimeMinSet()	size pattern
+0x12824c	132	uking::action::ForkStop::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1295ec	36	uking::action::ForkTimerBase::~ForkTimerBase()	size pattern
+0x129610	4	uking::action::ForkTimerBase::init_(sead::Heap*)	size pattern
+0x129614	84	uking::action::ForkTimerBase::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x129668	104	uking::action::ForkTimerBase::calc_()	size pattern
+0x1296d0	4	uking::action::ForkTimerBase::leave_()	size pattern
+0x1296d4	4	uking::action::ForkTimerBase::loadParams_()	size pattern
+0x1296d8	8	uking::action::ForkTimerBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1296e0	92	uking::action::ForkTimerBase::getRuntimeTypeInfo() const	size pattern
+0x12973c	8	uking::action::ForkTimerBase::getInitialTimer	size pattern
+0x129744	52	uking::action::ForkTimerForceResetCondition::ctor	size pattern
+0x129778	4	uking::action::ForkTimerForceResetCondition::~ForkTimerForceResetCondition()	size pattern
+0x12977c	36	uking::action::ForkTimerForceResetCondition::~ForkTimerForceResetCondition()	size pattern
+0x1297a0	4	uking::action::ForkTimerForceResetCondition::init_(sead::Heap*)	size pattern
+0x1297a4	4	uking::action::ForkTimerForceResetCondition::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1297a8	208	uking::action::ForkTimerForceResetCondition::calc_()	size pattern
+0x129878	4	uking::action::ForkTimerForceResetCondition::leave_()	size pattern
+0x12987c	84	uking::action::ForkTimerForceResetCondition::loadParams_()	size pattern
+0x1298d0	216	uking::action::ForkTimerForceResetCondition::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1299a8	92	uking::action::ForkTimerForceResetCondition::getRuntimeTypeInfo() const	size pattern
+0x129a04	64	uking::action::ForkTrgEmitChmFieldBase::ctor	size pattern
+0x129a44	4	uking::action::ForkTrgEmitChmFieldBase::~ForkTrgEmitChmFieldBase()	size pattern
+0x129a48	36	uking::action::ForkTrgEmitChmFieldBase::~ForkTrgEmitChmFieldBase()	size pattern
+0x129a6c	4	uking::action::ForkTrgEmitChmFieldBase::init_(sead::Heap*)	size pattern
+0x129a70	48	uking::action::ForkTrgEmitChmFieldBase::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x129aa0	136	uking::action::ForkTrgEmitChmFieldBase::calc_()	size pattern
+0x129b28	4	uking::action::ForkTrgEmitChmFieldBase::leave_()	size pattern
+0x129b2c	84	uking::action::ForkTrgEmitChmFieldBase::loadParams_()	size pattern
+0x129b80	160	uking::action::ForkTrgEmitChmFieldBase::shouldEmit	size pattern
+0x129c20	8	uking::action::ForkTrgEmitChmFieldBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x129c28	92	uking::action::ForkTrgEmitChmFieldBase::getRuntimeTypeInfo() const	size pattern
+0x129c84	48	uking::action::ForkTurnASHold::ForkTurnASHold(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x129cb4	4	uking::action::ForkTurnASHold::~ForkTurnASHold()	size pattern
+0x129cb8	36	uking::action::ForkTurnASHold::~ForkTurnASHold()	size pattern
+0x129cdc	72	uking::action::ForkTurnASHold::calc_()	size pattern
+0x129d24	24	uking::action::ForkTurnASHold::isRotationApplied	size pattern
+0x129d3c	132	uking::action::ForkTurnASHold::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x129dc0	92	uking::action::ForkTurnASHold::getRuntimeTypeInfo() const	size pattern
+0x12f678	320	uking::action::FreeMoveToNearGround::initMove	size pattern
+0x12f7b8	292	uking::action::FreeMoveToNearGround::updateMoveSpeed	size pattern
+0x12f8dc	132	uking::action::FreeMoveToNearGround::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x136d54	4	uking::action::GanonBeamMove::calc_()	size pattern
+0x147cc4	4	uking::action::GiantArmorBurned::calc_()	size pattern
+0x147cc8	4	uking::action::GiantArmorBurned::leave_()	size pattern
+0x147ccc	4	uking::action::GiantArmorBurned::loadParams_()	size pattern
+0x147cd0	216	uking::action::GiantArmorBurned::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x147da8	92	uking::action::GiantArmorBurned::getRuntimeTypeInfo() const	size pattern
+0x147e04	160	uking::action::GiantArmorBurned::isArmorEffectActive	size pattern
+0x147ea4	140	sead::RuntimeTypeInfo::Derive<uking::action::GiantArmorAction>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x147f30	56	uking::action::GiantArmorElectric::ctor	size pattern
+0x147f68	4	uking::action::GiantArmorElectric::~GiantArmorElectric()	size pattern
+0x147f6c	36	uking::action::GiantArmorElectric::~GiantArmorElectric()	size pattern
+0x147f90	4	uking::action::GiantArmorElectric::init_(sead::Heap*)	size pattern
+0x147f94	48	uking::action::GiantArmorElectric::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x147fc4	52	uking::action::GiantArmorElectric::calc_()	size pattern
+0x147ff8	4	uking::action::GiantArmorElectric::leave_()	size pattern
+0x147ffc	84	uking::action::GiantArmorElectric::loadParams_()	size pattern
+0x148050	216	uking::action::GiantArmorElectric::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x148128	92	uking::action::GiantArmorElectric::getRuntimeTypeInfo() const	size pattern
+0x148184	160	uking::action::GiantArmorElectric::isArmorEffectActive	size pattern
+0x148828	92	uking::action::GiantBattleCloseMove::getRuntimeTypeInfo() const	size pattern
+0x148884	140	sead::RuntimeTypeInfo::Derive<uking::action::GiantBattleCloseAction>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x148910	52	uking::action::GiantBattleCloseAction::GiantBattleCloseAction(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x148944	4	uking::action::GiantBattleCloseAction::~GiantBattleCloseAction()	size pattern
+0x148948	36	uking::action::GiantBattleCloseAction::~GiantBattleCloseAction()	size pattern
+0x14896c	4	uking::action::GiantBattleCloseAction::init_(sead::Heap*)	size pattern
+0x148970	4	uking::action::GiantBattleCloseAction::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x148974	4	uking::action::GiantBattleCloseAction::calc_()	size pattern
+0x148978	4	uking::action::GiantBattleCloseAction::leave_()	size pattern
+0x14897c	84	uking::action::GiantBattleCloseAction::loadParams_()	size pattern
+0x1489d0	216	uking::action::GiantBattleCloseAction::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x148aa8	92	uking::action::GiantBattleCloseAction::getRuntimeTypeInfo() const	size pattern
+0x148b04	48	uking::action::GiantBattleCloseWalk::GiantBattleCloseWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x148b34	4	uking::action::GiantBattleCloseWalk::~GiantBattleCloseWalk()	size pattern
+0x148b38	36	uking::action::GiantBattleCloseWalk::~GiantBattleCloseWalk()	size pattern
+0x148b5c	4	uking::action::GiantBattleCloseWalk::init_(sead::Heap*)	size pattern
+0x148b60	60	uking::action::GiantBattleCloseWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x148b9c	4	uking::action::GiantBattleCloseWalk::calc_()	size pattern
+0x14b28c	4	uking::action::GiantEnemyMoveWithVibration::calc_()	size pattern
+0x14b290	4	uking::action::GiantEnemyMoveWithVibration::leave_()	size pattern
+0x14b294	84	uking::action::GiantEnemyMoveWithVibration::loadParams_()	size pattern
+0x14b2e8	132	uking::action::GiantEnemyMoveWithVibration::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14b36c	92	uking::action::GiantEnemyMoveWithVibration::getRuntimeTypeInfo() const	size pattern
+0x14b3c8	48	uking::action::GiantEnemyWalk::GiantEnemyWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x14b3f8	4	uking::action::GiantEnemyWalk::~GiantEnemyWalk()	size pattern
+0x14b3fc	36	uking::action::GiantEnemyWalk::~GiantEnemyWalk()	size pattern
+0x14b420	4	uking::action::GiantEnemyWalk::init_(sead::Heap*)	size pattern
+0x14b424	60	uking::action::GiantEnemyWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x14b460	4	uking::action::GiantEnemyWalk::calc_()	size pattern
+0x14b464	4	uking::action::GiantEnemyWalk::leave_()	size pattern
+0x14b468	4	uking::action::GiantEnemyWalk::loadParams_()	size pattern
+0x14b46c	216	uking::action::GiantEnemyWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14bfd0	28	uking::action::GiantNavMeshWalk::playMoveAS	size pattern
+0x14bfec	216	uking::action::GiantNavMeshWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c0c4	92	uking::action::GiantNavMeshWalk::getRuntimeTypeInfo() const	size pattern
+0x14c120	140	sead::RuntimeTypeInfo::Derive<uking::action::GiantNavMeshMoveWithVibration>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c1ac	56	uking::action::GiantOneHandAttackWithLegTurn::ctor	size pattern
+0x14c1e4	56	uking::action::GiantOneHandAttackWithLegTurn::~GiantOneHandAttackWithLegTurn()	size pattern
+0x14c21c	64	uking::action::GiantOneHandAttackWithLegTurn::~GiantOneHandAttackWithLegTurn()	size pattern
+0x14c25c	4	uking::action::GiantOneHandAttackWithLegTurn::init_(sead::Heap*)	size pattern
+0x14c260	4	uking::action::GiantOneHandAttackWithLegTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x14c264	4	uking::action::GiantOneHandAttackWithLegTurn::calc_()	size pattern
+0x14c268	4	uking::action::GiantOneHandAttackWithLegTurn::leave_()	size pattern
+0x14c26c	40	uking::action::GiantOneHandAttackWithLegTurn::loadParams_()	size pattern
+0x14c294	216	uking::action::GiantOneHandAttackWithLegTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c36c	92	uking::action::GiantOneHandAttackWithLegTurn::getRuntimeTypeInfo() const	size pattern
+0x14c3c8	8	uking::action::GiantOneHandAttackWithLegTurn::onAttackEventStart	size pattern
+0x14c3d0	8	uking::action::GiantOneHandAttackWithLegTurn::onAttackEventEnd	size pattern
+0x14c3d8	140	sead::RuntimeTypeInfo::Derive<uking::action::OneHandActionWithLegTurn>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c464	56	uking::action::GiantOneHandPunchWithLegTurn::ctor	size pattern
+0x14c49c	56	uking::action::GiantOneHandPunchWithLegTurn::~GiantOneHandPunchWithLegTurn()	size pattern
+0x14c4d4	64	uking::action::GiantOneHandPunchWithLegTurn::~GiantOneHandPunchWithLegTurn()	size pattern
+0x14c514	4	uking::action::GiantOneHandPunchWithLegTurn::init_(sead::Heap*)	size pattern
+0x14c518	36	uking::action::GiantOneHandPunchWithLegTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x14c53c	36	uking::action::GiantOneHandPunchWithLegTurn::calc_()	size pattern
+0x14c560	4	uking::action::GiantOneHandPunchWithLegTurn::leave_()	size pattern
+0x14c564	40	uking::action::GiantOneHandPunchWithLegTurn::loadParams_()	size pattern
+0x14c58c	216	uking::action::GiantOneHandPunchWithLegTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c664	92	uking::action::GiantOneHandPunchWithLegTurn::getRuntimeTypeInfo() const	size pattern
+0x14c6c0	8	uking::action::GiantOneHandPunchWithLegTurn::onAttackEventStart	size pattern
+0x14c6c8	8	uking::action::GiantOneHandPunchWithLegTurn::onAttackEventEnd	size pattern
+0x14c6d0	76	uking::action::GiantPunchAttack::GiantPunchAttack(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x14c71c	20	uking::action::GiantPunchAttack::~GiantPunchAttack()	size pattern
+0x14c730	52	uking::action::GiantPunchAttack::~GiantPunchAttack()	size pattern
+0x14c764	4	uking::action::GiantPunchAttack::init_(sead::Heap*)	size pattern
+0x14c768	36	uking::action::GiantPunchAttack::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x14c78c	44	uking::action::GiantPunchAttack::calc_()	size pattern
+0x14c7b8	128	uking::action::GiantPunchAttack::emitAttackHitEffect	size pattern
+0x14c838	4	uking::action::GiantPunchAttack::leave_()	size pattern
+0x14c83c	84	uking::action::GiantPunchAttack::loadParams_()	size pattern
+0x14c890	300	uking::action::GiantPunchAttack::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x14c9bc	92	uking::action::GiantPunchAttack::getRuntimeTypeInfo() const	size pattern
+0x14ca18	48	uking::action::GiantPunchWithAddEntitySensor::GiantPunchWithAddEntitySensor(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x14ca48	4	uking::action::GiantPunchWithAddEntitySensor::~GiantPunchWithAddEntitySensor()	size pattern
+0x14ca4c	36	uking::action::GiantPunchWithAddEntitySensor::~GiantPunchWithAddEntitySensor()	size pattern
+0x14f16c	196	uking::action::GolemRepairParts::loadParams_()	size pattern
+0x14f230	376	uking::action::sleepPartActorAndResetOwnerPartBodiesAndShape	size pattern
+0x152f5c	92	uking::action::GrabRight::getRuntimeTypeInfo() const	size pattern
+0x152fb8	52	uking::action::GrabRight::~GrabRight()	size pattern
+0x152fec	48	uking::action::GrabRightTurn::GrabRightTurn(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x15301c	60	uking::action::GrabRightTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x153058	132	uking::action::GrabRightTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1530dc	92	uking::action::GrabRightTurn::getRuntimeTypeInfo() const	size pattern
+0x153138	52	uking::action::GrabRightTurn::~GrabRightTurn()	size pattern
+0x15316c	48	uking::action::GrabRightWalk::GrabRightWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x15319c	60	uking::action::GrabRightWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1531d8	132	uking::action::GrabRightWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15325c	92	uking::action::GrabRightWalk::getRuntimeTypeInfo() const	size pattern
+0x153e38	4	uking::action::GuardBackWalk::init_(sead::Heap*)	size pattern
+0x159464	72	uking::action::GuardianMiniLineBeam::ctor	size pattern
+0x1594ac	52	uking::action::GuardianMiniLineBeam::~GuardianMiniLineBeam()	size pattern
+0x15d678	92	uking::action::GuardJust::getRuntimeTypeInfo() const	size pattern
+0x15d6d4	48	uking::action::GuardLoop::GuardLoop(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x15d704	60	uking::action::GuardLoop::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15d740	132	uking::action::GuardLoop::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15d7c4	92	uking::action::GuardLoop::getRuntimeTypeInfo() const	size pattern
+0x15d820	52	uking::action::GuardLoop::~GuardLoop()	size pattern
+0x15d854	48	uking::action::GuardTurn::GuardTurn(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x15d884	60	uking::action::GuardTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15d8c0	132	uking::action::GuardTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15d944	92	uking::action::GuardTurn::getRuntimeTypeInfo() const	size pattern
+0x15d9a0	52	uking::action::GuardTurn::~GuardTurn()	size pattern
+0x15d9d4	20	uking::action::WaitBase::~WaitBase()	size pattern
+0x15d9e8	76	uking::action::GuardWithAS::ctor	size pattern
+0x15da34	20	uking::action::GuardWithAS::~GuardWithAS()	size pattern
+0x15da48	52	uking::action::GuardWithAS::~GuardWithAS()	size pattern
+0x15eee0	52	uking::action::HoldArrow::HoldArrow(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x15ef14	84	uking::action::HoldArrow::loadParams_()	size pattern
+0x15ef68	196	uking::action::HoldArrow::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15f02c	152	uking::action::HoldArrow::calc_()	size pattern
+0x15f0c4	152	uking::action::HoldArrow::leave_()	size pattern
+0x15f15c	132	uking::action::HoldArrow::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15f1e0	92	uking::action::HoldArrow::getRuntimeTypeInfo() const	size pattern
+0x15f23c	52	uking::action::HoldArrow::~HoldArrow()	size pattern
+0x15f270	8	uking::action::HoldArrow::isChangeable() const	size pattern
+0x15f278	52	uking::action::HoldArrowBackWalk::ctor	size pattern
+0x15f2ac	184	uking::action::HoldArrowBackWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15f364	152	uking::action::HoldArrowBackWalk::calc_()	size pattern
+0x15f3fc	152	uking::action::HoldArrowBackWalk::leave_()	size pattern
+0x15f494	84	uking::action::HoldArrowBackWalk::loadParams_()	size pattern
+0x15f4e8	216	uking::action::HoldArrowBackWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15f5c0	92	uking::action::HoldArrowBackWalk::getRuntimeTypeInfo() const	size pattern
+0x15f61c	36	uking::action::HoldArrowBackWalk::~HoldArrowBackWalk()	size pattern
+0x15f640	52	uking::action::HoldArrowTurn::ctor	size pattern
+0x15f674	100	uking::action::HoldArrowTurn::loadParams_()	size pattern
+0x15f6d8	184	uking::action::HoldArrowTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15f790	152	uking::action::HoldArrowTurn::calc_()	size pattern
+0x15f828	144	uking::action::HoldArrowTurn::leave_()	size pattern
+0x15f8b8	132	uking::action::HoldArrowTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15f93c	92	uking::action::HoldArrowTurn::getRuntimeTypeInfo() const	size pattern
+0x15f998	52	uking::action::HoldArrowTurn::~HoldArrowTurn()	size pattern
+0x15f9cc	52	uking::action::HoldArrowWalk::ctor	size pattern
+0x15fa00	20	uking::action::HoldArrowWalk::~HoldArrowWalk()	size pattern
+0x15fa14	52	uking::action::HoldArrowWalk::~HoldArrowWalk()	size pattern
+0x15fa48	184	uking::action::HoldArrowWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x15fb00	152	uking::action::HoldArrowWalk::calc_()	size pattern
+0x15fb98	152	uking::action::HoldArrowWalk::leave_()	size pattern
+0x15fc30	84	uking::action::HoldArrowWalk::loadParams_()	size pattern
+0x15fc84	132	uking::action::HoldArrowWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x15fd08	92	uking::action::HoldArrowWalk::getRuntimeTypeInfo() const	size pattern
+0x16fed0	12	uking::action::HorseRideCancelCommand::sendCommand	size pattern
+0x16fedc	300	uking::action::HorseRideCancelCommand::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x170008	92	uking::action::HorseRideCancelCommand::getRuntimeTypeInfo() const	size pattern
+0x170064	4	uking::action::MessageSenderHorseRideCancel::dtorDelete	size pattern
+0x170068	8	uking::action::MessageSenderHorseRideCancel::getUserData	size pattern
+0x170070	108	uking::action::HorseRideChargeCommand::ctor	size pattern
+0x1700dc	100	uking::action::HorseRideChargeCommand::~HorseRideChargeCommand()	size pattern
+0x170140	76	uking::action::MessageSenderHorseRideCharge::dtor	size pattern
+0x17018c	108	uking::action::HorseRideChargeCommand::~HorseRideChargeCommand()	size pattern
+0x1701f8	4	uking::action::HorseRideChargeCommand::init_(sead::Heap*)	size pattern
+0x1701fc	4	uking::action::HorseRideChargeCommand::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x170200	4	uking::action::HorseRideChargeCommand::calc_()	size pattern
+0x170204	4	uking::action::HorseRideChargeCommand::leave_()	size pattern
+0x170208	4	uking::action::HorseRideChargeCommand::loadParams_()	size pattern
+0x17020c	156	uking::action::HorseRideChargeCommand::sendCommand	size pattern
+0x1702a8	8	uking::action::HorseRideChargeCommand::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1702b0	92	uking::action::HorseRideChargeCommand::getRuntimeTypeInfo() const	size pattern
+0x17030c	64	uking::action::MessageSenderHorseRideCharge::dtorDelete	size pattern
+0x17034c	8	uking::action::MessageSenderHorseRideCharge::getUserData	size pattern
+0x170354	384	uking::action::HorseRideChargeCommand::checkDerivedRuntimeTypeInfoStatic(sead::RuntimeTypeInfo::Interface const*)	size pattern
+0x1704d4	140	sead::RuntimeTypeInfo::Derive<uking::action::HorseRideSetGearCommand>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x170560	112	uking::action::HorseRideChaseCommand::ctor	size pattern
+0x1705d0	100	uking::action::HorseRideChaseCommand::~HorseRideChaseCommand()	size pattern
+0x170634	76	uking::action::MessageSenderHorseRideChase::dtor	size pattern
+0x170680	108	uking::action::HorseRideChaseCommand::~HorseRideChaseCommand()	size pattern
+0x1706ec	4	uking::action::HorseRideChaseCommand::init_(sead::Heap*)	size pattern
+0x1706f0	4	uking::action::HorseRideChaseCommand::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1706f4	4	uking::action::HorseRideChaseCommand::calc_()	size pattern
+0x1706f8	4	uking::action::HorseRideChaseCommand::leave_()	size pattern
+0x1706fc	84	uking::action::HorseRideChaseCommand::loadParams_()	size pattern
+0x170750	164	uking::action::HorseRideChaseCommand::sendCommand	size pattern
+0x1707f4	8	uking::action::HorseRideChaseCommand::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1707fc	92	uking::action::HorseRideChaseCommand::getRuntimeTypeInfo() const	size pattern
+0x170858	64	uking::action::MessageSenderHorseRideChase::dtorDelete	size pattern
+0x170898	8	uking::action::MessageSenderHorseRideChase::getUserData	size pattern
+0x1708a0	384	uking::action::HorseRideChaseCommand::checkDerivedRuntimeTypeInfoStatic(sead::RuntimeTypeInfo::Interface const*)	size pattern
+0x170a20	52	uking::action::HorseRideCommand::HorseRideCommand(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x170a54	4	uking::action::HorseRideCommand::~HorseRideCommand()	size pattern
+0x171b94	8	uking::action::HorseRideMoveToCommand::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x171b9c	92	uking::action::HorseRideMoveToCommand::getRuntimeTypeInfo() const	size pattern
+0x171bf8	52	uking::action::MessageSenderHorseRideMoveTo::dtorDelete	size pattern
+0x171c2c	8	uking::action::MessageSenderHorseRideMoveTo::getUserData	size pattern
+0x171c34	384	uking::action::HorseRideMoveToCommand::checkDerivedRuntimeTypeInfoStatic(sead::RuntimeTypeInfo::Interface const*)	size pattern
+0x171db4	76	uking::action::HorseRideOneTimeASPlay::HorseRideOneTimeASPlay(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x172274	92	uking::action::HorseRideOneTimeCommandBase::getRuntimeTypeInfo() const	size pattern
+0x1722d0	48	uking::action::HorseRideOneTimeViewASPlay::HorseRideOneTimeViewASPlay(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x176088	52	uking::action::HoverBase::HoverBase(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1760bc	4	uking::action::HoverBase::init_(sead::Heap*)	size pattern
+0x1760c0	44	uking::action::HoverBase::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1760ec	136	uking::action::HoverBase::calc_()	size pattern
+0x176174	4	uking::action::HoverBase::leave_()	size pattern
+0x176178	108	uking::action::HoverBase::loadParams_()	size pattern
+0x1761e4	8	uking::action::HoverBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1761ec	92	uking::action::HoverBase::getRuntimeTypeInfo() const	size pattern
+0x176248	36	uking::action::HoverBase::~HoverBase()	size pattern
+0x17626c	12	uking::action::OnetimeHoverASPlay::isFinished() const	size pattern
+0x176278	52	uking::action::HoverNoticeTurn::ctor	size pattern
+0x1762ac	52	uking::action::HoverNoticeTurn::~HoverNoticeTurn()	size pattern
+0x189a94	4	uking::action::JumpToTargetFromWater::calc_()	size pattern
+0x189a98	52	uking::action::JumpToTargetFromWater::leave_()	size pattern
+0x19edc4	132	uking::action::LiftTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x19ee48	92	uking::action::LiftTurn::getRuntimeTypeInfo() const	size pattern
+0x19eea4	52	uking::action::LiftTurn::~LiftTurn()	size pattern
+0x19eed8	48	uking::action::LiftWalk::LiftWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x19ef08	8	uking::action::LiftWalk::init_(sead::Heap*)	size pattern
+0x19ef10	60	uking::action::LiftWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x19ef4c	4	uking::action::LiftWalk::calc_()	size pattern
+0x19ef50	4	uking::action::LiftWalk::leave_()	size pattern
+0x19ef54	4	uking::action::LiftWalk::loadParams_()	size pattern
+0x19ef58	132	uking::action::LiftWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x19efdc	92	uking::action::LiftWalk::getRuntimeTypeInfo() const	size pattern
+0x19f038	52	uking::action::LiftWalk::~LiftWalk()	size pattern
+0x19f06c	48	uking::action::LinearFlyAttack::LinearFlyAttack(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x19f09c	4	uking::action::LinearFlyAttack::init_(sead::Heap*)	size pattern
+0x1b20ac	132	uking::action::MultiVacuumRotScaleTimeByDist::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b2130	92	uking::action::MultiVacuumRotScaleTimeByDist::getRuntimeTypeInfo() const	size pattern
+0x1b218c	140	sead::RuntimeTypeInfo::Derive<uking::action::MultiVacuumRotBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b2218	48	uking::action::NavMeshBattleWalk::NavMeshBattleWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b2248	8	uking::action::NavMeshBattleWalk::init_(sead::Heap*)	size pattern
+0x1b2250	4	uking::action::NavMeshBattleWalk::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1b2254	4	uking::action::NavMeshBattleWalk::calc_()	size pattern
+0x1b2258	4	uking::action::NavMeshBattleWalk::leave_()	size pattern
+0x1b225c	28	uking::action::NavMeshBattleWalk::playMoveAS	size pattern
+0x1b2278	4	uking::action::NavMeshBattleWalk::loadParams_()	size pattern
+0x1b227c	132	uking::action::NavMeshBattleWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b2300	92	uking::action::NavMeshBattleWalk::getRuntimeTypeInfo() const	size pattern
+0x1b235c	20	uking::action::NavMeshMoveBase::~NavMeshMoveBase()	size pattern
+0x1b2370	52	uking::action::NavMeshBattleWalk::~NavMeshBattleWalk()	size pattern
+0x1b28b4	92	uking::action::NavMeshGrabLeftWalk::getRuntimeTypeInfo() const	size pattern
+0x1b2910	52	uking::action::NavMeshGrabLeftWalk::~NavMeshGrabLeftWalk()	size pattern
+0x1b2944	48	uking::action::NavMeshGrabRightWalk::NavMeshGrabRightWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b2974	28	uking::action::NavMeshGrabRightWalk::playMoveAS	size pattern
+0x1b2990	132	uking::action::NavMeshGrabRightWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b2a14	92	uking::action::NavMeshGrabRightWalk::getRuntimeTypeInfo() const	size pattern
+0x1b2a70	52	uking::action::NavMeshGrabRightWalk::~NavMeshGrabRightWalk()	size pattern
+0x1b2aa4	48	uking::action::NavMeshGuardRun::NavMeshGuardRun(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b2ad4	20	uking::action::NavMeshGuardRun::~NavMeshGuardRun()	size pattern
+0x1b2ae8	52	uking::action::NavMeshGuardRun::~NavMeshGuardRun()	size pattern
+0x1b2b1c	28	uking::action::NavMeshGuardRun::playMoveAS	size pattern
+0x1b2b38	132	uking::action::NavMeshGuardRun::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b2bbc	92	uking::action::NavMeshGuardRun::getRuntimeTypeInfo() const	size pattern
+0x1b2c18	48	uking::action::NavMeshGuardWalk::NavMeshGuardWalk(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b2c48	20	uking::action::NavMeshGuardWalk::~NavMeshGuardWalk()	size pattern
+0x1b2c5c	52	uking::action::NavMeshGuardWalk::~NavMeshGuardWalk()	size pattern
+0x1b2c90	28	uking::action::NavMeshGuardWalk::playMoveAS	size pattern
+0x1b409c	20	uking::action::NavMeshMoveWithAS::~NavMeshMoveWithAS()	size pattern
+0x1b40b0	52	uking::action::NavMeshMoveWithAS::~NavMeshMoveWithAS()	size pattern
+0x1b40e4	8	uking::action::NavMeshMoveWithAS::init_(sead::Heap*)	size pattern
+0x1b40ec	112	uking::action::NavMeshMoveWithAS::playMoveAS	size pattern
+0x1b415c	108	uking::action::NavMeshMoveWithAS::loadParams_()	size pattern
+0x1b41c8	132	uking::action::NavMeshMoveWithAS::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b424c	92	uking::action::NavMeshMoveWithAS::getRuntimeTypeInfo() const	size pattern
+0x1b42a8	48	uking::action::NavMeshRun::NavMeshRun(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b42d8	28	uking::action::NavMeshRun::playMoveAS	size pattern
+0x1b42f4	132	uking::action::NavMeshRun::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b4378	92	uking::action::NavMeshRun::getRuntimeTypeInfo() const	size pattern
+0x1b43d4	52	uking::action::NavMeshRun::~NavMeshRun()	size pattern
+0x1b4c78	132	uking::action::NavMeshWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b4cfc	92	uking::action::NavMeshWalk::getRuntimeTypeInfo() const	size pattern
+0x1b5f60	132	uking::action::NormalBackWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b5fe4	92	uking::action::NormalBackWalk::getRuntimeTypeInfo() const	size pattern
+0x1b6040	48	uking::action::Notice::Notice(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1b6070	60	uking::action::Notice::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1b60ac	8	uking::action::Notice::isChangeable() const	size pattern
+0x1b60b4	216	uking::action::Notice::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1b618c	92	uking::action::Notice::getRuntimeTypeInfo() const	size pattern
+0x1b61e8	52	uking::action::Notice::~Notice()	size pattern
+0x1b621c	52	uking::action::NoticeTurn::NoticeTurn(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1d3d54	4	uking::action::OnetimeChangeableASPlay::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1d3d58	4	uking::action::OnetimeChangeableASPlay::calc_()	size pattern
+0x1d3d5c	4	uking::action::OnetimeChangeableASPlay::leave_()	size pattern
+0x1d3d60	4	uking::action::OnetimeChangeableASPlay::loadParams_()	size pattern
+0x1d3d64	300	uking::action::OnetimeChangeableASPlay::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1d3e90	92	uking::action::OnetimeChangeableASPlay::getRuntimeTypeInfo() const	size pattern
+0x1d3eec	8	uking::action::OnetimeChangeableASPlay::isChangeable() const	size pattern
+0x1d3ef4	76	uking::action::OnetimeHoverASPlay::ctor	size pattern
+0x1d45b0	84	uking::action::OnetimeStopASPlay::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1d4604	4	uking::action::OnetimeStopASPlay::calc_()	size pattern
+0x1d4608	4	uking::action::OnetimeStopASPlay::leave_()	size pattern
+0x1d460c	108	uking::action::OnetimeStopASPlay::loadParams_()	size pattern
+0x1d4678	216	uking::action::OnetimeStopASPlay::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1d4750	92	uking::action::OnetimeStopASPlay::getRuntimeTypeInfo() const	size pattern
+0x1d47ac	20	uking::action::OnetimeStopASPlay::~OnetimeStopASPlay()	size pattern
+0x1d47c0	52	uking::action::OnetimeStopASPlay::~OnetimeStopASPlay()	size pattern
+0x1d47f4	48	uking::action::OneTimeStopASPlayerNoEnd::OneTimeStopASPlayerNoEnd(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1d4f00	76	uking::action::OneTimeWaterFloatStopASPlay::OneTimeWaterFloatStopASPlay(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1d4f4c	4	uking::action::OneTimeWaterFloatStopASPlay::init_(sead::Heap*)	size pattern
+0x1d4f50	96	uking::action::OneTimeWaterFloatStopASPlay::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1d4fb0	68	uking::action::OneTimeWaterFloatStopASPlay::calc_()	size pattern
+0x1d4ff4	4	uking::action::OneTimeWaterFloatStopASPlay::leave_()	size pattern
+0x1d4ff8	108	uking::action::OneTimeWaterFloatStopASPlay::loadParams_()	size pattern
+0x1d5064	132	uking::action::OneTimeWaterFloatStopASPlay::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1d50e8	92	uking::action::OneTimeWaterFloatStopASPlay::getRuntimeTypeInfo() const	size pattern
+0x1d5144	68	uking::action::OneTimeWaterFloatStopASPlay::~OneTimeWaterFloatStopASPlay()	size pattern
+0x1db444	8	uking::action::PlayASForAnimalUnit::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1db44c	92	uking::action::PlayASForAnimalUnit::getRuntimeTypeInfo() const	size pattern
+0x1db4a8	48	uking::action::PlayASForAnimalUnitRestricted::PlayASForAnimalUnitRestricted(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x1db4d8	4	uking::action::PlayASForAnimalUnitRestricted::~PlayASForAnimalUnitRestricted()	size pattern
+0x1df454	60	uking::action::PlayerStoleOpen::ctor	size pattern
+0x1df490	84	uking::action::PlayerStoleOpen::loadParams_()	size pattern
+0x1df4e4	76	uking::action::PlayerStoleOpen::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x1df530	444	uking::action::PlayerStoleOpen::calc_()	size pattern
+0x1df6ec	216	uking::action::PlayerStoleOpen::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1df7c4	92	uking::action::PlayerStoleOpen::getRuntimeTypeInfo() const	size pattern
+0x1e92fc	132	uking::action::RegistedActorDeadCheck::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x2011dc	216	uking::action::ScrapEquip::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x2012b4	92	uking::action::ScrapEquip::getRuntimeTypeInfo() const	size pattern
+0x201310	56	uking::action::Search::ctor	size pattern
+0x201348	108	uking::action::Search::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x2013b4	76	uking::action::Search::calc_()	size pattern
+0x201400	84	uking::action::Search::loadParams_()	size pattern
+0x202a3c	92	uking::action::SendNoticeMessageBase::getRuntimeTypeInfo() const	size pattern
+0x202a98	48	uking::action::SendPlayerNoticeMessage::SendPlayerNoticeMessage(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x202ac8	4	uking::action::SendPlayerNoticeMessage::~SendPlayerNoticeMessage()	size pattern
+0x202acc	36	uking::action::SendPlayerNoticeMessage::~SendPlayerNoticeMessage()	size pattern
+0x202af0	4	uking::action::SendPlayerNoticeMessage::init_(sead::Heap*)	size pattern
+0x202af4	4	uking::action::SendPlayerNoticeMessage::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x202af8	4	uking::action::SendPlayerNoticeMessage::calc_()	size pattern
+0x202afc	4	uking::action::SendPlayerNoticeMessage::leave_()	size pattern
+0x202b00	4	uking::action::SendPlayerNoticeMessage::loadParams_()	size pattern
+0x202b04	228	uking::action::SendPlayerNoticeMessage::setNoticeTarget	size pattern
+0x202be8	8	uking::action::SendPlayerNoticeMessage::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x212c9c	108	uking::action::SideWalk::loadParams_()	size pattern
+0x212d08	216	uking::action::SideWalk::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x212de0	92	uking::action::SideWalk::getRuntimeTypeInfo() const	size pattern
+0x212e3c	140	sead::RuntimeTypeInfo::Derive<uking::action::SideMoveBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x212ec8	48	uking::action::SilentKilled::SilentKilled(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x22ed68	140	sead::RuntimeTypeInfo::Derive<uking::action::SlippedBackWalkBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x22edf4	52	uking::action::SlippedBackWalkBase::ctor	size pattern
+0x22ee28	20	uking::action::SlippedBackWalkBase::~SlippedBackWalkBase()	size pattern
+0x22ee3c	52	uking::action::SlippedBackWalkBase::~SlippedBackWalkBase()	size pattern
+0x23105c	20	uking::action::SmallDamageBackward::~SmallDamageBackward()	size pattern
+0x231070	52	uking::action::SmallDamageBackward::~SmallDamageBackward()	size pattern
+0x2310a4	4	uking::action::SmallDamageBackward::init_(sead::Heap*)	size pattern
+0x2310a8	72	uking::action::SmallDamageBackward::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x2310f0	4	uking::action::SmallDamageBackward::calc_()	size pattern
+0x2310f4	4	uking::action::SmallDamageBackward::leave_()	size pattern
+0x2310f8	108	uking::action::SmallDamageBackward::loadParams_()	size pattern
+0x231164	96	uking::action::SmallDamageBackward::onImpactUpdated	size pattern
+0x2311c4	216	uking::action::SmallDamageBackward::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x23129c	92	uking::action::SmallDamageBackward::getRuntimeTypeInfo() const	size pattern
+0x2312f8	140	sead::RuntimeTypeInfo::Derive<uking::action::SmallDamageBackwardBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x231384	48	uking::action::SmallDamageDirectPreTargetBack::SmallDamageDirectPreTargetBack(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x232130	84	uking::action::SpinFlyAttack::loadParams_()	size pattern
+0x232184	540	uking::action::SpinFlyAttack::getTargetUpDir	size pattern
+0x2323a0	132	uking::action::SpinFlyAttack::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x232424	92	uking::action::SpinFlyAttack::getRuntimeTypeInfo() const	size pattern
+0x232480	12	uking::action::SpinFlyAttack::getUpRotateSpeed	size pattern
+0x23248c	140	sead::RuntimeTypeInfo::Derive<uking::action::LinearFlyAttack>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x232518	148	uking::action::SpreadToEnemy::ctor	size pattern
+0x23d47c	92	uking::action::StopASIgnite::getRuntimeTypeInfo() const	size pattern
+0x23d4d8	52	uking::action::StopASIgnite::~StopASIgnite()	size pattern
+0x23d50c	76	uking::action::StopASPlay::StopASPlay(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x23d558	116	uking::action::StopASPlay::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x23d5cc	4	uking::action::StopASPlay::calc_()	size pattern
+0x23d5d0	4	uking::action::StopASPlay::leave_()	size pattern
+0x23d5d4	120	uking::action::StopASPlay::loadParams_()	size pattern
+0x23d64c	132	uking::action::StopASPlay::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x23d6d0	92	uking::action::StopASPlay::getRuntimeTypeInfo() const	size pattern
+0x23d72c	20	uking::action::StopASPlay::~StopASPlay()	size pattern
+0x248018	172	uking::action::SwimEnemyAnmBackBlownOffFromPL::getBlownOffDir	size pattern
+0x2480c4	132	uking::action::SwimEnemyAnmBackBlownOffFromPL::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x248148	92	uking::action::SwimEnemyAnmBackBlownOffFromPL::getRuntimeTypeInfo() const	size pattern
+0x2481a4	140	sead::RuntimeTypeInfo::Derive<uking::action::SwimEnemyAnmBackBlownOff>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x248230	48	uking::action::SwimEnemyAnmBackBlownOffToPL::SwimEnemyAnmBackBlownOffToPL(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x248260	4	uking::action::SwimEnemyAnmBackBlownOffToPL::~SwimEnemyAnmBackBlownOffToPL()	size pattern
+0x250104	8	uking::action::SystemHideChase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x256a98	4	uking::action::ThrownAndBreak::calc_()	size pattern
+0x256a9c	40	uking::action::ThrownAndBreak::leave_()	size pattern
+0x256ac4	4	uking::action::ThrownAndBreak::loadParams_()	size pattern
+0x256ac8	132	uking::action::ThrownAndBreak::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x256b4c	92	uking::action::ThrownAndBreak::getRuntimeTypeInfo() const	size pattern
+0x256ba8	52	uking::action::ThrownDown::ctor	size pattern
+0x256bdc	4	uking::action::ThrownDown::~ThrownDown()	size pattern
+0x258e8c	56	uking::action::TimeredHorseRideViewWait::ctor	size pattern
+0x258ec4	4	uking::action::TimeredHorseRideViewWait::~TimeredHorseRideViewWait()	size pattern
+0x258ec8	36	uking::action::TimeredHorseRideViewWait::~TimeredHorseRideViewWait()	size pattern
+0x258eec	4	uking::action::TimeredHorseRideViewWait::init_(sead::Heap*)	size pattern
+0x258ef0	92	uking::action::TimeredHorseRideViewWait::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x258f4c	72	uking::action::TimeredHorseRideViewWait::calc_()	size pattern
+0x258f94	4	uking::action::TimeredHorseRideViewWait::leave_()	size pattern
+0x258f98	108	uking::action::TimeredHorseRideViewWait::loadParams_()	size pattern
+0x259004	132	uking::action::TimeredHorseRideViewWait::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x259088	92	uking::action::TimeredHorseRideViewWait::getRuntimeTypeInfo() const	size pattern
+0x2590e4	72	uking::action::TimeredNeckSpin::ctor	size pattern
+0x25912c	20	uking::action::TimeredNeckSpin::~TimeredNeckSpin()	size pattern
+0x259140	52	uking::action::TimeredNeckSpin::~TimeredNeckSpin()	size pattern
+0x259174	76	uking::action::TimeredNeckSpin::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x2591c0	132	uking::action::TimeredNeckSpin::calc_()	size pattern
+0x259244	4	uking::action::TimeredNeckSpin::leave_()	size pattern
+0x259248	136	uking::action::TimeredNeckSpin::loadParams_()	size pattern
+0x2592d0	300	uking::action::TimeredNeckSpin::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x2593fc	92	uking::action::TimeredNeckSpin::getRuntimeTypeInfo() const	size pattern
+0x259458	8	uking::action::TimeredNeckSpin::getSpinSpeed	size pattern
+0x259460	56	uking::action::TimeredPreJumpAttack::ctor	size pattern
+0x259498	4	uking::action::TimeredPreJumpAttack::init_(sead::Heap*)	size pattern
+0x25949c	104	uking::action::TimeredPreJumpAttack::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x259504	72	uking::action::TimeredPreJumpAttack::calc_()	size pattern
+0x25954c	4	uking::action::TimeredPreJumpAttack::leave_()	size pattern
+0x259550	108	uking::action::TimeredPreJumpAttack::loadParams_()	size pattern
+0x267d54	68	uking::action::VacuumedItemShootToTarget::~VacuumedItemShootToTarget()	size pattern
+0x267d98	76	uking::action::VacuumedItemShootToTarget::~VacuumedItemShootToTarget()	size pattern
+0x267de4	8	uking::action::VacuumedItemShootToTarget::init_(sead::Heap*)	size pattern
+0x267dec	76	uking::action::VacuumedItemShootToTarget::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x267e38	108	uking::action::VacuumedItemShootToTarget::calc_()	size pattern
+0x268be8	108	uking::action::WaitBase::loadParams_()	size pattern
+0x268c54	112	uking::action::WaitBase::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x268cc4	100	uking::action::WaitBase::calc_()	size pattern
+0x268d28	132	uking::action::WaitBase::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x268dac	92	uking::action::WaitBase::getRuntimeTypeInfo() const	size pattern
+0x26bad8	8	uking::action::Warn::init_(sead::Heap*)	size pattern
+0x26bae0	56	uking::action::Warn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x277624	300	uking::action::WeaponDrawn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x277750	92	uking::action::WeaponDrawn::getRuntimeTypeInfo() const	size pattern
+0x2777ac	52	uking::action::WeaponHold::WeaponHold(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x27dbd8	132	uking::action::WizzrobeSummon::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x27dc5c	92	uking::action::WizzrobeSummon::getRuntimeTypeInfo() const	size pattern
+0x27dcb8	36	uking::action::WizzrobeSummon::getIgniteBaseMtx	size pattern
+0x27dcdc	140	sead::RuntimeTypeInfo::Derive<uking::action::TurnIgnite>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x27dd68	52	uking::action::WizzrobeTurn::ctor	size pattern
+0x27dd9c	4	uking::action::WizzrobeTurn::~WizzrobeTurn()	size pattern
+0x27dda0	36	uking::action::WizzrobeTurn::~WizzrobeTurn()	size pattern
+0x27ddc4	4	uking::action::WizzrobeTurn::init_(sead::Heap*)	size pattern
+0x27ddc8	4	uking::action::WizzrobeTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x27ddcc	80	uking::action::WizzrobeTurn::calc_()	size pattern
+0x27de1c	4	uking::action::WizzrobeTurn::leave_()	size pattern
+0x27de20	108	uking::action::WizzrobeTurn::loadParams_()	size pattern
+0x27de8c	32	uking::action::WizzrobeTurn::canFinish	size pattern
+0x27deac	216	uking::action::WizzrobeTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x27df84	92	uking::action::WizzrobeTurn::getRuntimeTypeInfo() const	size pattern
+0x27dfe0	28	uking::action::WizzrobeTurn::isFinished() const	size pattern
+0x27dffc	140	sead::RuntimeTypeInfo::Derive<uking::action::HoverTurn>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x27e088	72	uking::action::WizzrobeVisibleWalk::ctor	size pattern
+0x2a7984	40	uking::act::Weapon::getBowExtraDamageRatio	size pattern
+0x2a79ac	40	uking::act::Weapon::getBowBaseAttackPowerRatio	size pattern
+0x2a79d4	80	uking::act::Weapon::isOnGround	size pattern
+0x2a7a24	8	uking::act::Weapon::isBgGroundHit	size pattern
+0x2a7a2c	12	uking::act::Weapon::isPlayerControlled	size pattern
+0x2a7a38	92	uking::act::Weapon::isWeaponType0Or1Or2	size pattern
+0x2a7a94	16	uking::act::Weapon::isSmallSword	size pattern
+0x2a7aa4	16	uking::act::Weapon::isLargeSword	size pattern
+0x2b458c	4	uking::ai::AddCarried::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x2b4590	128	uking::ai::AddCarried::initModelBindInfo	size pattern
+0x30e4c8	40	uking::ai::CreationNestOnTree::leave_()	size pattern
+0x30e4f0	136	uking::ai::CreationNestOnTree::loadParams_()	size pattern
+0x30e578	80	uking::ai::CreationNestOnTree::changeToBreakOff	size pattern
+0x30e5c8	132	uking::ai::CreationNestOnTree::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x30ffc8	4	uking::ai::DemoRailMoveRemains::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x30ffcc	4	uking::ai::DemoRailMoveRemains::calc_()	size pattern
+0x312374	4	j__ZdlPv_98	size pattern
+0x326a70	4	uking::ai::DungeonRotateTag4FireApp::isRotateCase1	size pattern
+0x326a74	4	uking::ai::DungeonRotateTag4FireApp::isRotateCase2	size pattern
+0x326a78	8	uking::ai::DungeonRotateTag4FireApp::isRotateCase3	size pattern
+0x326a80	24	uking::ai::DungeonRotateTag4FireApp::applyRotateCase1	size pattern
+0x326a98	8	uking::ai::DungeonRotateTag4FireApp::applyRotateCase2	size pattern
+0x327ef0	52	uking::ai::DungeonRotateTagCont::DungeonRotateTagCont(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x3418cc	4	uking::ai::MessageReceiverFortressChatTurn::resetPayload	size pattern
+0x3418d0	92	uking::ai::MessageReceiverFortressChatSpeak::dtorDelete	size pattern
+0x34192c	4	uking::ai::MessageReceiverFortressChatSpeak::resetPayload	size pattern
+0x341930	92	uking::ai::MessageReceiverFortressChatEnd::dtorDelete	size pattern
+0x34198c	4	uking::ai::MessageReceiverFortressChatEnd::resetPayload	size pattern
+0x49df28	92	uking::ai::OneMemoryMagicBattle::getRuntimeTypeInfo() const	size pattern
+0x4b58a8	4	uking::ai::RandomSelectThreeAction::init_(sead::Heap*)	size pattern
+0x4b58ac	4	uking::ai::RandomSelectThreeAction::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x4b58b0	4	uking::ai::RandomSelectThreeAction::calc_()	size pattern
+0x4b73a0	64	uking::ai::RangeHeightSelectTwoAction::isFarFromTarget	size pattern
+0x4b73e0	132	uking::ai::RangeHeightSelectTwoAction::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x4b7464	92	uking::ai::RangeHeightSelectTwoAction::getRuntimeTypeInfo() const	size pattern
+0x4b74c0	48	uking::ai::RangeLineReachSelectTwoAction::RangeLineReachSelectTwoAction(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x4b74f0	4	uking::ai::RangeLineReachSelectTwoAction::~RangeLineReachSelectTwoAction()	size pattern
+0x4b74f4	36	uking::ai::RangeLineReachSelectTwoAction::~RangeLineReachSelectTwoAction()	size pattern
+0x4b7518	4	uking::ai::RangeLineReachSelectTwoAction::init_(sead::Heap*)	size pattern
+0x4b751c	4	uking::ai::RangeLineReachSelectTwoAction::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x4b7520	4	uking::ai::RangeLineReachSelectTwoAction::calc_()	size pattern
+0x515dac	4	uking::ai::SiteBossSwordWeapon::loadParams_()	size pattern
+0x515db0	156	uking::ai::SiteBossSwordWeapon::handleMessage_(ksys::Message const&)	size pattern
+0x52ecf0	92	uking::ai::SwarmRoot::getRuntimeTypeInfo() const	size pattern
+0x52ed4c	76	uking::ai::SwarmStopTimerEscape::ctor	size pattern
+0x52ed98	52	uking::ai::SwarmStopTimerEscape::~SwarmStopTimerEscape()	size pattern
+0x533298	4	uking::ai::SwitchLinkTagCheck::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x53329c	4	uking::ai::SwitchLinkTagCheck::calc_()	size pattern
+0x541b38	4	uking::ai::TargetPosOffsetFromMyPos::calc_()	size pattern
+0x546a54	76	uking::ai::TiredDistSelect::getRangeThreshold	size pattern
+0x591ee0	52	uking::behavior::ActorFlagSetterAttensionNotice::ctor	size pattern
+0x591f14	4	uking::behavior::ActorFlagSetterAttensionNotice::dtor_null	size pattern
+0x591f18	4	uking::behavior::ActorFlagSetterAttensionNotice::dtorDelete	size pattern
+0x591f1c	8	uking::behavior::ActorFlagSetterAttensionNotice::init_	size pattern
+0x591f24	140	uking::behavior::ActorFlagSetterAttensionNotice::enter	size pattern
+0x591fb0	4	uking::behavior::ActorFlagSetterAttensionNotice::calc	size pattern
+0x591fb4	4	uking::behavior::ActorFlagSetterAttensionNotice::leave	size pattern
+0x591fb8	100	uking::behavior::ActorFlagSetterAttensionNotice::loadParams	size pattern
+0x59201c	204	uking::behavior::ActorFlagSetterAttensionNotice::checkDerivedRuntimeTypeInfo	size pattern
+0x5920e8	92	uking::behavior::ActorFlagSetterAttensionNotice::getRuntimeTypeInfo	size pattern
+0x592144	80	uking::behavior::AddRigidBodyToWorld::ctor	size pattern
+0x593ec0	4	uking::behavior::AnimalUnitIgnoreStickXLimit::calc	size pattern
+0x593ec4	60	uking::behavior::AnimalUnitIgnoreStickXLimit::leave	size pattern
+0x593f00	4	uking::behavior::AnimalUnitIgnoreStickXLimit::loadParams	size pattern
+0x593f04	204	uking::behavior::AnimalUnitIgnoreStickXLimit::checkDerivedRuntimeTypeInfo	size pattern
+0x593fd0	92	uking::behavior::AnimalUnitIgnoreStickXLimit::getRuntimeTypeInfo	size pattern
+0x59402c	48	uking::behavior::AssassinBossBgmControl::ctor	size pattern
+0x59405c	4	uking::behavior::AssassinBossBgmControl::dtor_null	size pattern
+0x594060	4	uking::behavior::AssassinBossBgmControl::dtorDelete	size pattern
+0x594064	8	uking::behavior::AssassinBossBgmControl::init_	size pattern
+0x59406c	60	uking::behavior::AssassinBossBgmControl::enter	size pattern
+0x5940a8	4	uking::behavior::AssassinBossBgmControl::calc	size pattern
+0x5940ac	4	uking::behavior::AssassinBossBgmControl::leave	size pattern
+0x5940b0	4	uking::behavior::AssassinBossBgmControl::loadParams	size pattern
+0x5940b4	204	uking::behavior::AssassinBossBgmControl::checkDerivedRuntimeTypeInfo	size pattern
+0x594180	92	uking::behavior::AssassinBossBgmControl::getRuntimeTypeInfo	size pattern
+0x5941dc	48	uking::behavior::AssassinBossBgmOnDelete::ctor	size pattern
+0x59420c	4	uking::behavior::AssassinBossBgmOnDelete::dtor_null	size pattern
+0x594210	4	uking::behavior::AssassinBossBgmOnDelete::dtorDelete	size pattern
+0x594214	8	uking::behavior::AssassinBossBgmOnDelete::init_	size pattern
+0x59421c	4	uking::behavior::AssassinBossBgmOnDelete::enter	size pattern
+0x594220	4	uking::behavior::AssassinBossBgmOnDelete::calc	size pattern
+0x594224	88	uking::behavior::AssassinBossBgmOnDelete::leave	size pattern
+0x59427c	4	uking::behavior::AssassinBossBgmOnDelete::loadParams	size pattern
+0x594280	204	uking::behavior::AssassinBossBgmOnDelete::checkDerivedRuntimeTypeInfo	size pattern
+0x59434c	92	uking::behavior::AssassinBossBgmOnDelete::getRuntimeTypeInfo	size pattern
+0x5943a8	48	uking::behavior::AssassinBossBgmRegist::ctor	size pattern
+0x5943d8	4	uking::behavior::AssassinBossBgmRegist::dtor_null	size pattern
+0x5943dc	4	uking::behavior::AssassinBossBgmRegist::dtorDelete	size pattern
+0x5943e0	8	uking::behavior::AssassinBossBgmRegist::init_	size pattern
+0x5943e8	32	uking::behavior::AssassinBossBgmRegist::enter	size pattern
+0x594408	4	uking::behavior::AssassinBossBgmRegist::calc	size pattern
+0x59440c	4	uking::behavior::AssassinBossBgmRegist::leave	size pattern
+0x594410	4	uking::behavior::AssassinBossBgmRegist::loadParams	size pattern
+0x594414	204	uking::behavior::AssassinBossBgmRegist::checkDerivedRuntimeTypeInfo	size pattern
+0x5944e0	92	uking::behavior::AssassinBossBgmRegist::getRuntimeTypeInfo	size pattern
+0x59453c	48	uking::behavior::AssassinBossBgmStop::ctor	size pattern
+0x59456c	4	uking::behavior::AssassinBossBgmStop::dtor_null	size pattern
+0x594570	4	uking::behavior::AssassinBossBgmStop::dtorDelete	size pattern
+0x594574	8	uking::behavior::AssassinBossBgmStop::init_	size pattern
+0x59457c	32	uking::behavior::AssassinBossBgmStop::enter	size pattern
+0x59459c	4	uking::behavior::AssassinBossBgmStop::calc	size pattern
+0x5945a0	4	uking::behavior::AssassinBossBgmStop::leave	size pattern
+0x5945a4	4	uking::behavior::AssassinBossBgmStop::loadParams	size pattern
+0x5945a8	204	uking::behavior::AssassinBossBgmStop::checkDerivedRuntimeTypeInfo	size pattern
+0x594674	92	uking::behavior::AssassinBossBgmStop::getRuntimeTypeInfo	size pattern
+0x5946d0	8	uking::behavior::TerrorBehavior::hasUpdateForPreDeleteCb	size pattern
+0x5946d8	48	uking::behavior::TerrorBehavior::updateForPreDelete	size pattern
+0x594708	140	sead::RuntimeTypeInfo::Derive<uking::behavior::TerrorBehavior>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x594794	48	uking::behavior::AwarenessDarkAreaIgnore::ctor	size pattern
+0x5947c4	4	uking::behavior::AwarenessDarkAreaIgnore::dtor_null	size pattern
+0x5947c8	4	uking::behavior::AwarenessDarkAreaIgnore::dtorDelete	size pattern
+0x5947cc	8	uking::behavior::AwarenessDarkAreaIgnore::init_	size pattern
+0x5947d4	28	uking::behavior::AwarenessDarkAreaIgnore::enter	size pattern
+0x5947f0	4	uking::behavior::AwarenessDarkAreaIgnore::calc	size pattern
+0x5947f4	32	uking::behavior::AwarenessDarkAreaIgnore::leave	size pattern
+0x594814	4	uking::behavior::AwarenessDarkAreaIgnore::loadParams	size pattern
+0x594818	204	uking::behavior::AwarenessDarkAreaIgnore::checkDerivedRuntimeTypeInfo	size pattern
+0x5948e4	92	uking::behavior::AwarenessDarkAreaIgnore::getRuntimeTypeInfo	size pattern
+0x594940	48	uking::behavior::AwarenessScale::ctor	size pattern
+0x594970	4	uking::behavior::AwarenessScale::dtor_null	size pattern
+0x594974	4	uking::behavior::AwarenessScale::dtorDelete	size pattern
+0x594978	8	uking::behavior::AwarenessScale::init_	size pattern
+0x594980	296	uking::behavior::AwarenessScale::enter	size pattern
+0x594aa8	4	uking::behavior::AwarenessScale::calc	size pattern
+0x594aac	312	uking::behavior::AwarenessScale::leave	size pattern
+0x594be4	156	uking::behavior::AwarenessScale::loadParams	size pattern
+0x594c80	204	uking::behavior::AwarenessScale::checkDerivedRuntimeTypeInfo	size pattern
+0x594d4c	92	uking::behavior::AwarenessScale::getRuntimeTypeInfo	size pattern
+0x594da8	72	uking::behavior::AwnHearingParamChange::ctor	size pattern
+0x594df0	36	uking::behavior::AwnHearingParamChange::dtor	size pattern
+0x594e14	4	uking::behavior::AwnHearingParamChange::dtorDelete	size pattern
+0x594e18	8	uking::behavior::AwnHearingParamChange::init_	size pattern
+0x594e20	168	uking::behavior::AwnHearingParamChange::enter	size pattern
+0x594ec8	4	uking::behavior::AwnHearingParamChange::calc	size pattern
+0x594ecc	32	uking::behavior::AwnHearingParamChange::leave	size pattern
+0x594eec	100	uking::behavior::AwnHearingParamChange::loadParams	size pattern
+0x594f50	204	uking::behavior::AwnHearingParamChange::checkDerivedRuntimeTypeInfo	size pattern
+0x59501c	92	uking::behavior::AwnHearingParamChange::getRuntimeTypeInfo	size pattern
+0x595078	48	uking::behavior::BattleTensionUp::ctor	size pattern
+0x5950a8	40	uking::behavior::BattleTensionUp::enter	size pattern
+0x5950d0	4	uking::behavior::BattleTensionUp::calc	size pattern
+0x597098	224	uking::behavior::BreakIceBlockAtAttackHit::calc	size pattern
+0x597178	4	uking::behavior::BreakIceBlockAtAttackHit::leave	size pattern
+0x59717c	4	uking::behavior::BreakIceBlockAtAttackHit::loadParams	size pattern
+0x597180	204	uking::behavior::BreakIceBlockAtAttackHit::checkDerivedRuntimeTypeInfo	size pattern
+0x59724c	92	uking::behavior::BreakIceBlockAtAttackHit::getRuntimeTypeInfo	size pattern
+0x5972a8	48	uking::behavior::CameraIndoorFlag::ctor	size pattern
+0x5972d8	152	uking::behavior::CameraIndoorFlag::enter	size pattern
+0x597370	152	uking::behavior::CameraIndoorFlag::leave	size pattern
+0x597408	204	uking::behavior::CameraIndoorFlag::checkDerivedRuntimeTypeInfo	size pattern
+0x5974d4	92	uking::behavior::CameraIndoorFlag::getRuntimeTypeInfo	size pattern
+0x597530	4	uking::behavior::CameraIndoorFlag::dtorDelete	size pattern
+0x597534	48	uking::behavior::CameraTalkFlag::ctor	size pattern
+0x597564	152	uking::behavior::CameraTalkFlag::enter	size pattern
+0x5975fc	152	uking::behavior::CameraTalkFlag::leave	size pattern
+0x597694	204	uking::behavior::CameraTalkFlag::checkDerivedRuntimeTypeInfo	size pattern
+0x597760	92	uking::behavior::CameraTalkFlag::getRuntimeTypeInfo	size pattern
+0x598f40	56	uking::behavior::ConditionReset::ctor	size pattern
+0x598f78	4	uking::behavior::ConditionReset::dtor_null	size pattern
+0x598f7c	4	uking::behavior::ConditionReset::dtorDelete	size pattern
+0x59a080	48	uking::behavior::CreateEaselBase::m14	size pattern
+0x59a0b0	8	uking::behavior::CreateEaselBase::shouldWakeCreatedActor	size pattern
+0x59aedc	48	uking::behavior::DisableBoneController::ctor	size pattern
+0x59af0c	4	uking::behavior::DisableBoneController::dtor_null	size pattern
+0x59af10	4	uking::behavior::DisableBoneController::dtorDelete	size pattern
+0x59af14	8	uking::behavior::DisableBoneController::init_	size pattern
+0x59af1c	4	uking::behavior::DisableBoneController::enter	size pattern
+0x59af20	8	uking::behavior::DisableBoneController::calc	size pattern
+0x59af28	4	uking::behavior::DisableBoneController::leave	size pattern
+0x59af2c	4	uking::behavior::DisableBoneController::loadParams	size pattern
+0x59af30	204	uking::behavior::DisableBoneController::checkDerivedRuntimeTypeInfo	size pattern
+0x59affc	92	uking::behavior::DisableBoneController::getRuntimeTypeInfo	size pattern
+0x59b058	48	uking::behavior::DisableCloth::ctor	size pattern
+0x59d15c	8	uking::behavior::EnemyFrontNeckRotate::checkDerivedRuntimeTypeInfo	size pattern
+0x59d164	92	uking::behavior::EnemyFrontNeckRotate::getRuntimeTypeInfo	size pattern
+0x59d1c0	52	uking::behavior::EnemyGanonBgmStop::ctor	size pattern
+0x59d1f4	4	uking::behavior::EnemyGanonBgmStop::dtor_null	size pattern
+0x59d1f8	4	uking::behavior::EnemyGanonBgmStop::dtorDelete	size pattern
+0x59d1fc	8	uking::behavior::EnemyGanonBgmStop::init_	size pattern
+0x59d204	8	uking::behavior::EnemyGanonBgmStop::enter	size pattern
+0x59f904	4	uking::behavior::ForceFixed::loadParams_null	size pattern
+0x5a3cd8	140	uking::behavior::HideLifeGage::leave	size pattern
+0x5a609c	128	uking::behavior::InvalidateCondition::loadParams	size pattern
+0x5a611c	204	uking::behavior::InvalidateCondition::checkDerivedRuntimeTypeInfo	size pattern
+0x5a61e8	92	uking::behavior::InvalidateCondition::getRuntimeTypeInfo	size pattern
+0x5a6244	48	uking::behavior::Invincible::ctor	size pattern
+0x5a6274	4	uking::behavior::Invincible::dtor_null	size pattern
+0x5a6278	4	uking::behavior::Invincible::dtorDelete	size pattern
+0x5a627c	8	uking::behavior::Invincible::init_	size pattern
+0x5a6284	296	uking::behavior::Invincible::enter	size pattern
+0x5a63ac	4	uking::behavior::Invincible::calc	size pattern
+0x5a63b0	292	uking::behavior::Invincible::leave	size pattern
+0x5a64d4	4	uking::behavior::Invincible::loadParams	size pattern
+0x5a64d8	204	uking::behavior::Invincible::checkDerivedRuntimeTypeInfo	size pattern
+0x5a65a4	92	uking::behavior::Invincible::getRuntimeTypeInfo	size pattern
+0x5a8450	204	uking::behavior::CancelMessageSendToPartsBase::checkDerivedRuntimeTypeInfo	size pattern
+0x5a851c	92	uking::behavior::CancelMessageSendToPartsBase::getRuntimeTypeInfo	size pattern
+0x5a8578	4	uking::behavior::CancelMessageSendToPartsBase::prepareMessage	size pattern
+0x5a857c	8	uking::behavior::CancelMessageSendToPartsBase::getMessageSender	size pattern
+0x5a8584	56	uking::behavior::NavMeshNonAvoidPlayer::ctor	size pattern
+0x5a85bc	4	uking::behavior::NavMeshNonAvoidPlayer::dtor_null	size pattern
+0x5a85c0	4	uking::behavior::NavMeshNonAvoidPlayer::dtorDelete	size pattern
+0x5a85c4	8	uking::behavior::NavMeshNonAvoidPlayer::init_	size pattern
+0x5a85cc	120	uking::behavior::NavMeshNonAvoidPlayer::enter	size pattern
+0x5a8644	4	uking::behavior::NavMeshNonAvoidPlayer::calc	size pattern
+0x5a8648	64	uking::behavior::NavMeshNonAvoidPlayer::leave	size pattern
+0x5a8688	4	uking::behavior::NavMeshNonAvoidPlayer::loadParams_null	size pattern
+0x5a868c	204	uking::behavior::NavMeshNonAvoidPlayer::checkDerivedRuntimeTypeInfo	size pattern
+0x5a8758	92	uking::behavior::NavMeshNonAvoidPlayer::getRuntimeTypeInfo	size pattern
+0x5a87b4	48	uking::behavior::NeckBattleMode::ctor	size pattern
+0x5a87e4	4	uking::behavior::NeckBattleMode::dtor_null	size pattern
+0x5a87e8	4	uking::behavior::NeckBattleMode::dtorDelete	size pattern
+0x5a87ec	8	uking::behavior::NeckBattleMode::init_	size pattern
+0x5a87f4	40	uking::behavior::NeckBattleMode::enter	size pattern
+0x5a881c	4	uking::behavior::NeckBattleMode::calc	size pattern
+0x5a8820	44	uking::behavior::NeckBattleMode::leave	size pattern
+0x5a884c	4	uking::behavior::NeckBattleMode::loadParams	size pattern
+0x5a8850	204	uking::behavior::NeckBattleMode::checkDerivedRuntimeTypeInfo	size pattern
+0x5a891c	92	uking::behavior::NeckBattleMode::getRuntimeTypeInfo	size pattern
+0x5a8978	64	uking::behavior::NeckParamChange::ctor	size pattern
+0x5a89b8	4	uking::behavior::NeckParamChange::dtor_null	size pattern
+0x5a89bc	4	uking::behavior::NeckParamChange::dtorDelete	size pattern
+0x5a89c0	8	uking::behavior::NeckParamChange::init_	size pattern
+0x5a89c8	292	uking::behavior::NeckParamChange::enter	size pattern
+0x5a8aec	264	uking::behavior::NeckParamChange::saveSpineParams	size pattern
+0x5a8bf4	280	uking::behavior::NeckParamChange::calc	size pattern
+0x5a8d0c	48	uking::behavior::NeckParamChange::leave	size pattern
+0x5a8d3c	164	uking::behavior::NeckParamChange::applyBoneControlSpineParams	size pattern
+0x5a8de0	324	uking::behavior::NeckParamChange::loadParams	size pattern
+0x5a8f24	204	uking::behavior::NeckParamChange::checkDerivedRuntimeTypeInfo	size pattern
+0x5a8ff0	92	uking::behavior::NeckParamChange::getRuntimeTypeInfo	size pattern
+0x5a904c	52	uking::behavior::NeckControlBase::ctor	size pattern
+0x5a9080	4	uking::behavior::NeckControlBase::dtor_null	size pattern
+0x5a9084	4	uking::behavior::NeckControlBase::dtorDelete	size pattern
+0x5a9088	8	uking::behavior::NeckControlBase::init_	size pattern
+0x5a9090	64	uking::behavior::NeckControlBase::enter	size pattern
+0x5a90d0	332	uking::behavior::NeckControlBase::calc	size pattern
+0x5a921c	8	uking::behavior::NeckControlBase::leave	size pattern
+0x5a9224	112	uking::behavior::NeckControlBase::loadParams	size pattern
+0x5a9294	204	uking::behavior::NeckControlBase::checkDerivedRuntimeTypeInfo	size pattern
+0x5a9360	92	uking::behavior::NeckControlBase::getRuntimeTypeInfo	size pattern
+0x5a93bc	4	uking::behavior::NeckControlBase::calcLookAtPos	size pattern
+0x5aae30	4	uking::behavior::NpcClerkCheck::loadParams	size pattern
+0x5aae34	204	uking::behavior::NpcClerkCheck::checkDerivedRuntimeTypeInfo	size pattern
+0x5aaf00	92	uking::behavior::NpcClerkCheck::getRuntimeTypeInfo	size pattern
+0x5abb98	4	uking::behavior::OffOcculutionCulling::loadParams	size pattern
+0x5abb9c	204	uking::behavior::OffOcculutionCulling::checkDerivedRuntimeTypeInfo	size pattern
+0x5abc68	92	uking::behavior::OffOcculutionCulling::getRuntimeTypeInfo	size pattern
+0x5abcc4	56	uking::behavior::OffSmallRagdollReaction::ctor	size pattern
+0x5abcfc	4	uking::behavior::OffSmallRagdollReaction::dtor_null	size pattern
+0x5abd00	4	uking::behavior::OffSmallRagdollReaction::dtorDelete	size pattern
+0x5abd04	8	uking::behavior::OffSmallRagdollReaction::init_	size pattern
+0x5abd0c	160	uking::behavior::OffSmallRagdollReaction::enter	size pattern
+0x5abdac	4	uking::behavior::OffSmallRagdollReaction::calc	size pattern
+0x5abdb0	152	uking::behavior::OffSmallRagdollReaction::leave	size pattern
+0x5abe48	4	uking::behavior::OffSmallRagdollReaction::loadParams_null	size pattern
+0x5abe4c	204	uking::behavior::OffSmallRagdollReaction::checkDerivedRuntimeTypeInfo	size pattern
+0x5abf18	92	uking::behavior::OffSmallRagdollReaction::getRuntimeTypeInfo	size pattern
+0x5abf74	48	uking::behavior::OnAnimalSupportNrmCalcFrontRay::ctor	size pattern
+0x5abfa4	4	uking::behavior::OnAnimalSupportNrmCalcFrontRay::dtor_null	size pattern
+0x5abfa8	4	uking::behavior::OnAnimalSupportNrmCalcFrontRay::dtorDelete	size pattern
+0x5abfac	8	uking::behavior::OnAnimalSupportNrmCalcFrontRay::init_	size pattern
+0x5abfb4	148	uking::behavior::OnAnimalSupportNrmCalcFrontRay::enter	size pattern
+0x5ac048	4	uking::behavior::OnAnimalSupportNrmCalcFrontRay::calc	size pattern
+0x5ac04c	152	uking::behavior::OnAnimalSupportNrmCalcFrontRay::leave	size pattern
+0x5ac0e4	4	uking::behavior::OnAnimalSupportNrmCalcFrontRay::loadParams	size pattern
+0x5ac0e8	204	uking::behavior::OnAnimalSupportNrmCalcFrontRay::checkDerivedRuntimeTypeInfo	size pattern
+0x5ac1b4	92	uking::behavior::OnAnimalSupportNrmCalcFrontRay::getRuntimeTypeInfo	size pattern
+0x5ac210	76	uking::behavior::OnChangeXLinkCreate::ctor	size pattern
+0x5ac25c	20	uking::behavior::OnChangeXLinkCreate::dtor	size pattern
+0x5ac270	4	uking::behavior::OnChangeXLinkCreate::dtorDelete	size pattern
+0x5ae030	92	uking::behavior::OnStateXLinkCreate::getRuntimeTypeInfo	size pattern
+0x5ae08c	8	uking::behavior::OnStateXLinkCreate::shouldEmitXLink	size pattern
+0x5af0ac	4	uking::behavior::PlayerEmitInterest::enter	size pattern
+0x5af6a0	4	uking::behavior::PlayerLandNoise::leave	size pattern
+0x5af6a4	4	uking::behavior::PlayerLandNoise::loadParams	size pattern
+0x5af6a8	168	uking::behavior::PlayerLandNoise::getNoiseLevel	size pattern
+0x5af750	132	uking::behavior::PlayerLandNoise::checkDerivedRuntimeTypeInfo	size pattern
+0x5af7d4	92	uking::behavior::PlayerLandNoise::getRuntimeTypeInfo	size pattern
+0x5af830	140	sead::RuntimeTypeInfo::Derive<uking::behavior::PlayerLandNoiseBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x5af8bc	56	uking::behavior::PlayerMoveNoise::ctor	size pattern
+0x5af8f4	4	uking::behavior::PlayerMoveNoise::enter	size pattern
+0x5af8f8	300	uking::behavior::PlayerMoveNoise::calc	size pattern
+0x5b0e08	4	uking::behavior::RemoveNavMeshObj::calc	size pattern
+0x5b0e0c	24	uking::behavior::RemoveNavMeshObj::leave	size pattern
+0x5b0e24	4	uking::behavior::RemoveNavMeshObj::loadParams	size pattern
+0x5b0e28	204	uking::behavior::RemoveNavMeshObj::checkDerivedRuntimeTypeInfo	size pattern
+0x5b0ef4	92	uking::behavior::RemoveNavMeshObj::getRuntimeTypeInfo	size pattern
+0x5b0f50	80	uking::behavior::RequestEventResident::ctor	size pattern
+0x5b0fa0	20	uking::behavior::RequestEventResident::dtor	size pattern
+0x5b0fb4	52	uking::behavior::RequestEventResident::dtorDelete	size pattern
+0x5b0fe8	8	uking::behavior::RequestEventResident::init_	size pattern
+0x5b0ff0	68	uking::behavior::RequestEventResident::enter	size pattern
+0x5b1034	4	uking::behavior::RequestEventResident::calc	size pattern
+0x5b2374	128	uking::behavior::SandwormTeraShapeChanger::loadParams	size pattern
+0x5b39f4	8	uking::behavior::SetAnimalSupportNormalCalc::init_	size pattern
+0x5b39fc	284	uking::behavior::SetAnimalSupportNormalCalc::enter	size pattern
+0x5b3b18	4	uking::behavior::SetAnimalSupportNormalCalc::calc	size pattern
+0x5b3b1c	148	uking::behavior::SetAnimalSupportNormalCalc::leave	size pattern
+0x5b3bb0	156	uking::behavior::SetAnimalSupportNormalCalc::loadParams	size pattern
+0x5b3c4c	204	uking::behavior::SetAnimalSupportNormalCalc::checkDerivedRuntimeTypeInfo	size pattern
+0x5b3d18	92	uking::behavior::SetAnimalSupportNormalCalc::getRuntimeTypeInfo	size pattern
+0x5b3d74	76	uking::behavior::SetAttension::ctor	size pattern
+0x5b3dc0	20	uking::behavior::SetAttension::dtor	size pattern
+0x5b3dd4	4	uking::behavior::SetAttension::dtorDelete	size pattern
+0x5b3dd8	8	uking::behavior::SetAttension::init_	size pattern
+0x5b3de0	72	uking::behavior::SetAttension::enter	size pattern
+0x5b3e28	4	uking::behavior::SetAttension::calc	size pattern
+0x5b3e2c	56	uking::behavior::SetAttension::leave	size pattern
+0x5b3e64	100	uking::behavior::SetAttension::loadParams	size pattern
+0x5b4590	204	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackA::checkDerivedRuntimeTypeInfo	size pattern
+0x5b465c	92	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackA::getRuntimeTypeInfo	size pattern
+0x5b46b8	72	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackA::dtorDelete	size pattern
+0x5b4700	204	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackB::checkDerivedRuntimeTypeInfo	size pattern
+0x5b47cc	92	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackB::getRuntimeTypeInfo	size pattern
+0x5b4828	72	uking::behavior::SetBasicThrownEnemyDCCallback::DamageCallbackB::dtorDelete	size pattern
+0x5b4ce8	4	uking::behavior::SetBoneControlNoSlow::loadParams	size pattern
+0x5b4cec	204	uking::behavior::SetBoneControlNoSlow::checkDerivedRuntimeTypeInfo	size pattern
+0x5b5140	108	uking::behavior::SetChemicalPowerBase::leave	size pattern
+0x5b51ac	100	uking::behavior::SetChemicalPowerBase::loadParams	size pattern
+0x5bb4e4	128	uking::behavior::SetXLinkProperty::loadParams	size pattern
+0x5bb564	204	uking::behavior::SetXLinkProperty::checkDerivedRuntimeTypeInfo	size pattern
+0x5bb630	92	uking::behavior::SetXLinkProperty::getRuntimeTypeInfo	size pattern
+0x5bb68c	52	uking::behavior::ShortRangeBattleAlignment::ctor	size pattern
+0x5bb6c0	116	uking::behavior::ShortRangeBattleAlignment::enter	size pattern
+0x5bb734	152	uking::behavior::ShortRangeBattleAlignment::calc	size pattern
+0x5bb7cc	56	uking::behavior::ShortRangeBattleAlignment::leave	size pattern
+0x5be274	4	uking::behavior::SiteBossSetFlinchFlag::loadParams	size pattern
+0x5be278	204	uking::behavior::SiteBossSetFlinchFlag::checkDerivedRuntimeTypeInfo	size pattern
+0x5be344	92	uking::behavior::SiteBossSetFlinchFlag::getRuntimeTypeInfo	size pattern
+0x5be424	48	uking::behavior::SoundStateLoad::ctor	size pattern
+0x5be454	148	uking::behavior::SoundStateLoad::enter	size pattern
+0x5be4e8	204	uking::behavior::SoundStateLoad::checkDerivedRuntimeTypeInfo	size pattern
+0x5be5b4	92	uking::behavior::SoundStateLoad::getRuntimeTypeInfo	size pattern
+0x5be610	4	uking::behavior::SoundStateLoad::dtorDelete	size pattern
+0x5be614	56	uking::behavior::SpeedEmitInterest::ctor	size pattern
+0x5fd088	8	ksys::act::ai::Query::hasPreDeleteCb()	size pattern
+0x5fd090	8	ksys::act::ai::Query::hasUpdateForPreDeleteCb()	size pattern
+0x5fd098	4	ksys::act::ai::Query::m6()	size pattern
+0x5fd09c	8	ksys::act::ai::Query::init_(sead::Heap*)	size pattern
+0x5fd0a4	8	ksys::act::ai::Query::updateForPreDelete()	size pattern
+0x5fd0ac	4	ksys::act::ai::Query::onPreDelete()	size pattern
+0x5fd0b0	112	ksys::act::ai::Query::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x5fd120	92	ksys::act::ai::Query::getRuntimeTypeInfo() const	size pattern
+0x5fd17c	20	ksys::act::ai::Query::~Query()	size pattern
+0x5fd190	52	ksys::act::ai::Query::~Query()	size pattern
+0x5fd1c4	8	ksys::act::ai::Query::doQuery()	size pattern
+0x5fd1cc	4	ksys::act::ai::Query::loadParams(evfl::QueryArg const&)	size pattern
+0x5fd1d0	140	sead::RuntimeTypeInfo::Derive<ksys::act::ai::Query>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x5fd25c	48	uking::query::BranchByGameOver::BranchByGameOver(ksys::act::ai::Query::InitArg const&)	size pattern
+0x5fd28c	20	uking::query::BranchByGameOver::~BranchByGameOver()	size pattern
+0x5ffd40	100	uking::query::CheckAddPorchItem::loadParams()	size pattern
+0x5ffda4	204	uking::query::CheckAddPorchItem::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x5ffe70	92	uking::query::CheckAddPorchItem::getRuntimeTypeInfo() const	size pattern
+0x5ffecc	48	uking::query::CheckAppPoint::CheckAppPoint(ksys::act::ai::Query::InitArg const&)	size pattern
+0x5ffefc	20	uking::query::CheckAppPoint::~CheckAppPoint()	size pattern
+0x5fff10	52	uking::query::CheckAppPoint::~CheckAppPoint()	size pattern
+0x5fff44	108	uking::query::CheckAppPoint::doQuery()	size pattern
+0x5fffb0	204	uking::query::CheckAppPoint::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x60007c	92	uking::query::CheckAppPoint::getRuntimeTypeInfo() const	size pattern
+0x6065f4	100	uking::query::CheckGetDemoTypeFromArg::loadParams()	size pattern
+0x606658	204	uking::query::CheckGetDemoTypeFromArg::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x606724	92	uking::query::CheckGetDemoTypeFromArg::getRuntimeTypeInfo() const	size pattern
+0x608c84	92	uking::query::CheckMiniGameTime::getRuntimeTypeInfo() const	size pattern
+0x6153b8	92	uking::query::IsAwakened::getRuntimeTypeInfo() const	size pattern
+0x615414	48	uking::query::IsBloodyMoonTrig::IsBloodyMoonTrig(ksys::act::ai::Query::InitArg const&)	size pattern
+0x615444	20	uking::query::IsBloodyMoonTrig::~IsBloodyMoonTrig()	size pattern
+0x615458	52	uking::query::IsBloodyMoonTrig::~IsBloodyMoonTrig()	size pattern
+0x61548c	28	uking::query::IsBloodyMoonTrig::doQuery()	size pattern
+0x6154a8	4	uking::query::IsBloodyMoonTrig::loadParams(evfl::QueryArg const&)	size pattern
+0x6154ac	4	uking::query::IsBloodyMoonTrig::loadParams()	size pattern
+0x6154b0	204	uking::query::IsBloodyMoonTrig::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x61557c	92	uking::query::IsBloodyMoonTrig::getRuntimeTypeInfo() const	size pattern
+0x6155d8	48	uking::query::IsCurrentAocFieldStage::IsCurrentAocFieldStage(ksys::act::ai::Query::InitArg const&)	size pattern
+0x615608	20	uking::query::IsCurrentAocFieldStage::~IsCurrentAocFieldStage()	size pattern
+0x61561c	52	uking::query::IsCurrentAocFieldStage::~IsCurrentAocFieldStage()	size pattern
+0x615650	16	uking::query::IsCurrentAocFieldStage::doQuery()	size pattern
+0x615660	4	uking::query::IsCurrentAocFieldStage::loadParams(evfl::QueryArg const&)	size pattern
+0x615a10	4	uking::query::IsEquipedDyedArmor::loadParams()	size pattern
+0x615a14	204	uking::query::IsEquipedDyedArmor::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x615ae0	92	uking::query::IsEquipedDyedArmor::getRuntimeTypeInfo() const	size pattern
+0x615b3c	48	uking::query::IsEquippedEnableDye::IsEquippedEnableDye(ksys::act::ai::Query::InitArg const&)	size pattern
+0x615b6c	20	uking::query::IsEquippedEnableDye::~IsEquippedEnableDye()	size pattern
+0x615b80	52	uking::query::IsEquippedEnableDye::~IsEquippedEnableDye()	size pattern
+0x615bb4	92	uking::query::IsEquippedEnableDye::doQuery	size pattern
+0x615c10	4	uking::query::IsEquippedEnableDye::loadParams(evfl::QueryArg const&)	size pattern
+0x615c14	4	uking::query::IsEquippedEnableDye::loadParams()	size pattern
+0x615c18	204	uking::query::IsEquippedEnableDye::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x615ce4	92	uking::query::IsEquippedEnableDye::getRuntimeTypeInfo() const	size pattern
+0x615d40	48	uking::query::IsEquippedWithLowerBody::IsEquippedWithLowerBody(ksys::act::ai::Query::InitArg const&)	size pattern
+0x615d70	20	uking::query::IsEquippedWithLowerBody::~IsEquippedWithLowerBody()	size pattern
+0x616268	92	uking::query::IsHorseNumMax::getRuntimeTypeInfo() const	size pattern
+0x6162c4	48	uking::query::IsIgnitionByArrowFire::IsIgnitionByArrowFire(ksys::act::ai::Query::InitArg const&)	size pattern
+0x6162f4	20	uking::query::IsIgnitionByArrowFire::~IsIgnitionByArrowFire()	size pattern
+0x6172dc	92	uking::query::IsOnEnterDungeonFlag::getRuntimeTypeInfo() const	size pattern
+0x617338	48	uking::query::IsOnInstEventFlag::IsOnInstEventFlag(ksys::act::ai::Query::InitArg const&)	size pattern
+0x617368	20	uking::query::IsOnInstEventFlag::~IsOnInstEventFlag()	size pattern
+0x61737c	52	uking::query::IsOnInstEventFlag::~IsOnInstEventFlag()	size pattern
+0x618584	92	uking::query::IsSuccessEndLastDemoAction::getRuntimeTypeInfo() const	size pattern
+0x618f3c	52	uking::query::RandomChoice3::~RandomChoice3()	size pattern
+0x618f70	44	uking::query::RandomChoice3::doQuery()	size pattern
+0x618f9c	4	uking::query::RandomChoice3::loadParams(evfl::QueryArg const&)	size pattern
+0x618fa0	4	uking::query::RandomChoice3::loadParams()	size pattern
+0x618fa4	204	uking::query::RandomChoice3::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x619070	92	uking::query::RandomChoice3::getRuntimeTypeInfo() const	size pattern
+0x6190cc	48	uking::query::RandomChoice4::RandomChoice4(ksys::act::ai::Query::InitArg const&)	size pattern
+0x6190fc	20	uking::query::RandomChoice4::~RandomChoice4()	size pattern
+0x619110	52	uking::query::RandomChoice4::~RandomChoice4()	size pattern
+0x61a254	4	uking::query::WhatDayOfTheWeek::loadParams()	size pattern
+0x61a258	204	uking::query::WhatDayOfTheWeek::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x61a324	92	uking::query::WhatDayOfTheWeek::getRuntimeTypeInfo() const	size pattern
+0x61a380	48	uking::query::WhatDungeonType::WhatDungeonType(ksys::act::ai::Query::InitArg const&)	size pattern
+0x61a3b0	20	uking::query::WhatDungeonType::~WhatDungeonType()	size pattern
+0x61a3c4	52	uking::query::WhatDungeonType::~WhatDungeonType()	size pattern
+0x61a3f8	36	uking::query::WhatDungeonType::doQuery()	size pattern
+0x61a41c	4	uking::query::WhatDungeonType::loadParams(evfl::QueryArg const&)	size pattern
+0x61a420	4	uking::query::WhatDungeonType::loadParams()	size pattern
+0x61a424	204	uking::query::WhatDungeonType::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x61a4f0	92	uking::query::WhatDungeonType::getRuntimeTypeInfo() const	size pattern
+0x65571c	4	uking::act::DamageManagerBase::~DamageManagerBase()	size pattern
+0x655720	4	non-virtual thunk to uking::act::DamageManagerBase::~DamageManagerBase()	size pattern
+0x655724	8	non-virtual thunk to uking::act::DamageManagerBase::~DamageManagerBase()	size pattern
+0x65572c	204	uking::act::Struct20::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x6557f8	92	uking::act::Struct20::getRuntimeTypeInfo() const	size pattern
+0x655854	4	uking::act::Struct20::~Struct20()	size pattern
+0x655858	20	uking::act::Struct20::reset()	size pattern
+0x65586c	112	uking::act::FootRotationRideInfo::dtor	size pattern
+0x6558dc	120	uking::act::FootRotationRideInfo::dtorDelete	size pattern
+0x655954	84	uking::act::FootRotationRideInfo::unbindBoneHandles	size pattern
+0x6559a8	160	uking::act::FootRotationRideInfo::onRide	size pattern
+0x655a48	24	uking::act::FootRotationRideInfo::onUnride	size pattern
+0x655a60	228	uking::act::FootRotationRideInfo::init	size pattern
+0x65ec18	56	ksys::act::ai::Query* ksys::act::ai::QueryFactory::make<uking::query::IsRideHorse>(ksys::act::ai::Query::InitArg const&, sead::Heap*)	size pattern
+0x65ec50	56	ksys::act::ai::Query* ksys::act::ai::QueryFactory::make<uking::query::CheckHorseTakenOut>(ksys::act::ai::Query::InitArg const&, sead::Heap*)	size pattern
+0x66ca9c	100	uking::act::ClothReactionSubUnit::dtor	size pattern
+0x66cb00	88	uking::act::ClothReactionBgGround::dtorDelete	size pattern
+0x66cb58	64	uking::act::ClothReactionWall::deactivate	size pattern
+0x66cb98	88	uking::act::ClothReactionWall::dtorDelete	size pattern
+0x66cbf0	64	uking::act::ClothReactionDamage::deactivate	size pattern
+0x66cc30	100	uking::act::ClothReactionDamage::dtor	size pattern
+0x66cc94	88	uking::act::ClothReactionDamage::dtorDelete	size pattern
+0x66ccec	64	uking::act::ClothReactionPlayerMtx::dtor	size pattern
+0x66cd2c	72	uking::act::ClothReactionPlayerMtx::dtorDelete	size pattern
+0x68f1c0	236	uking::act::resetStalPartActorLink	size pattern
+0x68f2ac	12	uking::act::getStalHeadPartsActorName	size pattern
+0x68f2b8	12	uking::act::getStalLeftArmPartsActorName	size pattern
+0x68f2c4	236	uking::act::addStalHeadPartActorRef	size pattern
+0x6b0c80	28	uking::act::ThroughArrowDamageCallback::call	size pattern
+0x6b0c9c	204	uking::act::ThroughArrowDamageCallback::checkDerivedRuntimeTypeInfo	size pattern
+0x6b0d68	92	uking::act::ThroughArrowDamageCallback::getRuntimeTypeInfo	size pattern
+0x6b0dc4	72	uking::act::ThroughArrowDamageCallback::dtorDelete	size pattern
+0x6b0e0c	160	uking::act::BlowOffDamageCallback::call	size pattern
+0x6b0eac	204	uking::act::BlowOffDamageCallback::checkDerivedRuntimeTypeInfo	size pattern
+0x6b0f78	92	uking::act::BlowOffDamageCallback::getRuntimeTypeInfo	size pattern
+0x6b276c	92	uking::act::AppearFromTargetDamageCallback::getRuntimeTypeInfo	size pattern
+0x6b27c8	72	uking::act::AppearFromTargetDamageCallback::dtorDelete	size pattern
+0x6b2810	320	uking::act::PlayerDamageCallback::call	size pattern
+0x6b2950	204	uking::act::PlayerDamageCallback::checkDerivedRuntimeTypeInfo	size pattern
+0x6b2a1c	92	uking::act::PlayerDamageCallback::getRuntimeTypeInfo	size pattern
+0x6b2a78	72	uking::act::PlayerDamageCallback::dtorDelete	size pattern
+0x6bffb8	80	uking::action::CameraEventAnim::~CameraEventAnim()	size pattern
+0x6c0008	88	uking::action::CameraEventAnim::~CameraEventAnim()	size pattern
+0x6c0060	8	uking::action::CameraEvent::getSoundListenerMode	size pattern
+0x6c1f98	4	uking::action::CameraEventAnimBase::initTargetActor	size pattern
+0x6c2710	80	uking::action::CameraEventAnimFlow::~CameraEventAnimFlow()	size pattern
+0x6c2760	88	uking::action::CameraEventAnimFlow::~CameraEventAnimFlow()	size pattern
+0x6c27b8	80	uking::action::CameraEventAnimFlow::dtor	size pattern
+0x6c2808	88	uking::action::CameraEventAnimFlow::dtorDelete	size pattern
+0x6c2860	140	sead::RuntimeTypeInfo::Derive<uking::action::CameraEventAnimFlowBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x6c28ec	56	uking::action::CameraEventAnimFlowAbs::ctor	size pattern
+0x6c2924	300	uking::action::CameraEventAnimFlowAbs::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x6c2a50	92	uking::action::CameraEventAnimFlowAbs::getRuntimeTypeInfo() const	size pattern
+0x6c2aac	80	uking::action::CameraEventAnimFlowBase::~CameraEventAnimFlowBase()	size pattern
+0x6c2afc	88	uking::action::CameraEventAnimFlowAbs::~CameraEventAnimFlowAbs()	size pattern
+0x6c2b54	8	uking::action::CameraEventAnimFlowAbs::isAbsolute	size pattern
+0x6c2b5c	80	uking::action::CameraEventAnimFlowAbs::dtor	size pattern
+0x6c2bac	88	uking::action::CameraEventAnimFlowAbs::dtorDelete	size pattern
+0x6c2c04	60	uking::action::CameraEventAnimFlowBase::ctor	size pattern
+0x6c36a8	8	uking::action::CameraEvent::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x6c36b0	92	uking::action::CameraEvent::getRuntimeTypeInfo() const	size pattern
+0x6c370c	52	uking::action::CameraEvent::~CameraEvent()	size pattern
+0x6d4d8c	12	uking::action::CameraEventTalkManualCtrl::getFovyFar	size pattern
+0x6d4d98	12	uking::action::CameraEventTalkManualCtrl::getConnect	size pattern
+0x6d4da4	12	uking::action::CameraEventTalkManualCtrl::isNoConnect	size pattern
+0x6d4db0	216	uking::action::CameraEventTalkManualCtrl::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x6d4e88	92	uking::action::CameraEventTalkManualCtrl::getRuntimeTypeInfo() const	size pattern
+0x6d4ee4	80	uking::action::CameraEventTalkManualCtrlBase::~CameraEventTalkManualCtrlBase()	size pattern
+0x6d5f60	8	uking::action::CameraEventTalkManualCtrlBase::getRadiusFar	size pattern
+0x6d5f68	12	uking::action::CameraEventTalkManualCtrlBase::getFovyNear	size pattern
+0x6d5f74	12	uking::action::CameraEventTalkManualCtrlBase::getFovyFar	size pattern
+0x6d6688	12	uking::action::CameraEventTalkManualCtrlRet::getFovyNear	size pattern
+0x6d6694	12	uking::action::CameraEventTalkManualCtrlRet::getFovyFar	size pattern
+0x6e9a80	4	nullsub_2372	size pattern
+0x6e9a84	4	j__ZdlPv_314	size pattern
+0x6e9a88	4	uking::action::CameraStateEntry::invokeCallback	size pattern
+0x71e580	4	nullsub_2427	size pattern
+0x71e584	4	j__ZdlPv_339	size pattern
+0x71eafc	8	uking::OpenWorldStageArg::getMapName	size pattern
+0x71eb04	8	uking::OpenWorldStageArg::getMapArea	size pattern
+0x71eb0c	8	uking::OpenWorldStageArg::m10	size pattern
+0x71eb14	8	uking::OpenWorldStageArg::getStartType	size pattern
+0x71eb1c	8	uking::OpenWorldStageArg::isTriggeredByStageSelect	size pattern
+0x71ebb0	204	uking::IndoorStageBinder::checkDerivedRuntimeTypeInfo	size pattern
+0x71ec7c	92	uking::IndoorStageBinder::getRuntimeTypeInfo	size pattern
+0x71ecd8	4	uking::IndoorStageBinder::dtor	size pattern
+0x71ecdc	36	uking::IndoorStageBinder::dtorDelete	size pattern
+0x71ed00	8	uking::IndoorStageBinder::getType	size pattern
+0x71ed08	8	uking::IndoorStageBinder::setHeap	size pattern
+0x71ed10	8	uking::IndoorStageBinder::m6	size pattern
+0x71ed18	36	uking::IndoorStageBinder::hasSaveSlotMaybe	size pattern
+0x71ed3c	8	uking::IndoorStageBinder::getMapName	size pattern
+0x73004c	176	sead::DebugMenuPage<sead::DebugMenuItem>::~DebugMenuPage()	size pattern
+0x7300fc	184	sead::GameConfig::GameConfigDebugMenuPage::~GameConfigDebugMenuPage()	size pattern
+0x7346b8	4	uking::ViewerStage::m13_null	size pattern
+0x7347e4	4	j__ZdlPv_365	size pattern
+0x738f68	4	uking::action::PlayerBindSheikPad::loadParams_()	size pattern
+0x738f6c	132	uking::action::PlayerBindSheikPad::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x738ff0	92	uking::action::PlayerBindSheikPad::getRuntimeTypeInfo() const	size pattern
+0x73904c	48	uking::action::PlayerBow::PlayerBow(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x747f60	124	uking::action::PlayerDestinationTurn::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x747fdc	112	uking::action::PlayerDestinationTurn::calc_()	size pattern
+0x74804c	4	uking::action::PlayerDestinationTurn::leave_()	size pattern
+0x748050	432	uking::action::PlayerDestinationTurn::updateAnimation	size pattern
+0x748200	220	uking::action::PlayerDestinationTurn::loadParams_()	size pattern
+0x7482dc	132	uking::action::PlayerDestinationTurn::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x748360	92	uking::action::PlayerDestinationTurn::getRuntimeTypeInfo() const	size pattern
+0x7483bc	52	uking::action::PlayerDestinationTurn::~PlayerDestinationTurn()	size pattern
+0x7483f0	8	uking::action::PlayerDestinationTurn::isChangeable() const	size pattern
+0x748aec	76	uking::action::PlayerDestinationTurnStarter::~PlayerDestinationTurnStarter()	size pattern
+0x748b38	8	uking::action::PlayerDestinationTurnStarter::init_(sead::Heap*)	size pattern
+0x74e5f4	92	uking::action::PlayerGrabReady::getRuntimeTypeInfo() const	size pattern
+0x74e650	52	uking::action::PlayerGrabReady::~PlayerGrabReady()	size pattern
+0x74e684	8	uking::action::PlayerGrabReady::isChangeable() const	size pattern
+0x74f6d8	132	uking::action::PlayerGrabUpAnmStop::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x74f75c	92	uking::action::PlayerGrabUpAnmStop::getRuntimeTypeInfo() const	size pattern
+0x74f7b8	52	uking::action::PlayerGrabUpAnmStop::~PlayerGrabUpAnmStop()	size pattern
+0x74f7ec	8	uking::action::PlayerGrabUpAnmStop::isChangeable() const	size pattern
+0x755628	4	uking::action::PlayerIceBlockRemove::leave_()	size pattern
+0x75562c	132	uking::action::PlayerIceBlockRemove::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x7556b0	92	uking::action::PlayerIceBlockRemove::getRuntimeTypeInfo() const	size pattern
+0x75570c	68	uking::action::PlayerIceBlockRemove::~PlayerIceBlockRemove()	size pattern
+0x755750	76	uking::action::PlayerIceBlockRemove::~PlayerIceBlockRemove()	size pattern
+0x75579c	8	uking::action::PlayerIceBlockRemove::isChangeable() const	size pattern
+0x756b88	156	uking::action::PlayerKokkoGlide::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x756c24	176	uking::action::PlayerKokkoGlide::calc_()	size pattern
+0x756cd4	60	uking::action::PlayerKokkoGlide::leave_()	size pattern
+0x75a344	92	uking::action::PlayerLand::getRuntimeTypeInfo() const	size pattern
+0x75a3a0	52	uking::action::PlayerLand::~PlayerLand()	size pattern
+0x75a3d4	8	uking::action::PlayerLand::isChangeable() const	size pattern
+0x75a3dc	56	uking::action::PlayerLandDamage::PlayerLandDamage(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x75c8c4	52	uking::action::PlayerLookAtObject::initLookAtParams	size pattern
+0x75c8f8	204	uking::action::PlayerLookAtObject::applyLookAt	size pattern
+0x75c9c4	84	uking::action::PlayerLookAtObject::applyLookAtToLinkedProc	size pattern
+0x75ca18	4	uking::action::PlayerLookAtObject::loadParams_()	size pattern
+0x75ca1c	216	uking::action::PlayerLookAtObject::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x75caf4	92	uking::action::PlayerLookAtObject::getRuntimeTypeInfo() const	size pattern
+0x75cb50	52	uking::action::PlayerLookAtTheFront::PlayerLookAtTheFront(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x75cb84	20	uking::action::PlayerLookAtTheFront::~PlayerLookAtTheFront()	size pattern
+0x760a04	4	uking::action::PlayerNavMeshMove::leave_()	size pattern
+0x76ef68	92	uking::action::PlayerSitEnd::getRuntimeTypeInfo() const	size pattern
+0x76efc4	52	uking::action::PlayerSitEnd::~PlayerSitEnd()	size pattern
+0x76eff8	8	uking::action::PlayerSitEnd::isChangeable() const	size pattern
+0x76f000	48	uking::action::PlayerSitStart::PlayerSitStart(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x76f030	432	uking::action::PlayerSitStart::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x76f1e0	84	uking::action::PlayerSitStart::calc_()	size pattern
+0x76f234	40	uking::action::PlayerSitStart::leave_()	size pattern
+0x76f25c	132	uking::action::PlayerSitStart::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x76f2e0	92	uking::action::PlayerSitStart::getRuntimeTypeInfo() const	size pattern
+0x76f33c	52	uking::action::PlayerSitStart::~PlayerSitStart()	size pattern
+0x76f370	8	uking::action::PlayerSitStart::isChangeable() const	size pattern
+0x76f378	52	uking::action::PlayerSitWait::PlayerSitWait(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x76f3ac	96	uking::action::PlayerSitWait::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x77be44	8	uking::action::PlayerTurnInner::init_(sead::Heap*)	size pattern
+0x77be4c	60	uking::action::PlayerTurnInner::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x77be88	148	uking::action::PlayerTurnInner::calc_()	size pattern
+0x77bf1c	76	uking::action::PlayerTurnInner::leave_()	size pattern
+0x7802b0	376	uking::action::PlayerWallDashUp::calc_()	size pattern
+0x780428	20	uking::action::PlayerWallDashUp::leave_()	size pattern
+0x78043c	128	uking::action::PlayerWallDashUp::loadParams_()	size pattern
+0x7804bc	132	uking::action::PlayerWallDashUp::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x780540	92	uking::action::PlayerWallDashUp::getRuntimeTypeInfo() const	size pattern
+0x78059c	52	uking::action::PlayerWallDashUp::~PlayerWallDashUp()	size pattern
+0x7805d0	8	uking::action::PlayerWallDashUp::isChangeable() const	size pattern
+0x7805d8	52	uking::action::PlayerWallJump::PlayerWallJump(ksys::act::ai::ActionBase::InitArg const&)	size pattern
+0x78060c	76	uking::action::PlayerWallJump::isFinished() const	size pattern
+0x780658	304	uking::action::PlayerWallJump::enter_(ksys::act::ai::InlineParamPack*)	size pattern
+0x780788	256	uking::action::PlayerWallJump::updateMoveASKeys	size pattern
+0x780888	240	uking::action::PlayerWallJump::calc_()	size pattern
+0x780978	4	uking::action::PlayerWallJump::leave_()	size pattern
+0x78097c	100	uking::action::PlayerWallJump::loadParams_()	size pattern
+0x7ad168	36	uking::act::PlayerInfo::Info5::~Info5()	size pattern
+0x7ad18c	8	uking::act::return1_0	size pattern
+0x7ad194	48	uking::act::PlayerInfo::Info6::Info6()	size pattern
+0x7ad1c4	4	uking::act::PlayerInfo::Info6::~Info6()	size pattern
+0x7f410c	88	uking::sendMessageToDebugBoardMgrOnProcessingThread	size pattern
+0x7f4164	40	sinit_DebugBoardTransceiver2	size pattern
+0x7f418c	20	uking::debugBoardBroker3TransceiverRef_ctor	size pattern
+0x7f41a0	84	uking::deregisterTransceiverFromDebugBoardBroker3	size pattern
+0x7f41f4	80	uking::deleteDebugBoardBroker3TransceiverOwner	size pattern
+0x7f4244	76	uking::registerTransceiverToDebugBoardBroker3	size pattern
+0x7f4290	20	uking::debugBoardTransceiverIdRegister1_ctor	size pattern
+0x7f42a4	4	nullsub_2614	size pattern
+0x7f42a8	4	j__ZdlPv_386	size pattern
+0x7f42ac	48	uking::setDebugBoardTransceiverIdGlobal1	size pattern
+0x7f42dc	40	sinit_DebugBoardBroker	size pattern
+0x7f4304	20	uking::debugBoardBroker1TransceiverRef_ctor	size pattern
+0x7f4318	84	uking::deregisterTransceiverFromDebugBoardBroker1	size pattern
+0x7f436c	80	uking::deregisterTransceiverFromDebugBoardBroker1Delete	size pattern
+0x7f43bc	76	uking::registerTransceiverToDebugBoardBroker1	size pattern
+0x7f4408	20	uking::DebugBoardMessageSender::ctor	size pattern
+0x85e690	8	uking::act::isCameraTwistDecayDisabled	size pattern
+0x85e698	8	uking::act::getCameraPrepareInitBufferCount	size pattern
+0x872de4	4	j__ZdlPv_431	size pattern
+0x872de8	144	uking::ui::PageScrollPart::init	size pattern
+0x873644	12	uking::ui::ShortCutListItem::onLeaveView	size pattern
+0x873650	8	uking::ui::ShortCutListItem::onCloseEnd	size pattern
+0x884244	4	uking::ui::StaminaGaugePart::onUpdateHook	size pattern
+0x884248	4	uking::ui::StaminaGaugePart::onOpenHook	size pattern
+0x88424c	112	uking::ui::StaminaGaugePart::checkDerivedRuntimeTypeInfo	size pattern
+0x8842bc	92	uking::ui::StaminaGaugePart::getRuntimeTypeInfo	size pattern
+0x8c4a84	240	uking::ui::MapIconFireEntry::updateVisibilityAnimated	size pattern
+0x8c4b74	212	uking::ui::MapIconWaterEntry::updateVisibilityInstant	size pattern
+0x8c4c48	240	uking::ui::MapIconWaterEntry::updateVisibilityAnimated	size pattern
+0x8c4d38	212	uking::ui::MapIconWindEntry::updateVisibilityInstant	size pattern
+0x8f16b4	8	uking::ui::ShortCutItemIconPart::closeSpIcon	size pattern
+0x8f16bc	8	uking::ui::ShortCutItemIconPart::setParamValue	size pattern
+0x8f16c4	20	uking::ui::ShortCutItemIconPart::clearParam	size pattern
+0x8f16d8	72	uking::ui::ShortCutItemIconPart::setBombLoopAnim	size pattern
+0x8f1720	56	uking::ui::ShortCutItemIconPart::setBombLoopAnimAtFrame	size pattern
+0x8f1758	28	uking::ui::ShortCutItemIconPart::setCategoryIconFrame	size pattern
+0x9157ec	4	ksys::frm::State<uking::ui::ScreenAppMapDungeon>::~State()	size pattern
+0x92a2e8	36	uking::ui::ScreenChangeController::dtorDelete	size pattern
+0x92a30c	40	uking::ui::ScreenChangeController::dtorDelete_thunk108	size pattern
+0x92a334	40	uking::ui::ScreenChangeController::dtorDelete_thunk110	size pattern
+0x92a35c	52	uking::ui::ScreenChangeController::getLayoutName_	size pattern
+0x930e6c	16	uking::ui::ScreenGamePadBG::onScreensLoaded	size pattern
+0x930e7c	4	nullsub_2967	size pattern
+0x930e80	236	uking::ui::ScreenGamePadBG::onInitBeforeStageGen	size pattern
+0x930f6c	132	uking::ui::ScreenGamePadBG::checkDerivedRuntimeTypeInfo	size pattern
+0x930ff0	92	uking::ui::ScreenGamePadBG::getRuntimeTypeInfo	size pattern
+0x93104c	8	uking::ui::ScreenGamePadBG::isEnableControl	size pattern
+0x931054	68	uking::ui::ScreenGameTitle::ctor	size pattern
+0x932f74	132	uking::ui::ScreenLastComplete::checkDerivedRuntimeTypeInfo	size pattern
+0x932ff8	92	uking::ui::ScreenLastComplete::getRuntimeTypeInfo	size pattern
+0x933054	68	uking::ui::ScreenLoadingWeapon::ctor	size pattern
+0x94a5b0	8	uking::ui::ScreenOPtext::dtor_thunk110	size pattern
+0x94d8cc	16	uking::ui::ScreenPauseMenuBG::onScreensLoaded	size pattern
+0x94d8dc	16	uking::ui::ScreenPauseMenuBG::onInitBeforeStageGen	size pattern
+0x94d8ec	20	uking::ui::ScreenPauseMenuBG::onUpdate	size pattern
+0x94d900	136	uking::ui::ScreenPauseMenuBG::openWithBlur	size pattern
+0x94d988	104	uking::ui::ScreenPauseMenuBG::closeWithBlur	size pattern
+0x94d9f0	132	uking::ui::ScreenPauseMenuBG::checkDerivedRuntimeTypeInfo	size pattern
+0x94da74	92	uking::ui::ScreenPauseMenuBG::getRuntimeTypeInfo	size pattern
+0x94dad0	68	uking::ui::ScreenPauseMenuEiketsu::ctor	size pattern
+0x94db14	4	uking::ui::ScreenPauseMenuEiketsu::dtor	size pattern
+0x94db18	8	uking::ui::ScreenPauseMenuEiketsu::dtor_thunk108	size pattern
+0x94db20	8	uking::ui::ScreenPauseMenuEiketsu::dtor_thunk110	size pattern
+0x94db28	36	uking::ui::ScreenPauseMenuEiketsu::dtorDelete	size pattern
+0x94db4c	40	uking::ui::ScreenPauseMenuEiketsu::dtorDelete_thunk108	size pattern
+0x94db74	40	uking::ui::ScreenPauseMenuEiketsu::dtorDelete_thunk110	size pattern
+0x94db9c	52	uking::ui::ScreenPauseMenuEiketsu::getLayoutName_	size pattern
+0x94dbd0	64	uking::ui::ScreenPauseMenuEiketsu::initializeImpl	size pattern
+0x94dc10	140	uking::ui::ScreenPauseMenuEiketsu::onUpdate	size pattern
+0x95f558	8	uking::ui::ScreenPauseMenu::pouchReceiveMessage	size pattern
+0x95f560	8	uking::ui::ScreenPauseMenu::systemWindowOpenReceiveMessage	size pattern
+0x95f568	8	uking::ui::ScreenPauseMenu::recipeOpenReceiveMessage	size pattern
+0x95f570	8	uking::ui::ScreenPauseMenu::warningWindowOpenReceiveMessage	size pattern
+0x95f578	8	uking::ui::ScreenPauseMenu::cantUseHeroSoulWindowOpenReceiveMessage	size pattern
+0x95f5a0	8	uking::ui::ScreenPauseMenu::changeDisplayReceiveMessage	size pattern
+0x95f5a8	4	ksys::frm::State<uking::ui::ScreenPauseMenu>::~State()	size pattern
+0x962474	8	uking::ui::ScreenRupee::appearCountReceiveMessage	size pattern
+0x965ca8	4	uking::ui::ScreenShopBG::dtor	size pattern
+0x965cac	8	uking::ui::ScreenShopBG::dtor_thunk108	size pattern
+0x965cb4	8	uking::ui::ScreenShopBG::dtor_thunk110	size pattern
+0x965cbc	36	uking::ui::ScreenShopBG::dtorDelete	size pattern
+0x965ce0	40	uking::ui::ScreenShopBG::dtorDelete_thunk108	size pattern
+0x965d08	40	uking::ui::ScreenShopBG::dtorDelete_thunk110	size pattern
+0x965d30	52	uking::ui::ScreenShopBG::getLayoutName_	size pattern
+0x975020	4	uking::ui::StaffRollPart::setText	size pattern
+0x97513c	76	uking::ui::ScreenSystemWindowNoBtn::ctor	size pattern
+0x975188	4	uking::ui::ScreenSystemWindowNoBtn::dtor	size pattern
+0x97519c	36	uking::ui::ScreenSystemWindowNoBtn::dtorDelete	size pattern
+0x9751c0	40	uking::ui::ScreenSystemWindowNoBtn::dtorDelete_thunk108	size pattern
+0x9751e8	40	uking::ui::ScreenSystemWindowNoBtn::dtorDelete_thunk110	size pattern
+0x975210	52	uking::ui::ScreenSystemWindowNoBtn::getLayoutName_	size pattern
+0x975244	392	uking::ui::ScreenSystemWindowNoBtn::openWithMessage	size pattern
+0x9753cc	40	uking::ui::ScreenSystemWindowNoBtn::playFadeOutAnim	size pattern
+0x9753f4	76	uking::ui::ScreenSystemWindowNoBtn::initializeImpl	size pattern
+0x975440	100	uking::ui::ScreenSystemWindowNoBtn::onUpdate	size pattern
+0x97d898	8	uking::ui::ScreenWolfLinkHeartGauge::dtor_thunk110	size pattern
+0x97d8a0	36	uking::ui::ScreenWolfLinkHeartGauge::dtorDelete	size pattern
+0x97d8c4	40	uking::ui::ScreenWolfLinkHeartGauge::dtorDelete_thunk108	size pattern
+0x99b5fc	40	uking::ui::isDebugBoardInactiveMaybe	size pattern
+0x99b644	40	uking::ui::isHeartGaugeDemoPlaying	size pattern
+0x9a5788	4	uking::ui::isPictureBookDownloadDone	size pattern
+0x9a578c	324	uking::ui::startShiekSensorDownload	size pattern
+0x9a58d0	220	uking::ui::startShiekSensorPlusDownloadDemo	size pattern
+0x9a59ac	184	uking::ui::startShiekSensorMoveIconDownload	size pattern
+0x9a5a64	72	uking::ui::startShiekSensorGaugeDemo	size pattern
+0x9a5aac	20	uking::ui::isShiekSensorGaugeDemoPlaying	size pattern
+0x9ce3d0	88	nn::vfx::detail::AllocFromStaticHeap(unsigned long, unsigned long)	size pattern
+0x9ce428	32	nn::vfx::detail::FreeFromStaticHeap(void*)	size pattern
+0x9ce448	16	nn::vfx::detail::GetAllocatedSizeFromStaticHeap()	size pattern
+0x9ce458	16	nn::vfx::detail::SetDynamicHeap(nn::vfx::Heap*)	size pattern
+0x9ce468	16	nn::vfx::detail::GetDynamicHeap()	size pattern
+0x9ce4a0	44	nn::vfx::detail::OutputWarning(char const*, ...)	size pattern
+0x9ce4cc	124	nn::vfx::detail::FreeFromDynamicHeap(void*, bool)	size pattern
+0x9ce548	140	nn::vfx::detail::InitializeDelayFreeList(int)	size pattern
+0x9ce5d4	176	nn::vfx::detail::FinalizeDelayFreeList()	size pattern
+0x9ce684	136	nn::vfx::detail::FlushDelayFreeList()	size pattern
+0x9ce70c	20	nn::vfx::detail::SetSuppressOutputLog(bool)	size pattern
+0x9ce720	44	nn::vfx::detail::OutputLog(char const*, ...)	size pattern
+0x9e9108	20	nn::vfx::G3dPrimitive::GetVertexBufferSize(int) const	size pattern
+0x9faa40	16	sead::MainFileDevice::isMatchDevice_(sead::HandleBase const*) const	size pattern
+0x9faa50	8	sead::MainFileDevice::doIsAvailable_() const	size pattern
+0x9faa58	12	sead::MainFileDevice::doOpen_(sead::FileHandle*, sead::SafeStringBase<char> const&, sead::FileDevice::FileOpenFlag)	size pattern
+0xa04e60	32	sead::GraphicsNvn::convertNvnDebugLevel(unsigned int)	size pattern
+0xa04e80	4	sead::GraphicsNvn::setViewportImpl(float, float, float, float)	size pattern
+0xa04e84	4	sead::GraphicsNvn::setScissorImpl(float, float, float, float)	size pattern
+0xa04e88	4	sead::GraphicsNvn::setDepthTestEnableImpl(bool)	size pattern
+0xa04e8c	4	sead::GraphicsNvn::setDepthWriteEnableImpl(bool)	size pattern
+0xa04e90	4	sead::GraphicsNvn::setDepthFuncImpl(sead::Graphics::DepthFunc)	size pattern
+0xa04e94	12	sead::GraphicsNvn::setVBlankWaitIntervalImpl(unsigned int)	size pattern
+0xa1a2e4	68	sead::BufferWriteStream::~BufferWriteStream()	size pattern
+0xa1a328	52	sead::BufferMultiByteTextWriteStream::~BufferMultiByteTextWriteStream()	size pattern
+0xa1a35c	4	sead::BufferWriteStreamSrc::~BufferWriteStreamSrc()	size pattern
+0xa1a360	16	sead::BufferWriteStreamSrc::isEOF()	size pattern
+0xa1a370	8	sead::StreamSrc::flush()	size pattern
+0xa1a378	32	sead::WriteStream::~WriteStream()	size pattern
+0xa1a398	64	sead::WriteStream::~WriteStream()	size pattern
+0xa1a3d8	104	sead::FileDeviceStreamSrc::~FileDeviceStreamSrc()	size pattern
+0xa1a440	100	sead::FileDeviceStreamSrc::~FileDeviceStreamSrc()	size pattern
+0xa1a4a4	8	sead::FileDeviceStreamSrc::read(void*, unsigned int)	size pattern
+0xa1a4ac	8	sead::FileDeviceStreamSrc::write(void const*, unsigned int)	size pattern
+0xa1a4b4	48	sead::FileDeviceStreamSrc::skip(int)	size pattern
+0xa1a4e4	20	sead::FileDeviceStreamSrc::rewind()	size pattern
+0xa1a4f8	48	sead::FileDeviceStreamSrc::isEOF()	size pattern
+0xa1a528	160	sead::FileDeviceWriteStream::FileDeviceWriteStream(sead::FileHandle*, sead::Stream::Modes)	size pattern
+0xa1a5c8	160	sead::FileDeviceWriteStream::~FileDeviceWriteStream()	size pattern
+0xa1ac54	32	sead::WriteStream::writeU8(unsigned char)	size pattern
+0xa1ac74	32	sead::WriteStream::writeU16(unsigned short)	size pattern
+0xa1ac94	32	sead::WriteStream::writeS32(int)	size pattern
+0xa1acb4	32	sead::WriteStream::writeS64(long)	size pattern
+0xa1dc34	8	sead::Thread::getPriority() const	size pattern
+0xa1dc3c	100	sead::ThreadMgr::SingletonDisposer_::~SingletonDisposer_()	size pattern
+0xa1dca0	108	sead::ThreadMgr::SingletonDisposer_::~SingletonDisposer_()	size pattern
+0xa1dd0c	136	sead::ThreadMgr::createInstance(sead::Heap*)	size pattern
+0xa1dd94	184	sead::ThreadMgr::initMainThread_(sead::Heap*)	size pattern
+0xa1de4c	36	sead::MainThread::~MainThread()	size pattern
+0xa1de70	68	sead::MainThread::~MainThread()	size pattern
+0xa1deb4	4	sead::MainThread::destroy()	size pattern
+0xa1deb8	4	sead::MainThread::quit(bool)	size pattern
+0xa1debc	4	sead::MainThread::waitDone()	size pattern
+0xa1dec0	4	sead::MainThread::quitAndDestroySingleThread(bool)	size pattern
+0xa1dec4	4	sead::MainThread::setPriority(int)	size pattern
+0xa1dec8	4	sead::MainThread::calc_(long)	size pattern
+0xa1decc	92	sead::DelegateThread::DelegateThread(sead::SafeStringBase<char> const&, sead::IDelegate2<sead::Thread*, long>*, sead::Heap*, int, sead::MessageQueue::BlockType, long, int, int)	size pattern
+0xa1df28	4	sead::DelegateThread::~DelegateThread()	size pattern
+0xa1df2c	36	sead::DelegateThread::~DelegateThread()	size pattern
+0xa1df50	32	sead::DelegateThread::calc_(long)	size pattern
+0xa1fcd8	112	sead::ControllerWrapperBase::~ControllerWrapperBase()	size pattern
+0xa1fd48	112	non-virtual thunk to sead::ControllerWrapperBase::~ControllerWrapperBase()	size pattern
+0xa1fdb8	180	sead::ControllerWrapperBase::registerWith(sead::Controller*, bool)	size pattern
+0xa20588	204	sead::PatternRumbleAddon::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xa20654	92	sead::PatternRumbleAddon::getRuntimeTypeInfo() const	size pattern
+0xa206b0	4	nullsub_3238	size pattern
+0xa4f758	8	agl::utl::Parameter<bool>::typePtr()	size pattern
+0xa4fbb0	20	agl::utl::Parameter<sead::Vector2<float> >::~Parameter()	size pattern
+0xa4fbc4	4	agl::utl::Parameter<sead::Vector2<float> >::~Parameter()	size pattern
+0xa4fbc8	8	agl::utl::Parameter<sead::Vector2<float> >::getParameterType() const	size pattern
+0xa4fbd0	8	agl::utl::Parameter<sead::Vector2<float> >::ptr() const	size pattern
+0xa4fbd8	8	agl::utl::Parameter<sead::Vector2<float> >::ptr()	size pattern
+0xa4fbe0	8	agl::utl::Parameter<sead::Vector2<float> >::typePtr() const	size pattern
+0xa4fbe8	8	agl::utl::Parameter<sead::Vector2<float> >::typePtr()	size pattern
+0xa4fbf0	8	agl::utl::Parameter<sead::Vector2<float> >::size() const	size pattern
+0xa4fbf8	12	agl::utl::Parameter<sead::Vector2<float> >::calcBinarizeSize() const	size pattern
+0xa4fcdc	20	agl::utl::Parameter<sead::Vector3<float> >::~Parameter()	size pattern
+0xa4fcf0	4	agl::utl::Parameter<sead::Vector3<float> >::~Parameter()	size pattern
+0xa4fcf4	8	agl::utl::Parameter<sead::Vector3<float> >::getParameterType() const	size pattern
+0xa4fcfc	8	agl::utl::Parameter<sead::Vector3<float> >::ptr() const	size pattern
+0xa4fd04	8	agl::utl::Parameter<sead::Vector3<float> >::ptr()	size pattern
+0xa4fd0c	8	agl::utl::Parameter<sead::Vector3<float> >::typePtr() const	size pattern
+0xa4fd14	8	agl::utl::Parameter<sead::Vector3<float> >::typePtr()	size pattern
+0xa4fd1c	8	agl::utl::Parameter<sead::Vector3<float> >::size() const	size pattern
+0xa4fd24	12	agl::utl::Parameter<sead::Vector3<float> >::calcBinarizeSize() const	size pattern
+0xa4fe10	20	agl::utl::Parameter<sead::Vector4<float> >::~Parameter()	size pattern
+0xa4fe24	4	agl::utl::Parameter<sead::Vector4<float> >::~Parameter()	size pattern
+0xa4fe28	8	agl::utl::Parameter<sead::Vector4<float> >::getParameterType() const	size pattern
+0xa4fe30	8	agl::utl::Parameter<sead::Vector4<float> >::ptr() const	size pattern
+0xa4fe38	8	agl::utl::Parameter<sead::Vector4<float> >::ptr()	size pattern
+0xa4fe40	8	agl::utl::Parameter<sead::Vector4<float> >::typePtr() const	size pattern
+0xa4fe48	8	agl::utl::Parameter<sead::Vector4<float> >::typePtr()	size pattern
+0xa4fe50	8	agl::utl::Parameter<sead::Vector4<float> >::size() const	size pattern
+0xa4fe58	12	agl::utl::Parameter<sead::Vector4<float> >::calcBinarizeSize() const	size pattern
+0xa541dc	8	agl::utl::Parameter<unsigned int*>::ptr()	size pattern
+0xa541e4	8	agl::utl::Parameter<unsigned int*>::size() const	size pattern
+0xa541ec	84	agl::utl::ParameterBuffer<unsigned char>::~ParameterBuffer()	size pattern
+0xa54240	68	agl::utl::ParameterBuffer<unsigned char>::~ParameterBuffer()	size pattern
+0xa54284	8	agl::utl::ParameterBuffer<unsigned char>::getParameterType() const	size pattern
+0xa5428c	8	agl::utl::ParameterBuffer<unsigned char>::ptr() const	size pattern
+0xa54294	8	agl::utl::ParameterBuffer<unsigned char>::ptr()	size pattern
+0xa5429c	8	agl::utl::Parameter<unsigned char*>::typePtr() const	size pattern
+0xa542a4	8	agl::utl::Parameter<unsigned char*>::typePtr()	size pattern
+0xa542ac	8	agl::utl::ParameterBuffer<unsigned char>::size() const	size pattern
+0xa542b4	12	agl::utl::Parameter<unsigned char*>::calcBinarizeSize() const	size pattern
+0xa542c0	208	agl::utl::Parameter<unsigned char*>::clone(sead::Heap*, agl::utl::IParameterObj*) const	size pattern
+0xa795f8	40	aal::Handle::pause(bool, float)	size pattern
+0xa79620	44	aal::Handle::pause(sead::BitFlag<unsigned char>, bool, float)	size pattern
+0xa94640	272	aal::SpatialSetting::setActorPositioning(sead::Vector3<float> const&, sead::Vector3<float> const&)	size pattern
+0xa94750	32	aal::SpatialSetting::getPosition(sead::Vector3<float>*) const	size pattern
+0xa94770	56	aal::SpatialSetting::setAttenuator(sead::SafeStringBase<char> const&)	size pattern
+0xa9aa74	140	sead::RuntimeTypeInfo::Derive<sead::AudioSystem>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xa9ab00	112	sead::AudioFsSoundArchiveCafe::~AudioFsSoundArchiveCafe()	size pattern
+0xa9ab70	108	non-virtual thunk to sead::AudioFsSoundArchiveCafe::~AudioFsSoundArchiveCafe()	size pattern
+0xa9abdc	120	sead::AudioFsSoundArchiveCafe::~AudioFsSoundArchiveCafe()	size pattern
+0xa9ac54	116	non-virtual thunk to sead::AudioFsSoundArchiveCafe::~AudioFsSoundArchiveCafe()	size pattern
+0xa9acc8	184	sead::AudioFsSoundArchiveCafe::open(void const*)	size pattern
+0xa9ad80	56	sead::AudioFsSoundArchiveCafe::close()	size pattern
+0xa9adb8	76	sead::AudioMemorySoundArchiveCafe::~AudioMemorySoundArchiveCafe()	size pattern
+0xa9ae04	72	non-virtual thunk to sead::AudioMemorySoundArchiveCafe::~AudioMemorySoundArchiveCafe()	size pattern
+0xa9ae4c	88	sead::AudioMemorySoundArchiveCafe::~AudioMemorySoundArchiveCafe()	size pattern
+0xa9bb10	8	nn::atk::SoundArchive::IsAddon() const	size pattern
+0xa9bb18	204	sead::AudioMemorySoundArchiveCafe::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xa9bbe4	92	sead::AudioMemorySoundArchiveCafe::getRuntimeTypeInfo() const	size pattern
+0xa9bc40	4	nn::atk::SoundArchive::FileAccessBegin() const	size pattern
+0xa9bc44	4	nn::atk::SoundArchive::FileAccessEnd() const	size pattern
+0xa9c690	68	sead::AudioSystemCafe::~AudioSystemCafe()	size pattern
+0xa9c6d4	4	sead::AudioDrcVsCtrlCafe::~AudioDrcVsCtrlCafe()	size pattern
+0xa9c6d8	4	sead::AudioDrcVsCtrlCafe::~AudioDrcVsCtrlCafe()	size pattern
+0xa9c6dc	4	sead::AudioDrcVsCtrlCafe::taskThreadProc_(bool)	size pattern
+0xaa867c	12	aal::RollOffCurveStrategyLinear::calcPreCalcFactor(float, float, float) const	size pattern
+0xaa8688	52	aal::RollOffCurveStrategyLinear::calcRolloff(float, float, float, float) const	size pattern
+0xaa86bc	92	aal::RollOffCurveStrategyLinear::calcRefDistance(float, float, float, float) const	size pattern
+0xaa8718	72	aal::RollOffCurveStrategyLinear::calcDistance(float, float, float, float) const	size pattern
+0xaa8760	160	aal::RollOffCurveStrategyExp::calc(float, float, float, float, float) const	size pattern
+0xaa8800	108	aal::RollOffCurveStrategyExp::calcPreCalcFactor(float, float, float) const	size pattern
+0xaa886c	100	aal::RollOffCurveStrategyExp::calcRolloff(float, float, float, float) const	size pattern
+0xaa88d0	144	aal::RollOffCurveStrategyExp::calcRefDistance(float, float, float, float) const	size pattern
+0xaa8960	136	aal::RollOffCurveStrategyExp::calcDistance(float, float, float, float) const	size pattern
+0xaa89e8	4	aal::RollOffCurveStrategyInv::~RollOffCurveStrategyInv()	size pattern
+0xabce3c	204	sead::AudioPlayerCafe::startSound(sead::SoundHandle*, unsigned int)	size pattern
+0xabcf08	204	sead::AudioPlayerCafe::startSound(sead::SoundHandle*, char const*)	size pattern
+0xabcfd4	204	sead::AudioPlayerCafe::holdSound(sead::SoundHandle*, unsigned int)	size pattern
+0xabe0cc	92	sead::AudioPlayer::getRuntimeTypeInfo() const	size pattern
+0xabe128	4	sead::AudioPlayer::~AudioPlayer()	size pattern
+0xabf618	188	xlink2::ResourceAccessorELink::getDelayWithOverwrite(xlink2::ResAssetCallTable const&, unsigned int, xlink2::UserInstance const*) const	size pattern
+0xabf6d4	204	xlink2::ResourceAccessorELink::getScaleWithOverwrite(xlink2::ResAssetCallTable const&, unsigned int, xlink2::UserInstance const*) const	size pattern
+0xabf7a0	204	xlink2::ResourceAccessorELink::getPositionXWithOverwrite(xlink2::ResAssetCallTable const&, unsigned int, xlink2::UserInstance const*) const	size pattern
+0xabf86c	204	xlink2::ResourceAccessorELink::getPositionYWithOverwrite(xlink2::ResAssetCallTable const&, unsigned int, xlink2::UserInstance const*) const	size pattern
+0xac13f0	4	xlink2::UserInstanceELink::searchAndEmit(char const*, xlink2::HandleELink*)	size pattern
+0xac13f4	4	xlink2::UserInstanceELink::emit(xlink2::Locator const&, xlink2::HandleELink*)	size pattern
+0xac13f8	76	xlink2::UserInstanceELink::searchAndHold(char const*)	size pattern
+0xadbde8	8	eui::ButtonBase::UpdateOn()	size pattern
+0xadbdf0	8	eui::ButtonBase::UpdateOff()	size pattern
+0xadbdf8	8	eui::ButtonBase::UpdateDown()	size pattern
+0xadbe00	8	eui::ButtonBase::UpdateCancel()	size pattern
+0xadbe08	4	eui::ButtonBase::StartOn()	size pattern
+0xadbe0c	4	eui::ButtonBase::StartOff()	size pattern
+0xadbe10	4	eui::ButtonBase::StartDown()	size pattern
+0xadbe14	4	eui::ButtonBase::StartCancel()	size pattern
+0xadef30	24	eui::TwoTouchCheckKeepButton::HitTest(sead::Vector2<float> const&) const	size pattern
+0xadef48	24	eui::TwoTouchCheckKeepButton::ActivateByBoxCursor()	size pattern
+0xaeeecc	8	eui::Screen::isDisallowHitLowerScreenOnButtonHit_() const	size pattern
+0xaeeed4	56	eui::Screen::doCreateLayout_(sead::Heap*)	size pattern
+0xaeef0c	80	eui::Screen::doCreateDrawInfoEx_(sead::Heap*)	size pattern
+0xaeef5c	48	eui::Screen::doCreateButtonGroup_(sead::Heap*)	size pattern
+0xaeef8c	4	eui::Screen::doAfterBuildLayout_(sead::Heap*)	size pattern
+0xaeef90	72	eui::Screen::doSetupDrawInfo_()	size pattern
+0xaeefd8	48	_ZN3eui6Screen21doCreateUIController_EPN4sead4HeapE_0	size pattern
+0xaef008	164	eui::Screen::doCreateResourceAccessor_(sead::Heap*)	size pattern
+0xaef0ac	64	eui::Screen::doCreateTagProcessor_(sead::Heap*)	size pattern
+0xaf01c8	20	eui::SoundLink2User::getAutoInputMtxSource	size pattern
+0xb0c72c	220	gsys::ModelNW::setMaterialParamVector2f(int, int, sead::Vector2<float> const&)	size pattern
+0xb0c808	44	gsys::ModelNW::getMaterialParamVector3f	size pattern
+0xb0c834	228	gsys::ModelNW::setMaterialParamVector3f(int, int, sead::Vector3<float> const&)	size pattern
+0xb0c918	44	gsys::ModelNW::getMaterialParamVector4f	size pattern
+0xb0c944	236	gsys::ModelNW::setMaterialParamVector4f(int, int, sead::Vector4<float> const&)	size pattern
+0xb0ca30	44	gsys::ModelNW::getMaterialParamColor4f	size pattern
+0xb0ca5c	220	gsys::ModelNW::setMaterialParamColor4f(int, int, sead::Color4f const&)	size pattern
+0xb5a0b0	20	gsys::OfxLensFlareImpl::getTypeID	size pattern
+0xb5a0c4	8	agl::fx::OfxBase::getOfxName() const	size pattern
+0xb5a0cc	8	agl::fx::OfxBase::getOfxLabel() const	size pattern
+0xb5a0d4	4	agl::fx::OfxLensFlare::drawDebugImpl_(agl::DrawContext*, int, agl::fx::OfxBase::Context const&) const	size pattern
+0xb5a0d8	8	gsys::OfxLensFlareImpl::getMaxElementNum() const	size pattern
+0xb5a0e0	8	non-virtual thunk to gsys::OfxLensFlareImpl::~OfxLensFlareImpl()	size pattern
+0xb5a0e8	40	non-virtual thunk to gsys::OfxLensFlareImpl::~OfxLensFlareImpl()	size pattern
+0xb5a110	36	gsys::OfxLargeLensFlareImpl::~OfxLargeLensFlareImpl()	size pattern
+0xb5a134	204	gsys::OfxLargeLensFlareImpl::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xb5a200	92	gsys::OfxLargeLensFlareImpl::getRuntimeTypeInfo() const	size pattern
+0xb5a25c	20	gsys::OfxLargeLensFlareImpl::getTypeID	size pattern
+0xb5a270	8	gsys::OfxLargeLensFlareImpl::getMaxElementNum() const	size pattern
+0xb5a278	8	non-virtual thunk to gsys::OfxLargeLensFlareImpl::~OfxLargeLensFlareImpl()	size pattern
+0xb5a280	40	non-virtual thunk to gsys::OfxLargeLensFlareImpl::~OfxLargeLensFlareImpl()	size pattern
+0xb5a2a8	52	gsys::OfxRig<gsys::OfxLensFlareImpl>::~OfxRig()	size pattern
+0xb5a2dc	84	gsys::OfxRig<gsys::OfxLensFlareImpl>::~OfxRig()	size pattern
+0xb5a330	204	gsys::ModelRig::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xb5a3fc	92	gsys::ModelRig::getRuntimeTypeInfo() const	size pattern
+0xb5a458	20	gsys::ModelRig::getTypeID() const	size pattern
+0xb5a46c	4	gsys::OfxRig<gsys::OfxLensFlareImpl>::bindBone_(gsys::Model*, gsys::BoneAccessKey const&, sead::SafeStringBase<char> const&)	size pattern
+0xb5a470	60	non-virtual thunk to gsys::OfxRig<gsys::OfxLensFlareImpl>::~OfxRig()	size pattern
+0xb66398	104	gsys::PointLight::~PointLight()	size pattern
+0xb66400	204	agl::env::PointLight::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xb71a4c	296	gsys::SpotLightRig::updateObj_(gsys::SpotLight*, sead::Matrix34<float> const&, sead::Color4f const&, sead::Color4f const&, sead::Vector3<float> const&, float, float) const	size pattern
+0xb71b74	96	gsys::SpotLight::~SpotLight()	size pattern
+0xb71bd4	204	agl::env::SpotLight::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xb91f14	52	gsys::MemAllocator::tryAlloc(unsigned long, unsigned int)	size pattern
+0xb91f48	24	gsys::MemBuffer::MemBuffer()	size pattern
+0xb91f60	4	gsys::MemBuffer::~MemBuffer()	size pattern
+0xba6d90	12	ksys::act::ai::getDefaultBool()	size pattern
+0xbf5888	204	ksys::act::ai::DummyQuery::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xbf5954	92	ksys::act::ai::DummyQuery::getRuntimeTypeInfo() const	size pattern
+0xbf59b0	52	ksys::act::ai::DummyQuery::~DummyQuery()	size pattern
+0xbf59e4	48	ksys::act::ai::IsWaitRevival::IsWaitRevival(ksys::act::ai::Query::InitArg const&)	size pattern
+0xbf5a14	20	ksys::act::ai::IsWaitRevival::~IsWaitRevival()	size pattern
+0xbf5a28	52	ksys::act::ai::IsWaitRevival::~IsWaitRevival()	size pattern
+0xbf5a5c	28	ksys::act::ai::IsWaitRevival::doQuery	size pattern
+0xbf5a78	4	ksys::act::ai::IsWaitRevival::loadParams(evfl::QueryArg const&)	size pattern
+0xbf5a7c	4	ksys::act::ai::IsWaitRevival::loadParams()	size pattern
+0xbf5a80	204	ksys::act::ai::IsWaitRevival::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xbfd9d0	204	ksys::act::AwarenessSource::checkDerivedRuntimeTypeInfo	size pattern
+0xbfda9c	92	ksys::act::AwarenessSource::getRuntimeTypeInfo	size pattern
+0xbfdb18	112	ksys::act::AwarenessSourceBase::checkDerivedRuntimeTypeInfo	size pattern
+0xbfdbf8	4	j__ZdlPv_861	size pattern
+0xbfdbfc	4	nullsub_3799	size pattern
+0xbfdc00	4	nullsub_3800	size pattern
+0xc12374	8	Camera::__auto2	size pattern
+0xc829cc	12	ksys::gdt::Flag<bool>::setConfig(ksys::gdt::FlagConfig<bool> const&)	size pattern
+0xc829d8	12	ksys::gdt::Flag<bool>::getValue() const	size pattern
+0xc82c30	28	ksys::gdt::Flag<int>::setConfig(ksys::gdt::FlagConfig<int> const&)	size pattern
+0xc82c4c	8	ksys::gdt::Flag<int>::getValue() const	size pattern
+0xc85e24	52	ksys::gdt::Flag<sead::Vector2<float> >::setConfig(ksys::gdt::FlagConfig<sead::Vector2<float> > const&)	size pattern
+0xc85e58	8	ksys::gdt::Flag<sead::Vector2<float> >::getValue() const	size pattern
+0xcb95f8	92	uking::behavior::AwarenessScaleByASEvent::getRuntimeTypeInfo	size pattern
+0xcb9654	76	uking::behavior::FootstepChanger::ctor	size pattern
+0xcc26c8	92	ksys::chm::ObjectHolder::getRuntimeTypeInfo	size pattern
+0xcc2724	20	ksys::chm::ObjectHolder::dtor	size pattern
+0xcc2738	4	ksys::chm::ObjectHolder::dtorDelete	size pattern
+0xcc273c	4	nullsub_3916	size pattern
+0xcc2758	4	nullsub_3917	size pattern
+0xcc275c	4	nullsub_3918	size pattern
+0xcc2760	4	nullsub_3919	size pattern
+0xccc70c	92	ksys::game::MiniGameTimerMgr::getRuntimeTypeInfo	size pattern
+0xccc768	4	ksys::game::MiniGameTimerBase::dtor	size pattern
+0xccc76c	4	ksys::game::MiniGameTimerMgr::dtorDelete	size pattern
+0xccc770	140	sead::RuntimeTypeInfo::Derive<ksys::game::MiniGameTimerBase>::isDerived(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0xd0f240	4	uking::act::MapConstActiveBase::postCalc	size pattern
+0xd0f244	108	uking::act::MapConstActiveBase::canWakeUp_	size pattern
+0xd0f2b0	36	uking::act::MapConstActiveBase::dtorDelete	size pattern
+0xd0f2d4	8	uking::act::MapConstActiveBase::checkDerivedRuntimeTypeInfo	size pattern
+0xd0f2dc	92	uking::act::MapConstActiveBase::getRuntimeTypeInfo	size pattern
+0xd0f340	40	uking::act::MapConstActiveBase::dtorDelete_thunk180	size pattern
+0xd0f370	40	uking::act::MapConstActiveBase::dtorDelete_thunk188	size pattern
+0xd0f398	60	uking::act::MapConstPassiveBase::ctor	size pattern
+0xd0f3d4	4	uking::act::MapConstPassiveBase::prepareInit_	size pattern
+0xd0f3d8	4	uking::act::MapConstPassiveBase::onPreDeleteStart_	size pattern
+0xd0f3dc	4	j_nullsub_4003_0	size pattern
+0xd0f3e0	92	uking::act::MapConstPassiveBase::enterCalcSetup	size pattern
+0xd0f43c	4	uking::act::MapConstPassiveBase::onEnterCalcInit	size pattern
+0xd0f440	4	uking::act::MapConstPassiveBase::preCalc	size pattern
+0xd5b694	196	StarterPackMgr::loadBootupGraphicsPack	Pack/Bootup_Graphics.pack
+0xd5b758	340	StarterPackMgr::loadBootupPacks	Pack/Bootup.pack, Pack/Bootup_%s.pack
+0xd5b8ac	196	StarterPackMgr::loadTitlePack	Pack/Title.pack
+0xd5b970	340	StarterPackMgr::loadTitleBGPacks	Pack/TitleBG.pack, Pack/TitleBG_%s.pack
+0xd5cb1c	4	GameTool::m8_null	size pattern
+0xd5cb20	4	GameTool::m10_null	size pattern
+0xd5cb24	4	ksys::GameTool::m11_null	size pattern
+0xd5cb28	20	ksys::GameToolBase::dtor	size pattern
+0xd628a4	12	ksys::act::Actor::emitGimmickSuccessSignal_0	size pattern
+0xd628b0	8	ksys::act::Actor::checkGimmickSuccessSignal	size pattern
+0xd7c45c	4	nullsub_4088	size pattern
+0xdcb9d8	76	ksys::mii::UMii::Eye::~Eye()	size pattern
+0xdcba24	4	ksys::mii::UMii::Eye::~Eye()	size pattern
+0xdcba28	56	ksys::mii::UMii::EyeCtrl::~EyeCtrl()	size pattern
+0xdcba60	4	ksys::mii::UMii::EyeCtrl::~EyeCtrl()	size pattern
+0xdcba64	60	ksys::mii::UMii::Eyebrow::~Eyebrow()	size pattern
+0xdcbaa0	4	ksys::mii::UMii::Eyebrow::~Eyebrow()	size pattern
+0xdcbaa4	44	ksys::mii::UMii::Nose::~Nose()	size pattern
+0xdcbad0	4	ksys::mii::UMii::Nose::~Nose()	size pattern
+0xdcbad4	52	ksys::mii::UMii::Mouth::~Mouth()	size pattern
+0xdcbb08	4	ksys::mii::UMii::Mouth::~Mouth()	size pattern
+0xde4510	84	hkpCharacterRigidBodyCinfo::~hkpCharacterRigidBodyCinfo()	size pattern
+0xe172e0	96	ksys::phys::BoxRigidBody::~BoxRigidBody()	size pattern
+0xe17340	96	non-virtual thunk to ksys::phys::BoxRigidBody::~BoxRigidBody()	size pattern
+0xe173a0	56	ksys::phys::BoxRigidBody::setExtents(sead::Vector3<float> const&)	size pattern
+0xe173d8	56	ksys::phys::BoxRigidBody::setTranslate(sead::Vector3<float> const&)	size pattern
+0xe75094	88	ksys::snd::AssassinSeniorBgm::onPlayStart_thunk10	size pattern
+0xe7513c	84	ksys::snd::AssassinSeniorBgm::calcPlaying_thunk10	size pattern
+0xe75190	4	nullsub_4301	size pattern
+0xe75194	8	ksys::snd::AssassinSeniorBgm::dtor	size pattern
+0xe7519c	40	ksys::snd::AssassinSeniorBgm::dtorDelete	size pattern
+0xe751c4	132	ksys::snd::AssassinSeniorBgm::checkDerivedRuntimeTypeInfo	size pattern
+0xe75248	92	ksys::snd::AssassinSeniorBgm::getRuntimeTypeInfo	size pattern
+0xe752a4	8	snd::BgmCastle::m4	size pattern
+0xe752ac	112	snd::BgmCastle::m6	size pattern
+0xe75594	4	snd::Bgm::m14_null	size pattern
+0xe985d0	4	ksys::snd::MazeForestBgmInfo::~MazeForestBgmInfo()	size pattern
+0xe985d4	80	ksys::snd::CastleBgmInfo::~CastleBgmInfo()	size pattern
+0xe98624	4	ksys::snd::CastleBgmInfo::~CastleBgmInfo()	size pattern
+0xe98628	60	ksys::snd::BigMazeBgmInfo::~BigMazeBgmInfo()	size pattern
+0xe98664	4	ksys::snd::BigMazeBgmInfo::~BigMazeBgmInfo()	size pattern
+0xe98668	60	ksys::snd::AnimalMasterBgmInfo::~AnimalMasterBgmInfo()	size pattern
+0xe986a4	4	ksys::snd::AnimalMasterBgmInfo::~AnimalMasterBgmInfo()	size pattern
+0xe986a8	148	ksys::snd::FieldBattleBgmInfo::~FieldBattleBgmInfo()	size pattern
+0xe9873c	4	ksys::snd::FieldBattleBgmInfo::~FieldBattleBgmInfo()	size pattern
+0xe98740	68	ksys::snd::BossBgmInfo::~BossBgmInfo()	size pattern
+0xe98784	4	ksys::snd::BossBgmInfo::~BossBgmInfo()	size pattern
+0xe98788	64	ksys::snd::AssassinSeniorBgmInfo::~AssassinSeniorBgmInfo()	size pattern
+0xe987c8	4	ksys::snd::AssassinSeniorBgmInfo::~AssassinSeniorBgmInfo()	size pattern
+0xe987cc	92	ksys::snd::GuardianBgmInfo::~GuardianBgmInfo()	size pattern
+0xe98828	4	ksys::snd::GuardianBgmInfo::~GuardianBgmInfo()	size pattern
+0xe9882c	64	ksys::snd::GuardianFixedBgmInfo::~GuardianFixedBgmInfo()	size pattern
+0xe9886c	4	ksys::snd::GuardianFixedBgmInfo::~GuardianFixedBgmInfo()	size pattern
+0xe98870	24	ksys::snd::DragonBgmInfo::~DragonBgmInfo()	size pattern
+0xe98888	4	ksys::snd::DragonBgmInfo::~DragonBgmInfo()	size pattern
+0xe9888c	60	ksys::snd::GanonGrudgeBattleBgmInfo::~GanonGrudgeBattleBgmInfo()	size pattern
+0xe988c8	4	ksys::snd::GanonGrudgeBattleBgmInfo::~GanonGrudgeBattleBgmInfo()	size pattern
+0xe988cc	72	ksys::snd::EventBgmRemainsElecBattleInfo::~EventBgmRemainsElecBattleInfo()	size pattern
+0xe98914	4	ksys::snd::EventBgmRemainsElecBattleInfo::~EventBgmRemainsElecBattleInfo()	size pattern
+0xe98918	60	ksys::snd::EventBgmRemainsFireBattleInfo::~EventBgmRemainsFireBattleInfo()	size pattern
+0xe98954	4	ksys::snd::EventBgmRemainsFireBattleInfo::~EventBgmRemainsFireBattleInfo()	size pattern
+0xe98958	72	ksys::snd::DungeonNormalBgmInfo::~DungeonNormalBgmInfo()	size pattern
+0xe989a0	4	ksys::snd::DungeonNormalBgmInfo::~DungeonNormalBgmInfo()	size pattern
+0xe989a4	56	ksys::snd::DungeonRewardBgmInfo::~DungeonRewardBgmInfo()	size pattern
+0xf039f0	4	nullsub_4448	size pattern
+0xf039f4	4	nullsub_4449	size pattern
+0xf05930	164	non-virtual thunk to ksys::res::ActorCapture::~ActorCapture()	size pattern
+0xf059d4	8	non-virtual thunk to ksys::res::ActorCapture::needsParse() const	size pattern
+0xf059dc	184	non-virtual thunk to ksys::res::ActorCapture::~ActorCapture()	size pattern
+0xf05a94	172	non-virtual thunk to ksys::res::ActorCapture::~ActorCapture()	size pattern
+0xf0d820	4	j__ZdlPv_1168	size pattern
+0xf0d824	4	j__ZdlPv_1169	size pattern
+0xf0d828	4	nullsub_4462	size pattern
+0xf0d82c	4	j__ZdlPv_1170	size pattern
+0xf0d830	180	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckLine>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0d8e4	132	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckScreen>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0d968	260	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckAreaSphere>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0da6c	56	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckAreaFan>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0daa4	56	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckAreaCylinderFan>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0dadc	56	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckAreaBox>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0db14	56	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckEachOtherArea>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0db4c	164	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckAngle>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf0dbf0	132	ksys::res::(anonymous namespace)::makeFactory<ksys::res::AttCheckWeight>(char const*)::{lambda(ksys::res::AttCheckType, sead::Heap*)#1}::__invoke(ksys::res::AttCheckType, sead::Heap*)	size pattern
+0xf24af0	144	ksys::ui::Control::GetRuntimeTypeInfo	size pattern
+0xf24b80	192	ksys::ui::Control::dtorDelete	size pattern
+0xf24c40	88	ksys::frm::MessageReceivingStateMachine<ksys::ui::Control>::~MessageReceivingStateMachine()	size pattern
+0xf24c98	84	non-virtual thunk to ksys::frm::MessageReceivingStateMachine<ksys::ui::Control>::~MessageReceivingStateMachine()	size pattern
+0xf24cec	4	ksys::frm::StateFactory<ksys::ui::Control>::~StateFactory()	size pattern
+0xf24cf0	4	ksys::frm::State<ksys::ui::Control>::~State()	size pattern
+0xf26214	8	Screen::m79	size pattern
+0xf2621c	32	Screen::m89	size pattern
+0xf2623c	80	Screen::m117	size pattern
+0xf2628c	80	Screen::m118	size pattern
+0xf3b360	4	ksys::frm::StateBase::dtorDelete	size pattern
+0xf3b364	8	ksys::frm::StateBase::getId	size pattern
+0xf3b36c	4	ksys::frm::StateBase::enter	size pattern
+0xf3b370	4	ksys::frm::StateBase::run	size pattern
+0xf3b374	4	ksys::frm::StateBase::leave	size pattern
+0xf3b378	8	StateBase::exec4	size pattern
+0xf3b380	8	StateBase::return0	size pattern
+0xf3b388	4	StateBase::null	size pattern
+0xf3b38c	20	ksys::IMessageBroker::IMessageBroker()	size pattern
+0xf3b3a0	4	ksys::IMessageBroker::~IMessageBroker()	size pattern
+0xf3b3a4	4	ksys::IMessageBroker::~IMessageBroker()	size pattern
+0xf3b3a8	52	ksys::IMessageBroker::registerTransceiver(ksys::MessageTransceiverBase const&)	size pattern
+0xf3b3dc	52	ksys::IMessageBroker::deregisterTransceiver(ksys::MessageTransceiverBase const&)	size pattern
+0xf3b410	36	ksys::IMessageBroker::countTransceivers()	size pattern
+0xf3b434	56	ksys::MessageReceiverEx::MessageReceiverEx()	size pattern
+0xf3b46c	4	ksys::MessageReceiverEx::~MessageReceiverEx()	size pattern
+0xf3b470	36	ksys::MessageReceiverEx::~MessageReceiverEx()	size pattern
+0xf3b494	12	ksys::MessageReceiverEx::receive(ksys::Message const&)	size pattern
+0xf3b4a0	60	ksys::MessageReceiverEx::receive(ksys::MessageAck const&)	size pattern
+0xf3dec0	8	uking::act::PlayerCreateTrace::make(sead::SafeStringBase<char> const&, int)	size pattern
+0xf3dec8	4	uking::act::PlayerCreateTracer::finish()	size pattern
+0xf3decc	24	uking::act::PlayerCreateTraceScope::PlayerCreateTraceScope(uking::act::PlayerCreateTrace*, sead::SafeStringBase<char> const&, sead::SafeStringBase<char> const&, int)	size pattern
+0xf89388	4	j_nullsub_4555_0	size pattern
+0xfe42cc	8	as::Element::m31	size pattern
+0x1028e48	36	non-virtual thunk to ksys::res::GParamList::~GParamList()	size pattern
+0x1028e6c	8	non-virtual thunk to ksys::res::GParamList::needsParse() const	size pattern
+0x1028e74	52	non-virtual thunk to ksys::res::GParamList::~GParamList()	size pattern
+0x1028ea8	40	non-virtual thunk to ksys::res::GParamList::~GParamList()	size pattern
+0x1028ed0	40	ksys::res::DummyGParamList::~DummyGParamList()	size pattern
+0x1028ef8	132	ksys::res::DummyGParamList::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x1028f7c	92	ksys::res::DummyGParamList::getRuntimeTypeInfo() const	size pattern
+0x1028fd8	132	non-virtual thunk to ksys::res::DummyGParamList::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x102905c	92	non-virtual thunk to ksys::res::DummyGParamList::getRuntimeTypeInfo() const	size pattern
+0x10290b8	48	non-virtual thunk to ksys::res::DummyGParamList::~DummyGParamList()	size pattern
+0x10290e8	36	non-virtual thunk to ksys::res::DummyGParamList::~DummyGParamList()	size pattern
+0x102910c	52	non-virtual thunk to ksys::res::DummyGParamList::~DummyGParamList()	size pattern
+0x1029140	40	non-virtual thunk to ksys::res::DummyGParamList::~DummyGParamList()	size pattern
+0x1029168	12	ksys::res::GParamListObjectSystem::getName() const	size pattern
+0x1029174	12	ksys::res::GParamListObjectGeneral::getName() const	size pattern
+0x1029180	12	ksys::res::GParamListObjectEnemy::getName() const	size pattern
+0x102918c	12	ksys::res::GParamListObjectEnemyLevel::getName() const	size pattern
+0x1029198	12	ksys::res::GParamListObjectEnemyRace::getName() const	size pattern
+0x1079d1c	40	ksys::Task::isInactive() const	size pattern
+0x1079d44	12	ksys::Task::setStatusPushed()	size pattern
+0x1079d50	8	ksys::Task::setThread(ksys::TaskThread*)	size pattern
+0x1079d58	48	ksys::Task::run()	size pattern
+0x1079d88	12	ksys::Task::onRunFinished()	size pattern
+0x1079d94	100	ksys::Task::invokePostRunCallback(ksys::TaskPostRunResult*)	size pattern
+0x1079df8	100	ksys::Task::finish()	size pattern
+0x1079e5c	8	ksys::Task::onSetDelegate_(ksys::TaskDelegateSetter const&)	size pattern
+0x10829f4	24	ksys::res::Resource::parse(ksys::res::Context*, sead::Heap*)	size pattern
+0x1082a0c	32	ksys::res::Resource::finalize()	size pattern
+0x1082a2c	48	ksys::res::Resource::finishParsing(ksys::res::Context*)	size pattern
+0x1082a5c	12	ksys::res::Resource::m7()	size pattern
+0x1094370	4	ksys::res::stubbedBool(bool)	size pattern
+0x109437c	4	ksys::res::writeResourceListToCsv	size pattern
+0x1094380	4	nullsub_4708	size pattern
+0x1094384	4	nullsub_4709	size pattern
+0x1094388	8	ksys::res::returnFalse3(sead::SafeStringBase<char> const&)	size pattern
+0x1094390	8	ksys::res::getDefaultAlignment()	size pattern
+0x1094398	16	ksys::res::return1	size pattern
+0x10e0134	4	nullsub_4736	size pattern
+0x10e0138	4	nullsub_4737	size pattern
+0x10e013c	4	nullsub_4738	size pattern
+0x10e0154	4	nullsub_4739	size pattern
+0x10f0f60	268	ksys::res::EventTimeline::registerFactory(sead::Heap*)	size pattern
+0x10f106c	40	ksys::res::EventTimeline::doCreate_(unsigned char*, unsigned int, sead::Heap*)	size pattern
+0x10f1094	44	ksys::res::EventTimeline::onDestroy_()	size pattern
+0x10f10c0	4	ksys::res::EventTimeline::~EventTimeline()	size pattern
+0x10f10c4	8	non-virtual thunk to ksys::res::EventTimeline::~EventTimeline()	size pattern
+0x10f10cc	36	ksys::res::EventTimeline::~EventTimeline()	size pattern
+0x111c818	8	NinStandardAllocatorHeap::adjust	size pattern
+0x111c820	24	NinStandardAllocatorHeap::tryAlloc	size pattern
+0x111c838	8	NinStandardAllocatorHeap::free	size pattern
+0x111c840	8	NinStandardAllocatorHeap::resizeFront	size pattern
+0x111c848	8	NinStandardAllocatorHeap::resizeBack	size pattern
+0x111c850	8	NinStandardAllocatorHeap::tryRealloc	size pattern
+0x111c858	4	NinStandardAllocatorHeap::freeAll	size pattern
+0x111c85c	8	NinStandardAllocatorHeap::getStartAddress	size pattern
+0x111c864	12	NinStandardAllocatorHeap::getEndAddress	size pattern
+0x11247c4	4	ksys::phys::RagdollResource::~RagdollResource()	size pattern
+0x1129580	4	j__ZN19hkFreeListAllocatorD1Ev	size pattern
+0x1167514	84	ksys::as::BoneBlender::make	size pattern
+0x1167568	240	ksys::res::ASResource* ksys::res::(anonymous namespace)::resFactoryImpl_<ksys::res::ASAssetExResource>(int, ksys::res::ASResource::ParseArgs const&)	size pattern
+0x1167658	84	ksys::as::GraphicsAsset::make	size pattern
+0x11676ac	84	ksys::as::BoolSelector::make	size pattern
+0x116cb34	92	ksys::res::ASSetting::getRuntimeTypeInfo() const	size pattern
+0x116cb90	8	ksys::res::ASSetting::needsParse() const	size pattern
+0x116cb98	8	non-virtual thunk to ksys::res::ASSetting::checkDerivedRuntimeTypeInfo(sead::RuntimeTypeInfo::Interface const*) const	size pattern
+0x116cba0	92	non-virtual thunk to ksys::res::ASSetting::getRuntimeTypeInfo() const	size pattern
+0x116cbfc	8	non-virtual thunk to ksys::res::ASSetting::needsParse() const	size pattern
+0x116cc04	20	ksys::res::ASSettingMgr::~ASSettingMgr()	size pattern
+0x116cc18	52	ksys::res::ASSettingMgr::~ASSettingMgr()	size pattern
+0x116cc4c	56	ksys::res::ASParamParser* ksys::res::factoryImpl_<ksys::res::ASFrameCtrlParser>(sead::Heap*)	size pattern
+0x116cc84	124	ksys::res::ASParamParser* ksys::res::factoryImpl_<ksys::res::ASTriggerEventsParser>(sead::Heap*)	size pattern
+0x116cd00	124	ksys::res::ASParamParser* ksys::res::factoryImpl_<ksys::res::ASHoldEventsParser>(sead::Heap*)	size pattern
+0x116cd7c	148	ksys::res::ASParamParser* ksys::res::factoryImpl_<ksys::res::ASStringArrayParser>(sead::Heap*)	size pattern
+0x116ce10	124	ksys::res::ASParamParser* ksys::res::factoryImpl_<ksys::res::ASRangesParser>(sead::Heap*)	size pattern
+0x1195128	88	as::PreExclusionRandomSelector::m12	size pattern
+0x1195180	516	as::PreExclusionRandomSelector::m40	size pattern
+0x1198918	648	ksys::phys::havokThreadsStuff	size pattern
+0x1198bf0	4	ksys::phys::HavokWorkerThreadPool::dtor	size pattern
+0x1198bf4	88	ksys::phys::HavokWorkerThreadPool::dtorDelete	size pattern
+0x1198c6c	44	ksys::MessageAck::MessageAck(bool, bool, ksys::MesTransceiverId const&, ksys::MessageType const&, void*)	size pattern
+0x1198c98	4	ksys::MessageAck::~MessageAck()	size pattern
+0x1198c9c	4	ksys::MessageAck::~MessageAck()	size pattern
+0x1198ca0	8	ksys::MessageAck::isDestinationValid() const	size pattern
+0x1198ca8	8	ksys::MessageAck::isSuccess() const	size pattern
+0x1198cb0	8	ksys::MessageAck::getDestination() const	size pattern
+0x1198cb8	8	ksys::MessageAck::getType() const	size pattern
+0x1198cc0	8	ksys::MessageAck::getUserData() const	size pattern
+0x1198cc8	48	ksys::as::Asset::ctor	size pattern
+0x1199648	164	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetBlendState(nn::gfx::detail::BlendStateImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > > const*)	size pattern
+0x11996ec	216	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetDepthStencilState(nn::gfx::detail::DepthStencilStateImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > > const*)	size pattern
+0x11997c4	84	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetVertexState(nn::gfx::detail::VertexStateImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > > const*)	size pattern
+0x1199818	88	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetShader(nn::gfx::detail::ShaderImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > > const*, int)	size pattern
+0x1199870	80	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetVertexBuffer(int, nn::gfx::GpuAddress const&, long, unsigned long)	size pattern
+0x11998c0	40	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::FlushMemory(int)	size pattern
+0x11998e8	68	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::InvalidateMemory(int)	size pattern
+0x119992c	120	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetTextureAndSampler(int, nn::gfx::ShaderStage, nn::gfx::DescriptorSlot const&, nn::gfx::DescriptorSlot const&)	size pattern
+0x11999a4	108	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetConstantBuffer(int, nn::gfx::ShaderStage, nn::gfx::GpuAddress const&, unsigned long)	size pattern
+0x1199a10	108	nn::gfx::detail::CommandBufferImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::SetUnorderedAccessBuffer(int, nn::gfx::ShaderStage, nn::gfx::GpuAddress const&, unsigned long)	size pattern
+0x1199a7c	8	nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::GetPoolMemoryAlignment(nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >*, nn::gfx::MemoryPoolInfo const&)	size pattern
+0x1199a84	8	nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::GetPoolMemorySizeGranularity(nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >*, nn::gfx::MemoryPoolInfo const&)	size pattern
+0x1199a8c	28	nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::MemoryPoolImpl()	size pattern
+0x1199aa8	4	nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::~MemoryPoolImpl()	size pattern
+0x1199aac	220	nn::gfx::detail::MemoryPoolImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >::Initialize(nn::gfx::detail::DeviceImpl<nn::gfx::ApiVariation<nn::gfx::ApiType<4>, nn::gfx::ApiVersion<8> > >*, nn::gfx::MemoryPoolInfo const&)	size pattern
+0x119e71c	12	nn::font::ResFontBase::GetWidth() const	size pattern
+0x119e728	12	nn::font::ResFontBase::GetHeight() const	size pattern
+0x119e734	12	nn::font::ResFontBase::GetAscent() const	size pattern
+0x119e740	20	nn::font::ResFontBase::GetDescent() const	size pattern
+0x11b69a4	8	nn::atk::MemorySoundArchive::OpenExtStream(void*, unsigned long, char const*, void*, unsigned long) const	size pattern
+0x11b69ac	8	nn::atk::MemorySoundArchive::detail_GetRequiredStreamBufferSize() const	size pattern
+0x11b69b4	32	nn::atk::SoundArchive::SoundArchive()	size pattern
+0x11b69d4	4	nn::atk::SoundArchive::~SoundArchive()	size pattern
+0x11b69d8	4	nn::atk::SoundArchive::~SoundArchive()	size pattern
+0x11b69dc	16	nn::atk::SoundArchive::IsAvailable() const	size pattern
+0x11b69ec	44	nn::atk::SoundArchive::Initialize(nn::atk::detail::SoundArchiveFileReader*)	size pattern
+0x11b6a18	52	nn::atk::SoundArchive::Finalize()	size pattern
+0x11b6a4c	8	nn::atk::SoundArchive::GetSoundCount() const	size pattern
+0x11b6a54	8	nn::atk::SoundArchive::GetPlayerCount() const	size pattern
+0x11b6a5c	8	nn::atk::SoundArchive::GetGroupCount() const	size pattern
+0x11b6a64	8	nn::atk::SoundArchive::GetWaveArchiveCount() const	size pattern
+0x11b6a6c	8	nn::atk::SoundArchive::detail_GetFileCount() const	size pattern
+0x11b6a74	88	nn::atk::SoundArchive::GetItemLabel(unsigned int) const	size pattern
+0x11b6acc	92	nn::atk::SoundArchive::GetItemId(char const*) const	size pattern
+0x11b6b28	8	nn::atk::SoundArchive::GetItemFileId(unsigned int) const	size pattern
+0x11b6b30	8	nn::atk::SoundArchive::GetItemPrefetchFileId(unsigned int) const	size pattern
+0x11b6b38	8	nn::atk::SoundArchive::GetSoundType(unsigned int) const	size pattern
+0x11b6b40	116	nn::atk::SoundArchive::ReadSoundInfo(nn::atk::SoundArchive::SoundInfo*, unsigned int) const	size pattern
+0x11b6bb4	116	nn::atk::SoundArchive::ReadSequenceSoundInfo(nn::atk::SoundArchive::SequenceSoundInfo*, unsigned int) const	size pattern
+0x11b6c28	116	nn::atk::SoundArchive::ReadStreamSoundInfo(nn::atk::SoundArchive::StreamSoundInfo*, unsigned int) const	size pattern
+0x11b6c9c	108	nn::atk::SoundArchive::detail_ReadStreamSoundInfo2(unsigned int, nn::atk::SoundArchive::StreamSoundInfo2*) const	size pattern
+0x11b6d08	108	nn::atk::SoundArchive::detail_ReadWaveSoundInfo(unsigned int, nn::atk::SoundArchive::WaveSoundInfo*) const	size pattern
+0x11b8d80	48	non-virtual thunk to nn::atk::SoundDataManager::GetFileAddressFromTable(unsigned int) const	size pattern
+0x11b8db0	4	nn::atk::detail::driver::DisposeCallback::~DisposeCallback()	size pattern
+0x11bd848	44	nn::atk::detail::SoundArchiveFile::SoundInfo::GetActorPlayerId() const	size pattern
+0x11bd874	104	nn::atk::detail::SoundArchiveFile::SoundInfo::IsFrontBypass() const	size pattern
+0x11bd8dc	32	nn::atk::detail::SoundArchiveFile::StreamSoundInfo::GetTrackInfoTable() const	size pattern
+0x11bd8fc	44	nn::atk::detail::SoundArchiveFile::StreamSoundInfo::GetStreamSoundExtension() const	size pattern
+0x11bd928	12	nn::atk::detail::SoundArchiveFile::StreamSoundInfo::GetSendValue() const	size pattern
+0x11bd934	24	nn::atk::detail::SoundArchiveFile::WaveSoundInfo::GetChannelPriority() const	size pattern
+0x11bd94c	28	nn::atk::detail::SoundArchiveFile::WaveSoundInfo::GetIsReleasePriorityFix() const	size pattern
+0x11bd968	124	nn::atk::detail::SoundArchiveFile::SequenceSoundInfo::GetBankIds(unsigned int*) const	size pattern
+0x11bd9e4	24	nn::atk::detail::SoundArchiveFile::SequenceSoundInfo::GetStartOffset() const	size pattern
+0x11bd9fc	32	nn::atk::detail::SoundArchiveFile::SequenceSoundInfo::GetChannelPriority() const	size pattern
+0x11bda1c	44	nn::atk::detail::SoundArchiveFile::SequenceSoundInfo::IsReleasePriorityFix() const	size pattern
+0x11bda48	32	nn::atk::detail::SoundArchiveFile::PlayerInfo::GetPlayerHeapSize() const	size pattern
+0x11bda68	32	nn::atk::detail::SoundArchiveFile::WaveArchiveInfo::GetWaveCount() const	size pattern
+0x11bda88	52	nn::atk::detail::SoundArchiveFile::FileInfo::GetFileLocationType() const	size pattern
+0x11bdabc	36	nn::atk::detail::SoundArchiveFile::FileInfo::GetInternalFileInfo() const	size pattern
+0x11bdae0	36	nn::atk::detail::SoundArchiveFile::FileInfo::GetExternalFileInfo() const	size pattern
+0x11bdb04	12	nn::atk::detail::SoundArchiveFileReader::SoundArchiveFileReader()	size pattern
+0x11bdb10	56	nn::atk::detail::SoundArchiveFileReader::Initialize(void const*)	size pattern
+0x11bdb48	12	nn::atk::detail::SoundArchiveFileReader::Finalize()	size pattern
+0x11bdb54	12	nn::atk::detail::SoundArchiveFileReader::SetStringBlock(void const*)	size pattern
+0x11bdb60	12	nn::atk::detail::SoundArchiveFileReader::SetInfoBlock(void const*)	size pattern
+0x11bdb6c	32	nn::atk::detail::SoundArchiveFileReader::GetItemId(char const*) const	size pattern
+0x11d054c	40	nn::atk::detail::CurveAdshr::CurveAdshr()	size pattern
+0x11d0574	48	nn::atk::detail::CurveAdshr::Initialize(float)	size pattern
+0x11d05a4	20	nn::atk::detail::CurveAdshr::SetAttack(int)	size pattern
+0x11d05b8	20	nn::atk::detail::CurveAdshr::SetHold(int)	size pattern
+0x11d05cc	120	nn::atk::detail::CurveAdshr::SetDecay(int)	size pattern
+0x11d0644	8	nn::atk::detail::CurveAdshr::SetSustain(int)	size pattern
+0x11d064c	120	nn::atk::detail::CurveAdshr::SetRelease(int)	size pattern
+0x11d06c4	20	nn::atk::detail::CurveAdshr::Reset(float)	size pattern
+0x11d06d8	44	nn::atk::detail::CurveAdshr::GetValue() const	size pattern
+0x11d0704	236	nn::atk::detail::CurveAdshr::Update(int)	size pattern
+0x11d07f0	100	nn::atk::detail::CurveLfo::InitializeCurveTable()	size pattern
+0x11d08bc	4	nullsub_5579	size pattern
+0x11d8c78	100	nn::atk::detail::fnd::FileStreamImpl::Seek(long, nn::atk::detail::fnd::Stream::SeekOrigin)	size pattern
+0x11d8cdc	12	nn::atk::detail::fnd::FileStreamImpl::CanRead() const	size pattern
+0x11d8ce8	12	nn::atk::detail::fnd::FileStreamImpl::CanWrite() const	size pattern
+0x11d8cf4	12	nn::atk::detail::fnd::FileStreamImpl::CanSeek() const	size pattern
+0x11d8d00	144	nn::atk::detail::fnd::FileStreamImpl::EnableCache(void*, unsigned long)	size pattern
+0x121e740	92	agl::env::HemisphereLight::getRuntimeTypeInfo() const	size pattern
+0x121e79c	20	agl::env::HemisphereLight::getTypeID() const	size pattern
+0x12b989c	116	hclMoveParticlesOperator::~hclMoveParticlesOperator()	size pattern
+0x12b9910	176	hclMoveParticlesOperator::~hclMoveParticlesOperator()	size pattern
+0x12b99c0	4	void hkTypeInfo::cleanupFunctionImpl<hclBufferUsage>(void*)	size pattern
+0x12b99c4	156	sinit_hclBufferUsage	size pattern
+0x12b9a60	120	hclCopyVerticesOperator::ctor	size pattern
+0x137cbc8	12	hclSceneDataSetupMesh::getNumSetupMeshSectionsMaybe	size pattern
+0x137cbd4	24	hclSceneDataSetupMesh::getSetupMeshSection	size pattern
+0x137cbec	8	hclSceneDataSetupMesh::getNumVertexChannelsMaybe	size pattern
+0x137cbf4	444	hclSceneDataSetupMesh::getVertexChannelType	size pattern
+0x137cdb0	32	hclSceneDataSetupMesh::getVertexChannelName	size pattern
+0x137cdd0	8	hclSceneDataSetupMesh::getNumTriangleChannelsMaybe	size pattern
+0x137cdd8	112	hclSceneDataSetupMesh::getTriangleChannelType	size pattern
+0x137ce48	32	hclSceneDataSetupMesh::getTriangleChannelName	size pattern
+0x137ce68	8	hclSceneDataSetupMesh::getNumEdgeChannelsMaybe	size pattern
+0x13873b8	16	hclSimulationSetupMesh::getEdgeChannelType	size pattern
+0x13873c8	16	hclSimulationSetupMesh::getEdgeChannelName	size pattern
+0x13873d8	36	hclSimulationSetupMesh::getIsSkinnedMaybe	size pattern
+0x13873fc	16	hclSimulationSetupMesh::getNumBonesMaybe	size pattern
+0x138740c	16	hclSimulationSetupMesh::getBoneName	size pattern
+0x138741c	16	hclSimulationSetupMesh::getBoneFromSkinTransform	size pattern
+0x138742c	4	hclSimulationSetupMesh::getParentSetupMeshMaybe	size pattern
+0x1387430	8	hclSimulationSetupMesh::getParentSetupMeshMaybe_thunk10	size pattern
+0x1387438	132	hclSimulationSetupMesh::hasNormalsMaybe	size pattern
+0x13874bc	156	hclSimulationSetupMesh::hasNormalsMaybe_thunk10	size pattern
+0x1387558	132	hclSimulationSetupMesh::hasTangentsMaybe	size pattern
+0x13875dc	156	hclSimulationSetupMesh::hasTangentsMaybe_thunk10	size pattern
+0x1387678	132	hclSimulationSetupMesh::hasBiTangentsMaybe	size pattern
+0x13876fc	156	hclSimulationSetupMesh::hasBiTangentsMaybe_thunk10	size pattern
+0x1387798	96	hclSimulationSetupMesh::getNumberOfVerticesMaybe	size pattern
+0x13877f8	96	hclSimulationSetupMesh::getNumberOfVerticesMaybe_thunk10	size pattern
+0x1387858	372	hclSimulationSetupMesh::getVertexPosition	size pattern
+0x140e1d0	68	hkContainerTempAllocator::Allocator::getAllocatedSize	size pattern
+0x1410b60	88	hkSimpleLocalFrame::~hkSimpleLocalFrame()	size pattern
+0x1410bb8	36	hkSimpleLocalFrame::getLocalTransform	size pattern
+0x1410bdc	36	hkSimpleLocalFrame::setLocalTransform	size pattern
+0x1410c00	12	hkSimpleLocalFrame::getLocalPosition	size pattern
+0x1410c0c	268	hkSimpleLocalFrame::getNearbyFrames	size pattern
+0x14120b4	220	hkTransformf::setMulInverseMul	size pattern
+0x1412200	40	hkVector4f::setRotatedDir	size pattern
+0x1417b5c	4	j_strstr_0	size pattern
+0x14498f8	164	hkpSphereBoxAgent::registerAgent	size pattern
+0x1449bd0	396	hkpSphereBoxAgent::staticGetPenetrations	size pattern
+0x144c19c	392	hkp_SphereTri	size pattern
+0x144c324	572	hkp_SphereTri_0	size pattern
+0x144c560	152	hkpSphereTriangleAgent::createTriangleSphereAgent	size pattern
+0x1450360	8	hkpShapeBase::getCollisionSpheres	size pattern
+0x1450368	8	hkpShapeBase::weldContactPoint	size pattern
+0x1450370	84	hkpShapeBase::~hkpShapeBase()	size pattern
+0x14503c4	164	hkpSphereCapsuleAgent::registerAgent	size pattern
+0x1458a18	72	hkpTransformAgent::cleanup	size pattern
+0x1458a60	628	hkpTransformAgent::processCollision	size pattern
+0x1458cd4	156	hkpTransformAgent::linearCast	size pattern
+0x1458d70	148	hkpTransformAgent::getClosestPoints	size pattern
+0x1458e04	148	hkpTransformAgent::getPenetrations	size pattern
+0x1458e98	148	hkpTransformAgent::updateShapeCollectionFilter	size pattern
+0x1458f2c	16	hkpTransformAgent::invalidateTim	size pattern
+0x14645e8	84	hkpSphereSphereAgent::~hkpSphereSphereAgent()	size pattern
+0x146463c	4	hkpNullCollisionFilter::~hkpNullCollisionFilter()	size pattern
+0x1464640	4	hkpNullCollisionFilter::dtor_thunk10	size pattern
+0x1464644	4	hkpNullCollisionFilter::dtor_thunk18	size pattern
+0x1464648	4	hkpNullCollisionFilter::dtor_thunk20	size pattern
+0x146464c	4	hkpNullCollisionFilter::dtor_thunk28	size pattern
+0x1464650	84	hkpNullCollisionFilter::~hkpNullCollisionFilter()	size pattern
+0x14646a4	88	hkpNullCollisionFilter::dtorDelete_thunk10	size pattern
+0x1465418	364	hkpConvexListAgent::staticGetPenetrations	size pattern
+0x1465584	600	hkpConvexListAgent::staticGetClosestPoints	size pattern
+0x14657dc	488	hkpConvexListAgent::staticLinearCast	size pattern
+0x14659c4	92	hkpConvexListAgent::updateShapeCollectionFilter	size pattern
+0x146db98	464	hkpBvAgent::staticGetPenetrations	size pattern
+0x146dd68	464	hkpBvAgent::staticGetClosestPoints	size pattern
+0x146df38	492	hkpBvAgent::staticLinearCast	size pattern
+0x146e124	88	hkpBvAgent::cleanup	size pattern
+0x146e17c	80	hkpBvAgent::invalidateTim	size pattern
+0x146e1cc	108	hkpBvAgent::warpTime	size pattern
+0x146e238	24	hkpBvAgent::removePoint	size pattern
+0x146e250	24	hkpBvAgent::commitPotential	size pattern
+0x146e268	24	hkpBvAgent::createZombie	size pattern
+0x146e280	532	hkpBvAgent::processCollision	size pattern
+0x1477ba0	52	hkpFixedConstraintData::getRuntimeInfo	size pattern
+0x1477bd4	32	hkpFixedConstraintData::isValid	size pattern
+0x1477bf4	8	hkpFixedConstraintData::getType	size pattern
+0x1477bfc	44	hkpFixedConstraintData::setSolvingMethod	size pattern
+0x1477c28	16	hkpFixedConstraintData::getInertiaStabilizationFactor	size pattern
+0x1477c38	32	hkpFixedConstraintData::setInertiaStabilizationFactor	size pattern
+0x1477c58	32	hkpFixedConstraintData::getAppliedLinearImpulse	size pattern
+0x1477c78	84	hkpFixedConstraintData::~hkpFixedConstraintData()	size pattern
+0x14781e4	160	hkpBallAndSocketConstraintData::ctor	size pattern
+0x1478284	172	hkpBallAndSocketConstraintData::setInWorldSpace	size pattern
+0x1478330	20	hkpBallAndSocketConstraintData::setInBodySpace	size pattern
+0x1478344	8	hkpBallAndSocketConstraintData::setBreachImpulse	size pattern
+0x147834c	8	hkpBallAndSocketConstraintData::getBreachImpulse	size pattern
+0x1478354	28	hkpBallAndSocketConstraintData::setMaximumLinearImpulse	size pattern
+0x1478370	8	hkpBallAndSocketConstraintData::getMaximumLinearImpulse	size pattern
+0x1478378	16	hkpBallAndSocketConstraintData::setBodyToNotify	size pattern
+0x1478388	12	hkpBallAndSocketConstraintData::getNotifiedBodyIndex	size pattern
+0x147f3bc	8	hkpBroadPhaseBorder::dtorDelete_thunk10	size pattern
+0x147f3c4	8	non-virtual thunk to hkpBroadPhaseBorder::~hkpBroadPhaseBorder()	size pattern
+0x147f3cc	8	hkpBroadPhaseBorder::dtorDelete_thunk20	size pattern
+0x147f3d4	208	hkpBroadPhaseBorder::collidableAddedCallback	size pattern
+0x147f4a4	208	hkpBroadPhaseBorder::collidableAddedCallback_thunk18	size pattern
+0x1487090	76	hkpWorld::removeWorldPostSimulationListener	size pattern
+0x14870dc	96	hkpWorld::addContactListener	size pattern
+0x148713c	76	hkpWorld::removeContactListener	size pattern
+0x1487188	96	hkpWorld::addWorldDeletionListener	size pattern
+0x14871e8	76	hkpWorld::removeWorldDeletionListener	size pattern
+0x1489cec	16	hkpWorld::unlockForIslandSplit	size pattern
+0x1489cfc	4	nullsub_5169	size pattern
+0x1489d5c	84	hkpNullContactMgr::~hkpNullContactMgr()	size pattern
+0x1489db0	8	hkpNullContactMgr::addContactPointImpl	size pattern
+0x1489db8	8	hkpNullContactMgr::reserveContactPointsImpl	size pattern
+0x1489dc0	4	hkpNullContactMgr::removeContactPointImpl	size pattern
+0x1489dc4	4	hkpNullContactMgr::processContactImpl	size pattern
+0x1489dc8	8	hkpNullContactMgr::addToiImpl	size pattern
+0x148a57c	16	hkpMotion::setTransform	size pattern
+0x148a58c	8	hkpMotion::approxTransformAt	size pattern
+0x148a594	12	hkpMotion::setLinearVelocity	size pattern
+0x148a5a0	12	hkpMotion::setAngularVelocity	size pattern
+0x148a5ac	24	hkpMotion::applyLinearImpulse	size pattern
+0x1496958	20	hkpRigidBody::setMass	size pattern
+0x1496980	20	hkpRigidBody::setInertiaLocal	size pattern
+0x1496994	20	hkpRigidBody::setInertiaInvLocal	size pattern
+0x14969a8	76	hkpKeyframedRigidMotion::hkpKeyframedRigidMotion	size pattern
+0x14969f4	112	hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion()	size pattern
+0x1496a64	192	hkpKeyframedRigidMotion::~hkpKeyframedRigidMotion()	size pattern
+0x1496b24	4	hkpKeyframedRigidMotion::setMass_0	size pattern
+0x1496b28	4	hkpKeyframedRigidMotion::setMass_1	size pattern
+0x1496b2c	4	hkpKeyframedRigidMotion::setMassInv_0	size pattern
+0x1496b30	4	hkpKeyframedRigidMotion::setMassInv_1	size pattern
+0x1496b34	16	hkpKeyframedRigidMotion::getInertiaLocal	size pattern
+0x1496b44	16	hkpKeyframedRigidMotion::getInertiaWorld	size pattern
+0x1497d60	4	nullsub_5191	size pattern
+0x14a84e8	12	hkpSimpleConstraintContactMgr::getClassType	size pattern
+0x14a84f4	20	hkpSimpleConstraintContactMgr::cleanup	size pattern
+0x14a8508	8	hkpSimpleConstraintContactMgr::getType	size pattern
+0x14b8608	96	hkpConstraintCollisionFilter::dtorDelete_thunk18	size pattern
+0x14fa594	36	hkpPhysicsContext::phantomAddedCallback	size pattern
+0x14fa5b8	36	hkpPhysicsContext::phantomAddedCallback_thunkb0	size pattern
+0x14fa5dc	16	hkpPhysicsContext::phantomRemovedCallback	size pattern
+0x14fa5ec	16	hkpPhysicsContext::phantomRemovedCallback_thunkb0	size pattern
+0x14fc830	204	hkpHavokSnapshot::ConvertListener::~ConvertListener()	size pattern
+0x14fc8fc	1068	hkpHavokSnapshot::ConvertListener::addObjectCallback(void const*&, hkClass const*&)	size pattern
+0x14fcd28	148	hkpHavokSnapshot::save(hkpWorld const*, hkStreamWriter*, hkpHavokSnapshot::Options, hkStructureLayout::LayoutRules const*, bool)	size pattern
+0x14fcdbc	516	hkpHavokSnapshot::saveUnderRootLevel	size pattern
+0x14fcfc0	392	hkpHavokSnapshot::save(void const*, hkClass const&, hkStreamWriter*, hkpHavokSnapshot::Options, hkStructureLayout::LayoutRules const*, hkPackfileWriter::AddObjectListener*)	size pattern
+0x14fd148	364	hkpCharacterRigidBody::hkpCharacterRigidBody	size pattern
+0x14fd2b4	88	hkpCharacterRigidBody::setListener	size pattern
+0x14fd30c	328	hkpCharacterRigidBody::~hkpCharacterRigidBody()	size pattern
+0x14fd454	8	hkpCharacterRigidBody::dtor_thunk10	size pattern
+0x14fd45c	8	hkpCharacterRigidBody::dtor_thunk18	size pattern
+0x14fe74c	172	hkpRigidBodyLocalFrameViewer::dtor_thunk40	size pattern
+0x14fe7f8	172	hkpRigidBodyLocalFrameViewer::dtor_thunk50	size pattern
+0x14fe8a4	232	hkpRigidBodyLocalFrameViewer::~hkpRigidBodyLocalFrameViewer()	size pattern
+0x14fe98c	8	hkpRigidBodyLocalFrameViewer::dtorDelete_thunk10	size pattern
+0x14fe994	8	hkpRigidBodyLocalFrameViewer::dtorDelete_thunk40	size pattern
+0x14fe99c	8	hkpRigidBodyLocalFrameViewer::dtorDelete_thunk50	size pattern
+0x14fe9a4	16	hkpRigidBodyLocalFrameViewer::worldRemovedCallback	size pattern
+0x14fe9b4	16	hkpRigidBodyLocalFrameViewer::worldRemovedCallback_thunk40	size pattern
+0x14fe9c4	16	hkpRigidBodyLocalFrameViewer::worldAddedCallback	size pattern
+0x14fe9d4	16	hkpRigidBodyLocalFrameViewer::worldAddedCallback_thunk40	size pattern
+0x14fe9e4	680	hkpRigidBodyLocalFrameViewer::postSimulationCallback	size pattern
+0x14fec8c	4	j_hkpRigidBodyLocalFrameViewer::postSimulationCallback	size pattern
+0x14fec90	16	hkpRigidBodyLocalFrameViewer::getProcessTag	size pattern
+0x14feca0	16	hkpRigidBodyLocalFrameViewer::getProcessTag_thunk10	size pattern
+0x14fecb0	52	hkpCharacterStateInAir::hkpCharacterStateInAir()	size pattern
+0x14fece4	8	hkpCharacterStateInAir::getType	size pattern
+0x14fecec	52	hkpCharacterStateInAir::change	size pattern
+0x14fed20	260	hkpCharacterStateInAir::update	size pattern
+0x14fee24	8	hkpCharacterStateInAir::setGain	size pattern
+0x14fee2c	8	hkpCharacterStateInAir::setSpeed	size pattern
+0x14fee34	8	hkpCharacterStateInAir::setMaxLinearAcceleration	size pattern
+0x14fee3c	84	hkpCharacterStateInAir::~hkpCharacterStateInAir()	size pattern
+0x14fee90	60	hkpToiCountViewer::registerViewer	size pattern
+0x14feecc	148	hkpToiCountViewer::create	size pattern
+0x14fef60	16	hkpToiCountViewer::getProcessTag	size pattern
+0x14fef70	16	hkpToiCountViewer::getProcessTag_thunk10	size pattern
+0x14fef80	52	hkpToiCountViewer::entityRemovedCallback	size pattern
+0x14fefb4	52	hkpToiCountViewer::entityRemovedCallback_thunk60	size pattern
+0x1501a84	132	hkpToiContactPointViewer::dtor_thunk40	size pattern
+0x1501b08	132	hkpToiContactPointViewer::dtor_thunk50	size pattern
+0x1501b8c	192	hkpToiContactPointViewer::~hkpToiContactPointViewer()	size pattern
+0x1501c4c	192	hkpToiContactPointViewer::dtorDelete_thunk10	size pattern
+0x1501d0c	192	hkpToiContactPointViewer::dtorDelete_thunk40	size pattern
+0x1501dcc	192	hkpToiContactPointViewer::dtorDelete_thunk50	size pattern
+0x1501e8c	16	hkpToiContactPointViewer::worldAddedCallback	size pattern
+0x1501e9c	16	hkpToiContactPointViewer::worldAddedCallback_thunk40	size pattern
+0x1501eac	16	hkpToiContactPointViewer::worldRemovedCallback	size pattern
+0x1501ebc	16	hkpToiContactPointViewer::worldRemovedCallback_thunk40	size pattern
+0x1501ecc	692	hkpToiContactPointViewer::contactPointCallback	size pattern
+0x1502180	8	hkpToiContactPointViewer::contactPointCallback_thunk50	size pattern
+0x1502188	52	hkpCharacterStateManager::ctor	size pattern
+0x15021bc	168	hkpCharacterStateManager::dtor	size pattern
+0x1502264	224	hkpCharacterStateManager::dtorDelete	size pattern
+0x1502344	188	hkpCharacterStateManager::registerState	size pattern
+0x1502400	12	hkpCharacterStateManager::getState	size pattern
+0x150240c	60	hkpInconsistentWindingViewer::registerViewer	size pattern
+0x1502448	132	hkpInconsistentWindingViewer::create	size pattern
+0x15024cc	296	hkpInconsistentWindingViewer::init	size pattern
+0x15025f4	8	hkpInconsistentWindingViewer::init_thunk10	size pattern
+0x15025fc	180	hkpInconsistentWindingViewer::~hkpInconsistentWindingViewer()	size pattern
+0x15026b0	180	hkpInconsistentWindingViewer::dtor_thunk10	size pattern
+0x1502764	180	hkpInconsistentWindingViewer::dtor_thunk40	size pattern
+0x1502818	180	hkpInconsistentWindingViewer::dtor_thunk50	size pattern
+0x15028cc	180	hkpInconsistentWindingViewer::dtor_thunk58	size pattern
+0x1503484	88	hkpInactiveContactPointViewer::~hkpInactiveContactPointViewer()	size pattern
+0x15034dc	16	hkpInactiveContactPointViewer::getProcessTag	size pattern
+0x15034ec	8	hkpInactiveContactPointViewer::dtor_thunk10	size pattern
+0x15034f4	96	hkpInactiveContactPointViewer::dtorDelete_thunk10	size pattern
+0x1503554	16	hkpInactiveContactPointViewer::getProcessTag_thunk10	size pattern
+0x1505540	88	hkpShapeDisplayViewer::~hkpShapeDisplayViewer()	size pattern
+0x1505598	96	hkpShapeDisplayViewer::dtorDelete_thunk10	size pattern
+0x1509460	72	hkpMousePickingViewer::dtor_thunk10	size pattern
+0x15094a8	72	hkpMousePickingViewer::dtor_thunk40	size pattern
+0x15094f0	128	hkpMousePickingViewer::~hkpMousePickingViewer()	size pattern
+0x1509570	136	hkpMousePickingViewer::dtorDelete_thunk10	size pattern
+0x15095f8	136	hkpMousePickingViewer::dtorDelete_thunk40	size pattern
+0x1509680	24	hkpMousePickingViewer::getConsumableCommands	size pattern
+0x1509698	24	hkpMousePickingViewer::getConsumableCommands_thunk10	size pattern
+0x15096b0	208	hkpMousePickingViewer::consumeCommand	size pattern
+0x1509780	484	hkpMousePickingViewer::pickObject	size pattern
+0x1509964	8	hkpMousePickingViewer::consumeCommand_thunk10	size pattern
+0x150996c	16	hkpMousePickingViewer::getProcessTag	size pattern
+0x150997c	16	hkpMousePickingViewer::getProcessTag_thunk10	size pattern
+0x150998c	280	hkpWorldViewerBase::ctor	size pattern
+0x1509aa4	168	hkpWorldViewerBase::~hkpWorldViewerBase()	size pattern
+0x1509b4c	172	hkpWorldViewerBase::dtor_thunk10	size pattern
+0x1509bf8	172	hkpWorldViewerBase::dtor_thunk40	size pattern
+0x1509ca4	224	hkpWorldViewerBase::~hkpWorldViewerBase()	size pattern
+0x1509d84	228	hkpWorldViewerBase::dtorDelete_thunk10	size pattern
+0x150bf0c	288	hkpPhantomDisplayViewer::~hkpPhantomDisplayViewer()	size pattern
+0x150c02c	8	hkpPhantomDisplayViewer::dtor_thunk10	size pattern
+0x150c034	8	hkpPhantomDisplayViewer::dtor_thunk40	size pattern
+0x150c03c	8	hkpPhantomDisplayViewer::dtor_thunk50	size pattern
+0x150c044	8	hkpPhantomDisplayViewer::dtor_thunk58	size pattern
+0x150c04c	88	hkpPhantomDisplayViewer::~hkpPhantomDisplayViewer()	size pattern
+0x150c0a4	96	hkpPhantomDisplayViewer::dtorDelete_thunk10	size pattern
+0x150d3d8	8	hkpSingleBodyConstraintViewer::dtorDelete_thunk40	size pattern
+0x150d3e0	8	hkpSingleBodyConstraintViewer::dtorDelete_thunk50	size pattern
+0x150d3e8	8	hkpSingleBodyConstraintViewer::dtorDelete_thunk58	size pattern
+0x150d3f0	64	hkpSingleBodyConstraintViewer::worldRemovedCallback	size pattern
+0x150d430	64	hkpSingleBodyConstraintViewer::worldRemovedCallback_thunk40	size pattern
+0x150d470	60	hkpSingleBodyConstraintViewer::entityRemovedCallback	size pattern
+0x150d4ac	68	hkpSingleBodyConstraintViewer::entityRemovedCallback_thunk58	size pattern
+0x150d4f0	12	hkpSingleBodyConstraintViewer::entityDeletedCallback	size pattern
+0x150d4fc	12	hkpSingleBodyConstraintViewer::entityDeletedCallback_thunk58	size pattern
+0x150d508	356	hkpSingleBodyConstraintViewer::postSimulationCallback	size pattern
+0x150d66c	8	hkpSingleBodyConstraintViewer::postSimulationCallback_thunk50	size pattern
+0x150d674	24	hkpSingleBodyConstraintViewer::getConsumableCommands	size pattern
+0x150d68c	24	hkpSingleBodyConstraintViewer::getConsumableCommands_thunk10	size pattern
+0x153a09c	208	hkDebugDisplayProcess::create	size pattern
+0x153a16c	60	hkDebugDisplayProcess::registerProcess	size pattern
+0x15509e8	12	void hkTypeInfo::cleanupFunctionImpl<hclStorageSetupMeshSection::SectionTriangleSelectionChannel>(void*)	size pattern
+0x15509f4	20	void hkTypeInfo::finishFunctionImpl<hclStorageSetupMeshSection::BoneInfluences>(void*, int)	size pattern
+0x1550a08	12	void hkTypeInfo::cleanupFunctionImpl<hclStorageSetupMeshSection::BoneInfluences>(void*)	size pattern
+0x1550a14	28	void hkTypeInfo::finishFunctionImpl<hclStorageSetupMeshSection>(void*, int)	size pattern
+0x1550a30	12	void hkTypeInfo::cleanupFunctionImpl<hclStorageSetupMeshSection>(void*)	size pattern
+0x1550a3c	84	hclStorageSetupMeshSection::SectionVertexChannel::~SectionVertexChannel()	size pattern
+0x1550a90	96	hclStorageSetupMeshSection::SectionVertexSelectionChannel::~SectionVertexSelectionChannel()	size pattern
+0x1557568	140	hclStorageSetupMesh::getVertexChannelName	size pattern
+0x15a614c	8	hkaiEdgeFollowingBehavior::usesNavVolumeMaybe	size pattern
+0x15a6154	8	hkaiEdgeFollowingBehavior::getSavedCharacterState	size pattern
+0x15a615c	248	non-virtual thunk to hkaiEdgeFollowingBehavior::~hkaiEdgeFollowingBehavior()	size pattern
+0x15a6254	8	non-virtual thunk to hkaiEdgeFollowingBehavior::~hkaiEdgeFollowingBehavior()	size pattern
+0x15a625c	20	void hkTypeInfo::finishFunctionImpl<hkaiConvexHullSilhouetteMerger>(void*, int)	size pattern
+0x15a6270	12	void hkTypeInfo::cleanupFunctionImpl<hkaiConvexHullSilhouetteMerger>(void*)	size pattern
+0x15e2ce0	280	hkpMoppBvTreeShape::castRayBundle	size pattern
+0x15e2df8	284	hkpMoppBvTreeShape::castRayWithCollector	size pattern
+0x15e2f14	92	hkpMoppBvTreeShape::calcSizeForSpu	size pattern
+0x15eb650	24	hkpConvexPieceShape::getNextKey	size pattern
+0x15eb668	24	hkpConvexPieceShape::getNextKey_thunk20	size pattern
+0x15eb680	28	hkpConvexPieceShape::getChildShape	size pattern
+0x15eff68	4	void hkTypeInfo::cleanupFunctionImpl<hkpAngConstraintAtom>(void*)	size pattern
+0x15f1ed8	4	nullsub_5353	size pattern
+0x15f7d64	4	hkpBreakableMaterial::getSubShapeMaterialIndices	size pattern
+0x15f7d68	144	hkpBreakableMultiMaterial::InverseMapping::~InverseMapping()	size pattern
+0x1603d4c	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_1	size pattern
+0x1603d54	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_thunk18_0	size pattern
+0x1603d5c	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_3	size pattern
+0x1603d64	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_thunk20	size pattern
+0x1603d6c	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_2	size pattern
+0x1603d74	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_thunk18_1	size pattern
+0x1603d7c	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_4	size pattern
+0x1603d84	8	hkpDisableEntityCollisionFilter::isCollisionEnabled_thunk28	size pattern
+0x1603d8c	104	hkpDisableEntityCollisionFilter::entityRemovedCallback	size pattern
+0x1603df4	108	hkpDisableEntityCollisionFilter::entityRemovedCallback_thunk48	size pattern
+0x1603e60	4	hkpDisableEntityCollisionFilter::entityDeletedCallback	size pattern
+0x1603e64	4	hkpDisableEntityCollisionFilter::entityDeletedCallback_thunk48	size pattern
+0x1603e68	20	void hkTypeInfo::finishFunctionImpl<hkpDisplayBindingData::RigidBody>(void*, int)	size pattern
+0x1603e7c	12	void hkTypeInfo::cleanupFunctionImpl<hkpDisplayBindingData::RigidBody>(void*)	size pattern
+0x1603e88	20	void hkTypeInfo::finishFunctionImpl<hkpDisplayBindingData::PhysicsSystem>(void*, int)	size pattern
+0x16071f4	36	hkpGroupCollisionFilter::isCollisionEnabled_thunk28	size pattern
+0x1607218	84	hkpGroupCollisionFilter::~hkpGroupCollisionFilter()	size pattern
+0x160726c	4	hkpGroupCollisionFilter::dtor_thunk10	size pattern
+0x1607270	88	hkpGroupCollisionFilter::dtorDelete_thunk10	size pattern
+0x16072c8	4	hkpGroupCollisionFilter::dtor_thunk18	size pattern
+0x161a854	8	hkMemoryMeshBody::getIndexedTransforms	size pattern
+0x161a85c	8	hkMemoryMeshBody::getIndexedInverseTransforms	size pattern
+0x161a864	12	hkMemoryMeshBody::getIndexTransformsOrder	size pattern

@@ -422,3 +422,60 @@ pub fn launch_ghidra_gui(settings: &StudioSettings, gpr_file: Option<&Path>) -> 
         .map_err(|e| format!("Failed to launch Ghidra GUI: {}", e))?;
     Ok(format!("Launched Ghidra GUI ({})", ghidra_run.display()))
 }
+
+// Allocate a separate project for each import. Ghidra's -overwrite must never
+// replace an earlier quick build or pick up stale export metadata.
+pub fn fresh_project(root: &Path, label: &str) -> Result<PathBuf, String> {
+    let prefix = sanitize_ident(label, "switch_project");
+    fs::create_dir_all(root).map_err(|e| e.to_string())?;
+    for i in 1..=10000 {
+        let dir = root.join(if i == 1 { prefix.clone() } else { format!("{prefix}_{i}") });
+        match fs::create_dir(&dir) {
+            Ok(()) => return Ok(dir),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+    Err("Choose a different project name.".into())
+}
+
+pub fn config_for(settings: &StudioSettings, binary_path: PathBuf, project_dir: PathBuf) -> PipelineConfig {
+    let base = settings.switch_base_address.trim().trim_start_matches("0x").trim_start_matches("0X");
+    PipelineConfig {
+        binary_path,
+        project_name: project_dir.file_name().unwrap().to_string_lossy().into_owned(),
+        project_dir,
+        ghidra_dir: settings.ghidra_dir.clone(),
+        base_address: u64::from_str_radix(base, 16).unwrap_or(0x7100000000),
+        max_functions: settings.max_decompile_functions,
+        timeout_sec: settings.decompile_timeout_sec,
+        export_disasm: settings.export_disassembly,
+        export_recomp_scaffold: settings.export_recomp_scaffold,
+        java_max_memory: settings.java_max_memory.clone(),
+    }
+}
+
+pub fn import_cli(input: &Path, root: &Path) -> Result<PathBuf, String> {
+    let settings = StudioSettings::load();
+    let file = input.canonicalize().map_err(|e| e.to_string())?;
+    crate::nso_parser::inspect_binary(&file, false)?;
+    get_analyze_headless_path(&settings.ghidra_dir).ok_or("Set Ghidra's directory in Studio settings.")?;
+    let dir = fresh_project(root, &file.file_name().unwrap().to_string_lossy())?;
+    let cfg = config_for(&settings, file.clone(), dir.clone());
+    let (tx,rx) = std::sync::mpsc::channel();
+    let logger = std::thread::spawn(move || {
+        for ev in rx {
+            if let PipelineEvent::Log(line) = ev { println!("{line}"); }
+        }
+    });
+    let result = run_ghidra_pipeline(cfg, Some(tx), Default::default());
+    let _ = logger.join();
+    if !result.success { return Err(result.error_message); }
+    crate::project_manager::save_project_manifest(
+        &dir, &dir.file_name().unwrap().to_string_lossy(), &file.to_string_lossy(),
+        &result.elf_path.unwrap_or_default().to_string_lossy(),
+        &result.ghidra_project_file.unwrap_or_default().to_string_lossy(), result.binary_info, None
+    )?;
+    println!("Ghidra project {}", dir.display());
+    Ok(dir)
+}

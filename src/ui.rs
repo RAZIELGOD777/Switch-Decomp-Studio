@@ -1,8 +1,10 @@
+#[path="romfs_ui.rs"]
+pub mod romfs_ui;
 use crate::config::{
     detect_ghidra_installations, get_analyze_headless_path, StudioSettings,
 };
 use crate::ghidra_bridge::{
-    launch_ghidra_gui, run_ghidra_pipeline, PipelineConfig, PipelineEvent, PipelineResult,
+    launch_ghidra_gui, run_ghidra_pipeline, PipelineEvent, PipelineResult,
 };
 use crate::nso_parser::{
     convert_to_elf64, scan_exefs_folder, ExeFSScanResult, SwitchBinaryInfo,
@@ -44,6 +46,8 @@ enum Page {
     Inspector,
     StringsSymbols,
     Pipeline,
+    Native,
+    Romfs,
     Build,
     Settings,
 }
@@ -52,6 +56,7 @@ enum Page {
 enum CodeTab {
     DecompiledC,
     Disasm,
+    Details, // narrow windows: the details & notes panel as a tab
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -131,6 +136,16 @@ fn code_frame() -> Frame {
 pub struct SwitchStudioApp {
     pub settings: StudioSettings,
     page: Page,
+    romfs:romfs_ui::Panel,
+    native_job:Option<crate::native::Running>,
+    lego_panel:crate::lego_city::Panel,
+    botw_search:String,
+    native_message:String,
+    exports:Option<(PathBuf,Vec<PathBuf>)>,
+    native_options:crate::native::Launch,
+    optimize_native:bool,
+    native_log:String,
+    manual_game:Option<PathBuf>,
     stepper_step: usize,
 
     // Setup / Import state
@@ -167,6 +182,7 @@ pub struct SwitchStudioApp {
     build_progress: (usize, usize),
     build_logs: Vec<String>,
     build_report: Option<crate::builder::BuildReport>,
+    target:crate::target::Target,
     build_after_decompile: bool,
     build_filter: String,
     build_error_view: Option<(String, String)>,
@@ -186,6 +202,16 @@ impl SwitchStudioApp {
         let mut app = Self {
             settings,
             page: Page::Setup,
+            romfs:Default::default(),
+            native_job:None,
+            lego_panel:Default::default(),
+            botw_search:String::new(),
+            native_message:String::new(),
+            exports:None,
+            native_options:Default::default(),
+            optimize_native:false,
+            native_log:String::new(),
+            manual_game:None,
             stepper_step: 0,
             scan_result: None,
             selected_bin_idx: None,
@@ -212,6 +238,7 @@ impl SwitchStudioApp {
             build_progress: (0, 0),
             build_logs: Vec::new(),
             build_report: None,
+            target:crate::target::Target::C,
             build_after_decompile: true,
             build_filter: String::new(),
             build_error_view: None,
@@ -369,47 +396,13 @@ impl SwitchStudioApp {
             return;
         }
 
-        let proj_name: String = self
-            .project_name_input
-            .trim()
-            .chars()
-            .map(|c| {
-                if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
-                    c
-                } else {
-                    '_'
-                }
-            })
-            .collect();
-        let proj_name = if proj_name.is_empty() {
-            "switch_project".to_string()
-        } else {
-            proj_name
+        let project = match crate::ghidra_bridge::fresh_project(
+            Path::new(&self.settings.projects_dir), self.project_name_input.trim()
+        ) {
+            Ok(dir) => dir,
+            Err(error) => { self.status_toast = Some((error,true)); return; }
         };
-
-        let proj_dir = PathBuf::from(&self.settings.projects_dir).join(&proj_name);
-        let base_addr = u64::from_str_radix(
-            self.settings
-                .switch_base_address
-                .trim()
-                .trim_start_matches("0x")
-                .trim_start_matches("0X"),
-            16,
-        )
-        .unwrap_or(0x7100000000);
-
-        let cfg = PipelineConfig {
-            binary_path: PathBuf::from(&bin.path),
-            project_dir: proj_dir,
-            project_name: proj_name,
-            ghidra_dir: self.settings.ghidra_dir.clone(),
-            base_address: base_addr,
-            max_functions: self.settings.max_decompile_functions,
-            timeout_sec: self.settings.decompile_timeout_sec,
-            export_disasm: self.settings.export_disassembly,
-            export_recomp_scaffold: self.settings.export_recomp_scaffold,
-            java_max_memory: self.settings.java_max_memory.clone(),
-        };
+        let cfg = crate::ghidra_bridge::config_for(&self.settings, PathBuf::from(&bin.path), project);
 
         let (tx, rx) = mpsc::channel();
         self.cancel_flag = Arc::new(AtomicBool::new(false));
@@ -520,8 +513,9 @@ impl SwitchStudioApp {
         self.build_logs.clear();
         self.build_error_view = None;
         self.page = Page::Build;
+        let target=self.target;
         std::thread::spawn(move || {
-            let r = crate::builder::build(&dir, &tx, cancel);
+            let r = crate::builder::build(&dir, target, &tx, cancel);
             let _ = tx.send(crate::builder::BuildEvent::Finished(r));
         });
     }
@@ -578,29 +572,47 @@ impl SwitchStudioApp {
         self.games = v;
     }
 
+    fn target_picker(&mut self,ui:&mut egui::Ui){
+        use crate::target::Target;
+        ui.add_enabled_ui(!self.build_running && !self.pipeline_running,|ui|{
+            ui.horizontal_wrapped(|ui|{
+                ui.label("Rebuild in");
+                for t in [Target::C,Target::Cpp,Target::Rust] {
+                    if ui.selectable_value(&mut self.target,t,t.label()).changed(){
+                        self.build_report=self.current_project.as_ref().and_then(|p|crate::builder::BuildReport::load(&p.project_dir,t));
+                        self.build_error_view=None;
+                        self.build_logs.clear();
+                    }
+                }
+            });
+        });
+    }
+
     fn render_build_page(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             page_header(ui, "🔨", "Build", "");
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let can = self.current_project.is_some() && !self.build_running && !self.pipeline_running;
-                let b = big_button("🔨  Build", ACCENT_GREEN, can);
-                if ui.add_enabled(can, b).on_hover_text("Compile every decompiled function with gcc/clang").clicked() {
+                let b = big_button(&format!("Rebuild {}",self.target.label()), ACCENT_GREEN, can);
+                if ui.add_enabled(can, b).on_hover_text("Rebuild the existing Ghidra export in the selected language").clicked() {
                     self.start_build();
                 }
                 if self.build_running && ui.button("Cancel").clicked() {
                     self.cancel_flag.store(true, std::sync::atomic::Ordering::Relaxed);
                 }
                 if let Some(ref p) = self.current_project {
-                    let bdir = p.project_dir.join("build");
+                    let bdir = p.project_dir.join(self.target.folder());
                     if bdir.is_dir() && ui.button("📂  Open build folder").clicked() {
                         let _ = std::process::Command::new("xdg-open").arg(&bdir).spawn();
                     }
                 }
             });
         });
+        self.target_picker(ui);
+        if ui.link("Open Native Play to build the executable from the original modules").clicked(){self.page=Page::Native;}
         ui.label(
             RichText::new("Every decompiled function is compiled on its own, with headers made from what Ghidra knows (types, globals, prototypes). \
-                           The ones that fail are listed: click one to see its code and the compiler's error. Compiled code is collected in build/libgame.a.")
+                           The ones that fail are listed: click one to see its code and the compiler's error. Each language produces its own libgame.a static library. A playable port needs a runtime.")
                 .size(12.5)
                 .color(TEXT_SECONDARY),
         );
@@ -674,13 +686,13 @@ impl SwitchStudioApp {
         let err = self
             .current_project
             .as_ref()
-            .and_then(|p| fs::read_to_string(p.project_dir.join("build").join("errors").join(format!("{}.txt", name))).ok());
+            .and_then(|p| fs::read_to_string(p.project_dir.join(self.target.folder()).join("errors").join(format!("{}.txt", name))).ok());
         self.build_error_view = err.map(|e| (name.to_string(), e));
         self.page = Page::Decompiler;
     }
 
     fn open_project(&mut self, dir: &Path) {
-        self.build_report = crate::builder::BuildReport::load(dir);
+        self.build_report = crate::builder::BuildReport::load(dir,self.target);
         self.build_error_view = None;
         let proj = load_project(dir);
         self.selected_func_idx = None;
@@ -716,6 +728,10 @@ impl SwitchStudioApp {
                     .inner_margin(Margin::same(16)),
             )
             .show(ctx, |ui| {
+                let panel_bottom = ui.max_rect().bottom();
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                ui.spacing_mut().button_padding.y = 6.0;
+                ui.spacing_mut().item_spacing.y = 6.0;
                 // Brand: two Joy-Con with the name between them
                 ui.add_space(4.0);
                 ui.horizontal(|ui| {
@@ -736,11 +752,13 @@ impl SwitchStudioApp {
                 ui.add_space(10.0);
                 let (gr, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 3.0), egui::Sense::hover());
                 paint_gradient(ui.painter(), gr, ACCENT_CYAN, ACCENT_RED);
-                ui.add_space(18.0);
+                ui.add_space(12.0);
 
                 let nav_items = [
                     ("🎮   Games & Import", Page::Setup),
                     ("📄   Decompiler", Page::Decompiler),
+                    ("▶   Native Play", Page::Native),
+                    ("📄   RomFS Extractor", Page::Romfs),
                     ("🔨   Build", Page::Build),
                     ("🔍   Binary Inspector", Page::Inspector),
                     ("📋   Strings & Symbols", Page::StringsSymbols),
@@ -761,7 +779,7 @@ impl SwitchStudioApp {
                         .fill(fill)
                         .stroke(if active { Stroke::new(1.0, ACCENT_CYAN.gamma_multiply(0.6)) } else { Stroke::NONE })
                         .corner_radius(CornerRadius::same(12))
-                        .min_size(Vec2::new(ui.available_width(), 44.0));
+                        .min_size(Vec2::new(ui.available_width(), 36.0));
                     let resp = ui.add(btn);
                     if active {
                         // glowing accent bar on the left of the current page
@@ -773,47 +791,15 @@ impl SwitchStudioApp {
                     if resp.clicked() {
                         self.page = target;
                     }
-                    ui.add_space(5.0);
+                    ui.add_space(1.0);
                 }
 
-                ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
-                    // Ghidra Status Card
-                    card_frame().inner_margin(Margin::same(12)).show(ui, |ui| {
-                        let ready = get_analyze_headless_path(&self.settings.ghidra_dir).is_some();
-                        let (badge_txt, badge_col) = if ready {
-                            ("✔ Ghidra Ready", ACCENT_GREEN)
-                        } else {
-                            ("✖ Ghidra Not Found", ACCENT_RED)
-                        };
-                        ui.label(RichText::new(badge_txt).strong().size(12.0).color(badge_col));
-                        ui.add_space(2.0);
-                        ui.label(
-                            RichText::new(if ready {
-                                &self.settings.ghidra_dir
-                            } else {
-                                "Configure in Settings"
-                            })
-                            .size(11.0)
-                            .color(TEXT_MUTED),
-                        );
-                        ui.add_space(8.0);
-                        let gh_btn = egui::Button::new(RichText::new("Open Ghidra GUI").strong())
-                            .min_size(Vec2::new(ui.available_width(), 30.0))
-                            .corner_radius(CornerRadius::same(8));
-                        if ui.add(gh_btn).clicked() {
-                            let gpr = self
-                                .current_project
-                                .as_ref()
-                                .filter(|p| !p.ghidra_project_file.is_empty())
-                                .map(|p| PathBuf::from(&p.ghidra_project_file));
-                            match launch_ghidra_gui(&self.settings, gpr.as_deref()) {
-                                Ok(msg) => self.status_toast = Some((msg, false)),
-                                Err(e) => self.status_toast = Some((e, true)),
-                            }
-                        }
-                    });
-
-                    ui.add_space(8.0);
+                // the project and Ghidra buttons: at the bottom when there is room, else right after the pages
+                let bottom_h = ui.ctx().data(|d| d.get_temp::<f32>(egui::Id::new("sidebar_bottom_h"))).unwrap_or(190.0);
+                let spare = panel_bottom - ui.cursor().top() - bottom_h;
+                ui.add_space(spare.max(10.0));
+                let top = ui.cursor().top();
+                ui.vertical(|ui| {
                     let open_btn = egui::Button::new(RichText::new("Open Existing Project").strong())
                         .min_size(Vec2::new(ui.available_width(), 34.0))
                         .corner_radius(CornerRadius::same(8));
@@ -836,6 +822,40 @@ impl SwitchStudioApp {
                             }
                         }
                     }
+                    ui.add_space(8.0);
+                    card_frame().inner_margin(Margin::symmetric(10, 8)).show(ui, |ui| {
+                        let ready = get_analyze_headless_path(&self.settings.ghidra_dir).is_some();
+                        let (badge_txt, badge_col) = if ready {
+                            ("✔ Ghidra", ACCENT_GREEN)
+                        } else {
+                            ("✖ No Ghidra", ACCENT_RED)
+                        };
+                        let mut clicked = false;
+                        ui.horizontal(|ui| {
+                            ui.label(RichText::new(badge_txt).strong().size(13.0).color(badge_col))
+                                .on_hover_text(if ready { self.settings.ghidra_dir.as_str() } else { "Set the Ghidra folder in Settings" });
+                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                                let gh_btn = egui::Button::new(RichText::new("Open Ghidra").strong().size(13.0))
+                                    .corner_radius(CornerRadius::same(8));
+                                clicked = ui.add_enabled(ready, gh_btn).clicked();
+                            });
+                        });
+                        if clicked {
+                            let gpr = self
+                                .current_project
+                                .as_ref()
+                                .filter(|p| !p.ghidra_project_file.is_empty())
+                                .map(|p| PathBuf::from(&p.ghidra_project_file));
+                            match launch_ghidra_gui(&self.settings, gpr.as_deref()) {
+                                Ok(msg) => self.status_toast = Some((msg, false)),
+                                Err(e) => self.status_toast = Some((e, true)),
+                            }
+                        }
+                    });
+
+                });
+                let h = ui.cursor().top() - top + 4.0;
+                ui.ctx().data_mut(|d| d.insert_temp(egui::Id::new("sidebar_bottom_h"), h));
                 });
             });
     }
@@ -880,6 +900,236 @@ impl SwitchStudioApp {
                     });
             }
         });
+    }
+
+    fn native_tick(&mut self, ctx:&egui::Context) {
+        let Some(job)=self.native_job.as_mut() else{return};
+        ctx.request_repaint_after(std::time::Duration::from_millis(400));
+        self.native_log=crate::native::tail(&job.log).unwrap_or_default();
+        self.native_message=match job.poll() {
+            Ok(None)=>return,
+            Ok(Some(s))=>s,
+            Err(e)=>e.to_string()
+        };
+        self.native_job=None;
+    }
+
+    fn treasure_panel(&mut self,ui:&mut egui::Ui,root:&std::path::Path) {
+        let runtime=crate::supertreasure::Treasure::new(root);
+        let busy=self.native_job.is_some()||self.pipeline_running||self.build_running||self.romfs.busy();
+        let installed=runtime.image.is_file();
+        let ready=installed&&runtime.ready();
+        card_frame().show(ui,|ui|{
+            ui.set_width(ui.available_width());
+            ui.horizontal_wrapped(|ui|{
+                ui.label(bold("Captain Toad · Treasure Tracker",17.));
+                ui.colored_label(ACCENT_CYAN,"SuperTreasure  ·  Vulkan");
+                if ready {ui.colored_label(ACCENT_GREEN,"Built");}
+                ui.hyperlink_to("Project","https://github.com/vfjoo888/SuperTreasure");
+            });
+            if !installed {
+                ui.colored_label(ACCENT_AMBER,"Missing SuperTreasure Linux runtime.");
+                return;
+            }
+            if !ready {
+                ui.small(if runtime.dir.join("preparing").exists(){
+                    if busy {"Preparing shaders and native code…"}else{"Build unfinished. Retry Build Vulkan or check build.log."}
+                }else{"Requires extracted version 1.4.2. Open setup for separate ExeFS and RomFS folders."});
+            }
+            let mut launch=None;
+            ui.horizontal_wrapped(|ui|{
+                if ui.add_enabled(!busy,egui::Button::new("Open setup")).clicked(){
+                    launch=Some(runtime.launch(false));
+                }
+                if ui.add_enabled(!busy,egui::Button::new("Build Vulkan")).on_hover_text("Choose the game folder containing exefs and romfs. Builds code, shaders and a local copy of the game data.").clicked(){
+                    if let Some(path)=rfd::FileDialog::new().set_title("Captain Toad 1.4.2 game folder").pick_folder(){
+                        launch=Some(runtime.build_folder(root,&path,None));
+                    }
+                }
+                if ui.add_enabled(ready&&!busy,big_button("▶  Play Vulkan",ACCENT_GREEN,ready&&!busy)).clicked(){
+                    launch=Some(runtime.launch(true));
+                }
+                if runtime.dir.is_dir() && ui.button("Folder & logs").clicked(){
+                    let _=Command::new("xdg-open").arg(&runtime.dir).spawn();
+                }
+            });
+            if let Some(result)=launch {
+                self.native_log.clear();
+                match result {
+                    Ok(job)=>{self.native_message=format!("SuperTreasure · {}",job.log.file_name().unwrap().to_string_lossy());self.native_job=Some(job);}
+                    Err(e)=>self.native_message=e.to_string()
+                }
+            }
+        });
+        ui.add_space(10.);
+    }
+
+    fn native_page(&mut self,ui:&mut egui::Ui) {
+        use crate::native::Game;
+        page_header(ui,"▶","Native Play","Linux x86-64  ·  Native game builds");
+        let root=PathBuf::from(&self.settings.projects_dir);
+        if !self.native_message.is_empty(){ui.label(bold(&self.native_message,14.).color(ACCENT_CYAN));}
+        if !self.native_log.is_empty(){ui.monospace(&self.native_log);}
+        self.lego_panel.show(ui,&root,&mut self.manual_game);
+        self.treasure_panel(ui,&root);
+        ui.label(bold("SwitchRecomp by MZ Labs  ·  OpenGL & Vulkan",17.));
+        ui.label("Build directly from ExeFS or a homebrew NRO. Games also need their matching RomFS data. Compatibility varies by title.");
+        ui.add_space(10.);
+        ui.horizontal_wrapped(|ui|{
+            if ui.button("Open game folder").clicked(){
+                if let Some(d)=rfd::FileDialog::new().pick_folder(){self.manual_game=Some(d);}
+            }
+            ui.checkbox(&mut self.optimize_native,"Optimize for play").on_hover_text("Use Clang -O2. The first build takes longer.");
+            if ui.button("Extract RomFS").clicked(){self.page=Page::Romfs;}
+            if ui.button("Open NRO").clicked(){
+                if let Some(d)=rfd::FileDialog::new().add_filter("Homebrew",&["nro"]).pick_file(){self.manual_game=Some(d);}
+            }
+        });
+        ui.add_space(8.);
+        ui.horizontal_wrapped(|ui|{
+            ui.label("Launch options");
+            let renderer=&mut self.native_options.renderer;
+            egui::ComboBox::from_id_salt("native_renderer").selected_text(renderer.label()).show_ui(ui,|ui|{
+                for option in crate::native::Renderer::OPTIONS {
+                    ui.selectable_value(renderer,option,option.label());
+                }
+            }).response.on_hover_text("NVN requires an NVN game. Eden uses Vulkan for GPU commands. Both are experimental and still require the game files.");
+            for (label,setting,on,off) in [("Display",&mut self.native_options.fullscreen,"Fullscreen","Windowed"),("Mode",&mut self.native_options.docked,"Docked","Handheld")]{
+                egui::ComboBox::from_id_salt(label).selected_text(match setting {Some(true)=>on,Some(false)=>off,None=>label}).show_ui(ui,|ui|{
+                    ui.selectable_value(setting,None,"Game default");
+                    ui.selectable_value(setting,Some(true),on);
+                    ui.selectable_value(setting,Some(false),off);
+                });
+            }
+            ui.small("This session only");
+        });
+        let mut games=vec![];
+        if let Some(p)=&self.manual_game {
+            match Game::new(p,&root){Ok(g)=>games.push(g),Err(e)=>{ui.colored_label(ACCENT_AMBER,e);}}
+        }
+        let mut dirs:Vec<_>=fs::read_dir(root.join("_extracted")).into_iter().flatten().flatten().map(|e|e.path()).collect();
+        dirs.sort();
+        for d in dirs{
+            if let Ok(game)=Game::new(&d,&root){
+                if !games.iter().any(|g|g.out==game.out){games.push(game)}
+            }
+        }
+        if games.is_empty(){ui.label("Import a game in Games & Import, or open an extracted game folder here.");}
+        for game in games {
+            let profile=game.profile();
+            let active=game.active();
+            let busy=active||self.native_job.is_some()||self.pipeline_running||self.build_running||self.romfs.busy();
+            let playable=game.ready_with(&profile);
+            let built=game.built();
+            ui.add_space(8.);
+            card_frame().show(ui,|ui|{
+                ui.set_width(ui.available_width());
+                ui.horizontal_wrapped(|ui|{
+                    ui.label(bold(&game.name,17.));
+                    let (label,color)=if let Some(error)=profile.problem.as_deref(){(error,ACCENT_AMBER)}
+                       else if active {("Running",ACCENT_CYAN)}
+                       else if playable {("Built with data",ACCENT_GREEN)}
+                       else if !built && game.unfinished(){("Build unfinished",ACCENT_AMBER)}
+                       else if game.input.is_file()||game.source_data().is_ok_and(|p|p.is_some()){("Ready to build",ACCENT_CYAN)}
+                       else if built{("Built · RomFS missing or invalid",ACCENT_AMBER)}
+                       else{("ExeFS only · RomFS missing",ACCENT_AMBER)};
+                    ui.colored_label(color,label);
+                });
+                if active{
+                    ui.ctx().request_repaint_after(std::time::Duration::from_millis(450));
+                    if game.out.join("building").exists(){
+                        let log=crate::native::tail(&game.out.join("build.log")).unwrap_or_default();
+                        if let Some((phase,n,d))=crate::native::phase(&log){
+                            ui.add(egui::ProgressBar::new(n as f32/d as f32).text(format!("{phase}   {n} / {d}")));
+                        }else if let Some(last)=log.lines().last(){ui.small(last);}
+                    }
+                }
+                ui.small(&profile.summary);
+                if profile.botw {crate::botw::show(ui,profile.mapped,&mut self.botw_search);}
+                if profile.toad {
+                    ui.hyperlink_to("SuperTreasure · Captain Toad 1.4.2 requirements", "https://github.com/vfjoo888/SuperTreasure");
+                }
+                ui.small(game.input.display().to_string());
+                if profile.problem.is_none() {
+                    ui.horizontal_wrapped(|ui| {
+                        use crate::target::Target;
+                        ui.label(bold("Ghidra", 14.));
+                        ui.label("Decompile & rebuild");
+                        for lang in [Target::C, Target::Cpp, Target::Rust] {
+                            if ui.add_enabled(!busy, egui::Button::new(lang.label()))
+                                .on_hover_text("Analyze the main executable in a new project. Rebuild the exported functions into libgame.a.")
+                                .clicked() {
+                                if let Err(error) = lang.check() {
+                                    self.status_toast = Some((error, true));
+                                    return;
+                                }
+                                let input = if game.input.is_dir() { game.input.join("main") } else { game.input.clone() };
+                                self.load_input_path(input);
+                                if self.selected_binary().is_some() {
+                                    self.project_name_input = format!("Ghidra_{}", game.out.file_name().unwrap().to_string_lossy());
+                                    self.target = lang;
+                                    self.build_after_decompile = true;
+                                    self.start_decompilation();
+                                }
+                            }
+                        }
+                        ui.small("Source + static library");
+                    });
+                    ui.separator();
+                }
+                if profile.problem.is_some(){return;}
+                let mut launch=None;
+                ui.horizontal_wrapped(|ui|{
+                    if ui.add_enabled(!busy,egui::Button::new("Check files")).on_hover_text("Compare modules with the last build and check game data.").clicked(){
+                        self.native_log.clear();
+                        self.native_message=format!("{} · {}",game.name,game.check_files().unwrap_or_else(|e|e.to_string()));
+                    }
+                    if ui.add_enabled(!busy, big_button(if built{"Rebuild native"}else{"Build native"},ACCENT_CYAN,!busy)).clicked(){
+                        launch=Some(game.compile(None,self.optimize_native));
+                    }
+                    if game.input.is_dir() && !playable && game.source_data().is_ok_and(|v|v.is_none()) &&
+                        ui.add_enabled(!busy&&!self.romfs.busy(),egui::Button::new("Extract for game")).on_hover_text("Unpack a plain RomFS image into this game's folder.").clicked(){
+                        let base=if game.input.file_name().is_some_and(|n|n.eq_ignore_ascii_case("exefs")){
+                            game.input.parent().unwrap_or(&game.input)
+                        }else{&game.input};
+                        self.romfs.for_game(base);
+                        self.page=Page::Romfs;
+                    }
+                    if game.input.is_dir() && !playable && ui.add_enabled(!busy,egui::Button::new("Find emulator exports")).on_hover_text("Search for extracted RomFS folders by title ID in emulator dumps, Downloads, Documents and SwitchDecompProjects/Exports.").clicked(){
+                        self.native_log.clear();
+                        self.exports=None;
+                        match game.exports(){
+                            Ok(paths)=>{self.native_message=format!("{} · Found {} candidate folders. Check the game version before building.",game.name,paths.len());self.exports=Some((game.input.clone(),paths));}
+                            Err(error)=>self.native_message=error
+                        }
+                    }
+                    if !game.input.is_file() && ui.add_enabled(!busy,egui::Button::new("Attach RomFS & build")).on_hover_text("Select this game's extracted RomFS or a folder containing romfs or extract/romfs. Files are copied to the native output.").clicked(){
+                        if let Some(path)=rfd::FileDialog::new().pick_folder(){launch=Some(game.compile(Some(&path),self.optimize_native));}
+                    }
+                    if ui.add_enabled(!busy&&playable,big_button("▶  Play native",ACCENT_GREEN,!busy&&playable)).on_disabled_hover_text("Finish a native build with game data first.").clicked(){
+                        launch=Some(game.play_with(self.native_options));
+                    }
+                    if game.out.is_dir()&&ui.button("Folder & logs").clicked(){let _=Command::new("xdg-open").arg(&game.out).spawn();}
+                });
+                if let Some((_,paths))=self.exports.as_ref().filter(|(input,_)|*input==game.input){
+                    for path in paths{
+                        ui.horizontal_wrapped(|ui|{
+                            if ui.add_enabled(!busy,egui::Button::new("Use export & build")).clicked(){
+                                launch=Some(game.compile(Some(path),self.optimize_native));
+                            }
+                            ui.small(path.display().to_string());
+                        });
+                    }
+                }
+                if let Some(r)=launch{
+                    self.native_log.clear();
+                    match r {
+                        Ok(job)=>{self.native_message=format!("{} · {}",game.name,job.log.file_name().unwrap().to_string_lossy());self.native_job=Some(job);}
+                        Err(e)=>self.native_message=e.to_string()
+                    }
+                }
+            });
+        }
     }
 
     fn render_setup_page(&mut self, ui: &mut egui::Ui) {
@@ -1040,24 +1290,16 @@ impl SwitchStudioApp {
                 }
 
                 ui.add_space(12.0);
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     ui.label(RichText::new("Project:").color(TEXT_SECONDARY));
                     ui.add(
                         egui::TextEdit::singleline(&mut self.project_name_input)
                             .hint_text("e.g. LinksAwakening_main")
                             .desired_width(190.0),
                     );
-                    let enabled = self.selected_binary().is_some() && !self.pipeline_running;
-                    let _old_cta = egui::Button::new(
-                        RichText::new(if self.build_after_decompile { "Decompile & Build" } else { "Analyze & Decompile" })
-                            .strong()
-                            .color(Color32::WHITE),
-                    )
-                    .fill(if enabled { ACCENT_RED } else { Color32::from_rgb(0x27, 0x32, 0x44) })
-                    .corner_radius(CornerRadius::same(9))
-                    .min_size(Vec2::new(160.0, 34.0));
+                    let enabled = self.selected_binary().is_some() && !self.pipeline_running && !self.build_running;
                     let cta = big_button(
-                        if self.build_after_decompile { "⚡  Decompile & Build" } else { "⚡  Decompile" },
+                        if self.build_after_decompile { "Ghidra · Decompile & Rebuild" } else { "Ghidra · Decompile" },
                         ACCENT_RED,
                         enabled,
                     );
@@ -1065,7 +1307,8 @@ impl SwitchStudioApp {
                         self.start_decompilation();
                     }
                 });
-                ui.checkbox(&mut self.build_after_decompile, "Build the C when decompiling finishes");
+                self.target_picker(ui);
+                ui.add_enabled(!self.pipeline_running && !self.build_running,egui::Checkbox::new(&mut self.build_after_decompile, "Rebuild after Ghidra finishes"));
             });
 
             // Right: Recent Projects
@@ -1118,7 +1361,8 @@ impl SwitchStudioApp {
             paint_gradient(ui.painter(), bar, accent, accent.gamma_multiply(0.15));
             ui.add_space(6.0);
             ui.label(bold(title.to_uppercase(), 11.5).color(TEXT_SECONDARY));
-            ui.label(bold(value, 30.0).color(accent.lerp_to_gamma(Color32::WHITE, 0.55)));
+            ui.add(egui::Label::new(bold(value, 30.0).color(accent.lerp_to_gamma(Color32::WHITE, 0.55))).truncate())
+                .on_hover_text(value);
         });
     }
 
@@ -1142,9 +1386,10 @@ impl SwitchStudioApp {
             Self::render_stat_card(&mut cols[3], "Strings", &n_strings, ACCENT_AMBER);
         });
         ui.add_space(8.0);
-        ui.horizontal(|ui| {
+        self.target_picker(ui);
+        ui.horizontal_wrapped(|ui| {
             let can = self.current_project.is_some() && !self.build_running && !self.pipeline_running;
-            let b = big_button(if self.build_running { "🔨  Building …" } else { "🔨  Build" }, ACCENT_GREEN, can);
+            let b = big_button(&format!("Rebuild {}",self.target.label()), ACCENT_GREEN, can);
             if ui.add_enabled(can, b).on_hover_text("Compile every decompiled function and list the ones that fail").clicked() {
                 self.start_build();
             }
@@ -1157,7 +1402,7 @@ impl SwitchStudioApp {
                     }
                 }
                 None => {
-                    ui.label(RichText::new("Not built yet: Build compiles the C and lists what fails.").color(TEXT_MUTED));
+                    ui.label(RichText::new("Not built yet: Select a language on the Build page.").color(TEXT_MUTED));
                 }
             }
         });
@@ -1202,10 +1447,17 @@ impl SwitchStudioApp {
         ui.add_space(12.0);
 
         let avail = ui.available_size();
+        // the three panels share the width: list and info shrink on small windows, the code gets the rest
+        let left_w = (avail.x * 0.27).clamp(190.0, 265.0);
+        let right_w = (avail.x * 0.25).clamp(180.0, 250.0);
+        let narrow = avail.x < 1050.0;
+        if !narrow && self.code_tab == CodeTab::Details {
+            self.code_tab = CodeTab::DecompiledC;
+        }
         ui.horizontal_top(|ui| {
             // Left: Function list
             ui.allocate_ui_with_layout(
-                Vec2::new(265.0, avail.y - 8.0),
+                Vec2::new(left_w, avail.y - 8.0),
                 Layout::top_down(Align::Min),
                 |ui| {
                     card_frame().inner_margin(Margin::same(12)).show(ui, |ui| {
@@ -1264,21 +1516,21 @@ impl SwitchStudioApp {
             ui.add_space(8.0);
 
             // Center: Syntax-Highlighted C & AArch64 Disassembly
-            let center_w = (avail.x - 265.0 - 250.0 - 24.0).max(320.0);
+            let center_w = if narrow { avail.x - left_w - 2.0 * 24.0 } else { (avail.x - left_w - right_w - 3.0 * 24.0).max(240.0) };
             ui.allocate_ui_with_layout(
                 Vec2::new(center_w, avail.y - 8.0),
                 Layout::top_down(Align::Min),
                 |ui| {
                     card_frame().inner_margin(Margin::same(12)).show(ui, |ui| {
-                        ui.horizontal(|ui| {
+                        ui.vertical(|ui| {
                             let header_txt = self
                                 .current_project
                                 .as_ref()
                                 .and_then(|p| self.selected_func_idx.and_then(|i| p.functions.get(i)))
                                 .map(|f| format!("{}  @  {}", f.name, f.address))
                                 .unwrap_or_else(|| "Select a function to inspect".to_string());
-                            ui.label(RichText::new(header_txt).size(14.0).strong().color(ACCENT_CYAN));
-                            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                            ui.add(egui::Label::new(RichText::new(header_txt).size(14.0).strong().color(ACCENT_CYAN)).truncate());
+                            ui.horizontal(|ui| {
                                 if ui.button("Open Folder").clicked() {
                                     if let Some(ref p) = self.current_project {
                                         let _ = Command::new("xdg-open").arg(&p.project_dir).spawn();
@@ -1310,16 +1562,22 @@ impl SwitchStudioApp {
                             ui.selectable_value(
                                 &mut self.code_tab,
                                 CodeTab::DecompiledC,
-                                "Decompiled C (Ghidra)",
+                                if narrow { "C code" } else { "Decompiled C (Ghidra)" },
                             );
                             ui.selectable_value(
                                 &mut self.code_tab,
                                 CodeTab::Disasm,
-                                "AArch64 Disassembly",
+                                if narrow { "Disassembly" } else { "AArch64 Disassembly" },
                             );
+                            if narrow {
+                                ui.selectable_value(&mut self.code_tab, CodeTab::Details, "Details & Notes");
+                            }
                         });
                         ui.add_space(6.0);
 
+                        if self.code_tab == CodeTab::Details {
+                            ScrollArea::vertical().id_salt("details_scroll").auto_shrink([false, false]).show(ui, |ui| self.render_details(ui));
+                        } else {
                         code_frame().show(ui, |ui| {
                             ScrollArea::both()
                                 .id_salt("code_viewer_scroll")
@@ -1327,74 +1585,81 @@ impl SwitchStudioApp {
                                 .show(ui, |ui| {
                                     let job = match self.code_tab {
                                         CodeTab::DecompiledC => highlight_c_code(&self.cached_c),
-                                        CodeTab::Disasm => highlight_aarch64(&self.cached_asm),
+                                        CodeTab::Disasm | CodeTab::Details => highlight_aarch64(&self.cached_asm),
                                     };
                                     ui.add(egui::Label::new(job).selectable(true));
                                 });
                         });
+                        }
                     });
                 },
             );
 
             ui.add_space(8.0);
 
-            // Right: Function Details & Notes
+            // Right: Function Details & Notes (a tab beside the code on narrow windows)
+            if !narrow {
             ui.allocate_ui_with_layout(
-                Vec2::new(240.0, avail.y - 8.0),
+                Vec2::new(right_w - 10.0, avail.y - 8.0),
                 Layout::top_down(Align::Min),
                 |ui| {
                     card_frame().inner_margin(Margin::same(12)).show(ui, |ui| {
-                        ui.label(RichText::new("Function Details").size(14.0).strong());
-                        ui.add_space(6.0);
-                        if let Some(f) = self
-                            .current_project
-                            .as_ref()
-                            .and_then(|p| self.selected_func_idx.and_then(|i| p.functions.get(i)))
-                        {
-                            ui.label(RichText::new(format!("Address: {}", f.address)).size(12.0).color(TEXT_SECONDARY));
-                            ui.label(RichText::new(format!("Size: {} bytes", f.size)).size(12.0).color(TEXT_SECONDARY));
-                            ui.label(RichText::new(format!("Calling Conv: {}", f.calling_convention)).size(12.0).color(TEXT_SECONDARY));
-                            ui.label(RichText::new(format!("Callers: {}  |  Callees: {}", f.callers, f.callees)).size(12.0).color(TEXT_SECONDARY));
-                            ui.add_space(4.0);
-                            ui.label(RichText::new(&f.signature).font(FontId::monospace(11.0)).color(ACCENT_CYAN));
-                        } else {
-                            ui.label(RichText::new("No function selected.").color(TEXT_MUTED));
-                        }
-
-                        ui.add_space(12.0);
-                        ui.label(RichText::new("Reverse Engineering Notes").size(13.5).strong());
-                        ui.add_space(4.0);
-                        ui.add(
-                            egui::TextEdit::multiline(&mut self.note_draft)
-                                .desired_rows(10)
-                                .desired_width(ui.available_width())
-                                .hint_text("Write notes for this function..."),
-                        );
-                        ui.add_space(8.0);
-                        let save_btn = egui::Button::new(RichText::new("Save Note").strong().color(Color32::WHITE))
-                            .fill(Color32::from_rgb(0x02, 0x84, 0xC7))
-                            .corner_radius(CornerRadius::same(8))
-                            .min_size(Vec2::new(ui.available_width(), 32.0));
-                        if ui.add(save_btn).clicked() {
-                            if let (Some(ref mut proj), Some(idx)) =
-                                (&mut self.current_project, self.selected_func_idx)
-                            {
-                                if let Some(f) = proj.functions.get(idx) {
-                                    let addr = f.address.clone();
-                                    let name = f.name.clone();
-                                    proj.notes.insert(addr, self.note_draft.clone());
-                                    if proj.save_notes().is_ok() {
-                                        self.status_toast =
-                                            Some((format!("Saved note for {}", name), false));
-                                    }
-                                }
-                            }
-                        }
+                        self.render_details(ui);
                     });
                 },
             );
+            }
         });
     }
+
+    fn render_details(&mut self, ui: &mut egui::Ui) {
+        ui.label(RichText::new("Function Details").size(14.0).strong());
+        ui.add_space(6.0);
+        if let Some(f) = self
+            .current_project
+            .as_ref()
+            .and_then(|p| self.selected_func_idx.and_then(|i| p.functions.get(i)))
+        {
+            ui.label(RichText::new(format!("Address: {}", f.address)).size(12.0).color(TEXT_SECONDARY));
+            ui.label(RichText::new(format!("Size: {} bytes", f.size)).size(12.0).color(TEXT_SECONDARY));
+            ui.label(RichText::new(format!("Calling Conv: {}", f.calling_convention)).size(12.0).color(TEXT_SECONDARY));
+            ui.label(RichText::new(format!("Callers: {}  |  Callees: {}", f.callers, f.callees)).size(12.0).color(TEXT_SECONDARY));
+            ui.add_space(4.0);
+            ui.label(RichText::new(&f.signature).font(FontId::monospace(11.0)).color(ACCENT_CYAN));
+        } else {
+            ui.label(RichText::new("No function selected.").color(TEXT_MUTED));
+        }
+
+        ui.add_space(12.0);
+        ui.label(RichText::new("Reverse Engineering Notes").size(13.5).strong());
+        ui.add_space(4.0);
+        ui.add(
+            egui::TextEdit::multiline(&mut self.note_draft)
+                .desired_rows(10)
+                .desired_width(ui.available_width())
+                .hint_text("Write notes for this function..."),
+        );
+        ui.add_space(8.0);
+        let save_btn = egui::Button::new(RichText::new("Save Note").strong().color(Color32::WHITE))
+            .fill(Color32::from_rgb(0x02, 0x84, 0xC7))
+            .corner_radius(CornerRadius::same(8))
+            .min_size(Vec2::new(ui.available_width(), 32.0));
+        if ui.add(save_btn).clicked() {
+            if let (Some(ref mut proj), Some(idx)) =
+                (&mut self.current_project, self.selected_func_idx)
+            {
+                if let Some(f) = proj.functions.get(idx) {
+                    let addr = f.address.clone();
+                    let name = f.name.clone();
+                    proj.notes.insert(addr, self.note_draft.clone());
+                    if proj.save_notes().is_ok() {
+                        self.status_toast =
+                            Some((format!("Saved note for {}", name), false));
+                    }
+                }
+            }
+        }
+}
 
     fn render_inspector_page(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
@@ -1505,16 +1770,13 @@ impl SwitchStudioApp {
     }
 
     fn render_strings_page(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            page_header(ui, "📋", "Strings & Symbols", "");
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut self.str_search)
-                        .hint_text("Search strings or symbols...")
-                        .desired_width(280.0),
-                );
-            });
-        });
+        page_header(ui, "📋", "Strings & Symbols", "");
+        ui.add(
+            egui::TextEdit::singleline(&mut self.str_search)
+                .hint_text("🔍 Search strings or symbols...")
+                .desired_width(ui.available_width().min(420.0)),
+        );
+        ui.add_space(4.0);
         ui.add_space(8.0);
         ui.horizontal(|ui| {
             ui.selectable_value(&mut self.strings_tab, StringsTab::Strings, "Defined Strings");
@@ -1642,6 +1904,8 @@ impl SwitchStudioApp {
         page_header(ui, "⚙", "Settings", "Ghidra, your keys, your games folder and how much to decompile.");
         ui.add_space(12.0);
 
+        // the path fields shrink to leave room for their Browse buttons on small windows
+        let fw = (ui.available_width() - 360.0 - 140.0).clamp(160.0, 360.0);
         card_frame().show(ui, |ui| {
             egui::Grid::new("settings_grid")
                 .num_columns(2)
@@ -1649,7 +1913,7 @@ impl SwitchStudioApp {
                 .show(ui, |ui| {
                     ui.label("Ghidra Install Directory:");
                     ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut self.settings.ghidra_dir).desired_width(360.0));
+                        ui.add(egui::TextEdit::singleline(&mut self.settings.ghidra_dir).desired_width(fw));
                         if ui.button("Browse...").clicked() {
                             if let Some(d) = rfd::FileDialog::new().pick_folder() {
                                 self.settings.ghidra_dir = d.to_string_lossy().into_owned();
@@ -1669,7 +1933,7 @@ impl SwitchStudioApp {
 
                     ui.label("Projects Workspace Folder:");
                     ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut self.settings.projects_dir).desired_width(360.0));
+                        ui.add(egui::TextEdit::singleline(&mut self.settings.projects_dir).desired_width(fw));
                         if ui.button("Browse...").clicked() {
                             if let Some(d) = rfd::FileDialog::new().pick_folder() {
                                 self.settings.projects_dir = d.to_string_lossy().into_owned();
@@ -1688,7 +1952,7 @@ impl SwitchStudioApp {
                         ui.add(
                             egui::TextEdit::singleline(&mut self.settings.keys_path)
                                 .hint_text(hint)
-                                .desired_width(360.0),
+                                .desired_width(fw),
                         );
                         if ui.button("Browse...").clicked() {
                             if let Some(f) = rfd::FileDialog::new()
@@ -1757,8 +2021,12 @@ impl SwitchStudioApp {
         if self.shot_frames == 2 {
             match std::env::var("SWITCHSTUDIO_PAGE").as_deref() {
                 Ok("build") => self.page = Page::Build,
+                Ok("romfs") => self.page = Page::Romfs,
                 Ok("decompiler") => self.page = Page::Decompiler,
                 Ok("settings") => self.page = Page::Settings,
+                Ok("inspector") => self.page = Page::Inspector,
+                Ok("strings") => self.page = Page::StringsSymbols,
+                Ok("pipeline") => self.page = Page::Pipeline,
                 _ => {}
             }
             if let Ok(f) = std::env::var("SWITCHSTUDIO_FUNC") {
@@ -1787,6 +2055,8 @@ impl eframe::App for SwitchStudioApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_pipeline(ctx);
         self.poll_build(ctx);
+        self.native_tick(ctx);
+        self.romfs.tick(ctx);
         self.self_shot(ctx);
 
         // Native Drag-and-Drop anywhere on the window
@@ -1798,8 +2068,13 @@ impl eframe::App for SwitchStudioApp {
                 .collect()
         });
         if let Some(first) = dropped.into_iter().next() {
-            self.load_input_path(first);
-            self.page = Page::Setup;
+            if self.page==Page::Romfs || first.extension().is_some_and(|e|e.eq_ignore_ascii_case("romfs")) || first.file_name().is_some_and(|n|n.eq_ignore_ascii_case("romfs.bin")){
+                self.page=Page::Romfs;
+                self.romfs.open(first);
+            }else{
+                self.load_input_path(first);
+                self.page = Page::Setup;
+            }
         }
 
         // soft Joy-Con glows behind everything
@@ -1848,13 +2123,19 @@ impl eframe::App for SwitchStudioApp {
         egui::CentralPanel::default()
             .frame(Frame::new().fill(Color32::TRANSPARENT).inner_margin(Margin::same(26)))
             .show(ctx, |ui| match self.page {
-                Page::Setup => self.render_setup_page(ui),
+                // these pages are taller than small windows: they scroll
+                Page::Setup => { ScrollArea::vertical().id_salt("setup_page").auto_shrink([false, false]).show(ui, |ui| self.render_setup_page(ui)); }
                 Page::Decompiler => self.render_decompiler_page(ui),
                 Page::Inspector => self.render_inspector_page(ui),
                 Page::StringsSymbols => self.render_strings_page(ui),
                 Page::Pipeline => self.render_pipeline_page(ui),
+                Page::Romfs => {ScrollArea::vertical().id_salt("romfs").auto_shrink([false,false]).show(ui,|ui|{
+                    self.romfs.draw(ui);
+                    if ui.link("Go to Native Play").clicked(){self.page=Page::Native;}
+                });}
+                Page::Native => { ScrollArea::vertical().id_salt("native").auto_shrink([false,false]).show(ui, |ui| self.native_page(ui)); }
                 Page::Build => self.render_build_page(ui),
-                Page::Settings => self.render_settings_page(ui),
+                Page::Settings => { ScrollArea::vertical().id_salt("settings_page").auto_shrink([false, false]).show(ui, |ui| self.render_settings_page(ui)); }
             });
     }
 }
