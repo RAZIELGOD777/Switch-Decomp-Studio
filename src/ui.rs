@@ -1,5 +1,7 @@
 #[path="romfs_ui.rs"]
 pub mod romfs_ui;
+#[path="shell.rs"]
+mod shell;
 use crate::config::{
     detect_ghidra_installations, get_analyze_headless_path, StudioSettings,
 };
@@ -101,19 +103,15 @@ fn bold(text: impl Into<String>, size: f32) -> RichText {
 }
 
 /// big bold page title with a Joy-Con gradient underline and a subtitle
-fn page_header(ui: &mut egui::Ui, icon: &str, title: &str, subtitle: &str) {
-    ui.horizontal(|ui| {
-        ui.label(RichText::new(icon).size(30.0));
-        ui.add_space(6.0);
-        ui.label(bold(title, 32.0).color(TEXT_PRIMARY));
+fn page_header(ui: &mut egui::Ui, _icon: &str, title: &str, subtitle: &str) {
+    // pages are tabs under the game card, so only a small heading
+    ui.vertical(|ui| {
+        ui.label(bold(title, 18.0).color(TEXT_PRIMARY));
+        if !subtitle.is_empty() {
+            ui.label(RichText::new(subtitle).size(13.0).color(TEXT_SECONDARY));
+        }
     });
-    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width().min(420.0), 4.0), egui::Sense::hover());
-    paint_gradient(ui.painter(), r, ACCENT_CYAN, ACCENT_RED);
-    if !subtitle.is_empty() {
-        ui.add_space(6.0);
-        ui.label(RichText::new(subtitle).size(14.0).color(TEXT_SECONDARY));
-    }
-    ui.add_space(14.0);
+    ui.add_space(6.0);
 }
 
 /// a big pill button with bold white text
@@ -193,6 +191,11 @@ pub struct SwitchStudioApp {
     games_filter: String,
 
     shot_frames: u64,
+
+    // the library in the sidebar and the selected game's card
+    library: Vec<shell::LibGame>,
+    lib_sel: Option<PathBuf>,
+    card_state: Option<(std::time::Instant, shell::CardState)>,
 }
 
 impl SwitchStudioApp {
@@ -201,7 +204,7 @@ impl SwitchStudioApp {
         let settings = StudioSettings::load();
         let mut app = Self {
             settings,
-            page: Page::Setup,
+            page: Page::Decompiler,
             romfs:Default::default(),
             native_job:None,
             lego_panel:Default::default(),
@@ -246,13 +249,23 @@ impl SwitchStudioApp {
             games_scanned: None,
             games_filter: String::new(),
             shot_frames: 0,
+            library: Vec::new(),
+            lib_sel: None,
+            card_state: None,
         };
         if let Ok(p) = std::env::var("SWITCHSTUDIO_PROJECT") {
             app.open_project(Path::new(&p));
         }
         // a game or folder given on the command line ("Open with"): load it straight away
         if let Some(p) = std::env::args().skip(1).find(|a| !a.starts_with("--")) {
-            app.load_input_path(PathBuf::from(p));
+            app.import_path(PathBuf::from(p));
+        }
+        // like Dreamcast Studio: open on the first game of the library
+        if app.current_project.is_none() && app.lib_sel.is_none() && app.scan_result.is_none() {
+            app.scan_library(true);
+            if let Some(k) = app.library.first().map(|g| g.key()) {
+                app.select_game(k);
+            }
         }
         app
     }
@@ -272,6 +285,16 @@ impl SwitchStudioApp {
         }
         fam.extend(fonts.families.get(&egui::FontFamily::Proportional).cloned().unwrap_or_default());
         fonts.families.insert(egui::FontFamily::Name("bold".into()), fam);
+        // symbols the text fonts lack (① ▾ → 🐧 …), tried last
+        for (name, file) in [("sym-dejavu", "/usr/share/fonts/TTF/DejaVuSans.ttf"), ("sym-dejavu2", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+                             ("sym-noto2", "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf"), ("sym-noto", "/usr/share/fonts/noto/NotoSansSymbols-Regular.ttf")] {
+            if let Ok(data) = fs::read(file) {
+                fonts.font_data.insert(name.into(), std::sync::Arc::new(egui::FontData::from_owned(data)));
+                for f in [egui::FontFamily::Proportional, egui::FontFamily::Name("bold".into()), egui::FontFamily::Monospace] {
+                    fonts.families.entry(f).or_default().push(name.into());
+                }
+            }
+        }
         ctx.set_fonts(fonts);
 
         let mut visuals = egui::Visuals::dark();
@@ -555,6 +578,7 @@ impl SwitchStudioApp {
     }
 
     /// the Switch games in the games folder (.xci / .nsp), re-read every 10 s
+    #[allow(dead_code)]
     fn scan_games(&mut self) {
         if self.games_scanned.map(|t| t.elapsed().as_secs() < 10).unwrap_or(false) {
             return;
@@ -717,6 +741,7 @@ impl SwitchStudioApp {
         }
     }
 
+    #[allow(dead_code)]
     fn render_sidebar(&mut self, ctx: &egui::Context) {
         egui::SidePanel::left("sidebar")
             .exact_width(235.0)
@@ -860,6 +885,7 @@ impl SwitchStudioApp {
             });
     }
 
+    #[allow(dead_code)]
     fn render_stepper(&self, ui: &mut egui::Ui) {
         let steps = [
             ("1", "Select Switch Binary"),
@@ -970,8 +996,10 @@ impl SwitchStudioApp {
         let root=PathBuf::from(&self.settings.projects_dir);
         if !self.native_message.is_empty(){ui.label(bold(&self.native_message,14.).color(ACCENT_CYAN));}
         if !self.native_log.is_empty(){ui.monospace(&self.native_log);}
-        self.lego_panel.show(ui,&root,&mut self.manual_game);
-        self.treasure_panel(ui,&root);
+        // the game-specific runtimes only for their own game (or when no game is picked)
+        let sel=self.lib_game().map(|g|g.name.to_lowercase());
+        if sel.as_ref().is_none_or(|n|n.contains("lego city")) {self.lego_panel.show(ui,&root,&mut self.manual_game);}
+        if sel.as_ref().is_none_or(|n|n.contains("captain toad")) {self.treasure_panel(ui,&root);}
         ui.label(bold("SwitchRecomp by MZ Labs  ·  OpenGL & Vulkan",17.));
         ui.label("Build directly from ExeFS or a homebrew NRO. Games also need their matching RomFS data. Compatibility varies by title.");
         ui.add_space(10.);
@@ -1014,7 +1042,11 @@ impl SwitchStudioApp {
                 if !games.iter().any(|g|g.out==game.out){games.push(game)}
             }
         }
-        if games.is_empty(){ui.label("Import a game in Games & Import, or open an extracted game folder here.");}
+        if let Some(ex)=self.lib_game().and_then(|g|g.extracted.clone()).and_then(|e|e.canonicalize().ok()) {
+            let manual=self.manual_game.clone();
+            games.retain(|g|g.input.starts_with(&ex)||manual.as_ref().is_some_and(|m|g.input.starts_with(m)));
+        }
+        if games.is_empty(){ui.label("Import the game (its ExeFS must be extracted), or open an extracted game folder here.");}
         for game in games {
             let profile=game.profile();
             let active=game.active();
@@ -1133,50 +1165,8 @@ impl SwitchStudioApp {
     }
 
     fn render_setup_page(&mut self, ui: &mut egui::Ui) {
-        page_header(ui, "🎮", "Your Switch Games",
-            "Pick a game (or drop a game dump, ExeFS folder or .nso / .nro / .elf), then press Decompile & Build.");
-
-        self.render_stepper(ui);
-        ui.add_space(14.0);
-
-        // Your Switch games: one click opens a dump from the games folder
-        self.scan_games();
-        if !self.games.is_empty() {
-            card_frame().show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.label(bold(format!("{} games", self.games.len()), 18.0).color(ACCENT_CYAN));
-                    ui.add(egui::TextEdit::singleline(&mut self.games_filter).hint_text("🔍 Search").desired_width(220.0));
-                    ui.label(RichText::new(self.settings.games_folder().display().to_string()).size(11.0).color(TEXT_MUTED));
-                });
-                ui.add_space(4.0);
-                let q = self.games_filter.to_lowercase();
-                let mut pick: Option<PathBuf> = None;
-                ScrollArea::vertical().id_salt("games_list").max_height(190.0).show(ui, |ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        for g in &self.games {
-                            let name = g.file_stem().map(|n| n.to_string_lossy().replace('_', " ")).unwrap_or_default();
-                            let short: String = name.split(" (").next().unwrap_or(&name).to_string();
-                            if !q.is_empty() && !name.to_lowercase().contains(&q) {
-                                continue;
-                            }
-                            let tile = egui::Button::new(bold(short.clone(), 14.0).color(TEXT_PRIMARY))
-                                .fill(Color32::from_rgb(0x1A, 0x24, 0x3A))
-                                .stroke(Stroke::new(1.0, Color32::from_rgb(0x2C, 0x3C, 0x5E)))
-                                .corner_radius(CornerRadius::same(18))
-                                .min_size(Vec2::new(0.0, 34.0));
-                            if ui.add(tile).on_hover_text(format!("Open {}", g.display())).clicked() {
-                                pick = Some(g.clone());
-                            }
-                        }
-                    });
-                });
-                if let Some(g) = pick {
-                    self.load_input_path(g);
-                }
-            });
-            ui.add_space(12.0);
-        }
-
+        page_header(ui, "🎮", "Modules & import",
+            "The modules of the game you picked, or of a dump, ExeFS folder or .nso / .nro / .elf you drop on the window.");
         // Drop Zone Card
         Frame::new()
             .fill(Color32::from_rgb(0x10, 0x18, 0x27))
@@ -1379,33 +1369,18 @@ impl SwitchStudioApp {
             ("None".into(), "0".into(), "0".into(), "0".into())
         };
 
-        ui.columns(4, |cols| {
-            Self::render_stat_card(&mut cols[0], "Active Project", &p_name, ACCENT_CYAN);
-            Self::render_stat_card(&mut cols[1], "Functions", &n_funcs, ACCENT_RED);
-            Self::render_stat_card(&mut cols[2], "Decompiled C", &n_decomp, ACCENT_GREEN);
-            Self::render_stat_card(&mut cols[3], "Strings", &n_strings, ACCENT_AMBER);
-        });
-        ui.add_space(8.0);
-        self.target_picker(ui);
+        let _ = &p_name;
         ui.horizontal_wrapped(|ui| {
-            let can = self.current_project.is_some() && !self.build_running && !self.pipeline_running;
-            let b = big_button(&format!("Rebuild {}",self.target.label()), ACCENT_GREEN, can);
-            if ui.add_enabled(can, b).on_hover_text("Compile every decompiled function and list the ones that fail").clicked() {
-                self.start_build();
-            }
-            match &self.build_report {
-                Some(r) => {
-                    let pct = if r.total > 0 { 100.0 * r.ok as f32 / r.total as f32 } else { 0.0 };
-                    if ui.link(RichText::new(format!("Last build: {} of {} functions compile ({:.0}%), {} fail: see Build", r.ok, r.total, pct, r.failed.len()))
-                        .color(if r.failed.is_empty() { ACCENT_GREEN } else { ACCENT_AMBER })).clicked() {
-                        self.page = Page::Build;
-                    }
-                }
-                None => {
-                    ui.label(RichText::new("Not built yet: Select a language on the Build page.").color(TEXT_MUTED));
+            ui.label(RichText::new(format!("{n_funcs} functions  ·  {n_decomp} decompiled to C  ·  {n_strings} strings")).size(13.0).color(TEXT_SECONDARY));
+            if let Some(r) = &self.build_report {
+                let pct = if r.total > 0 { 100.0 * r.ok as f32 / r.total as f32 } else { 0.0 };
+                if ui.link(RichText::new(format!("Last {} build: {} of {} compile ({:.0}%), {} fail", self.target.label(), r.ok, r.total, pct, r.failed.len()))
+                    .size(13.0).color(if r.failed.is_empty() { ACCENT_GREEN } else { ACCENT_AMBER })).clicked() {
+                    self.page = Page::Build;
                 }
             }
         });
+        ui.add_space(4.0);
         if let Some((name, err)) = self.build_error_view.clone() {
             let sel = self.selected_func_idx.and_then(|i| self.current_project.as_ref().map(|p| p.functions[i].name.clone()));
             if sel.as_deref() == Some(name.as_str()) {
@@ -2027,7 +2002,17 @@ impl SwitchStudioApp {
                 Ok("inspector") => self.page = Page::Inspector,
                 Ok("strings") => self.page = Page::StringsSymbols,
                 Ok("pipeline") => self.page = Page::Pipeline,
+                Ok("native") => self.page = Page::Native,
+                Ok("modules") => self.page = Page::Setup,
                 _ => {}
+            }
+            if let Ok(q) = std::env::var("SWITCHSTUDIO_GAME") {
+                let q = q.to_lowercase();
+                if let Some(k) = self.library.iter().find(|g| g.name.to_lowercase().contains(&q)).map(|g| g.key()) {
+                    let page = self.page;
+                    self.select_game(k);
+                    self.page = page;
+                }
             }
             if let Ok(f) = std::env::var("SWITCHSTUDIO_FUNC") {
                 self.open_function_by_name(&f);
@@ -2072,8 +2057,7 @@ impl eframe::App for SwitchStudioApp {
                 self.page=Page::Romfs;
                 self.romfs.open(first);
             }else{
-                self.load_input_path(first);
-                self.page = Page::Setup;
+                self.import_path(first);
             }
         }
 
@@ -2090,7 +2074,7 @@ impl eframe::App for SwitchStudioApp {
                 }
             }
         }
-        self.render_sidebar(ctx);
+        self.render_library_sidebar(ctx);
 
         // Optional status toast bar at bottom
         if let Some((msg, is_err)) = self.status_toast.clone() {
@@ -2122,7 +2106,15 @@ impl eframe::App for SwitchStudioApp {
 
         egui::CentralPanel::default()
             .frame(Frame::new().fill(Color32::TRANSPARENT).inner_margin(Margin::same(26)))
-            .show(ctx, |ui| match self.page {
+            .show(ctx, |ui| {
+              if self.page == Page::Settings {
+                ScrollArea::vertical().id_salt("settings_page").auto_shrink([false, false]).show(ui, |ui| self.render_settings_page(ui));
+                return;
+              }
+              self.render_game_card(ui);
+              ui.add_space(14.0);
+              self.render_tabs(ui);
+              match self.page {
                 // these pages are taller than small windows: they scroll
                 Page::Setup => { ScrollArea::vertical().id_salt("setup_page").auto_shrink([false, false]).show(ui, |ui| self.render_setup_page(ui)); }
                 Page::Decompiler => self.render_decompiler_page(ui),
@@ -2135,7 +2127,8 @@ impl eframe::App for SwitchStudioApp {
                 });}
                 Page::Native => { ScrollArea::vertical().id_salt("native").auto_shrink([false,false]).show(ui, |ui| self.native_page(ui)); }
                 Page::Build => self.render_build_page(ui),
-                Page::Settings => { ScrollArea::vertical().id_salt("settings_page").auto_shrink([false, false]).show(ui, |ui| self.render_settings_page(ui)); }
+                Page::Settings => {}
+              }
             });
     }
 }
