@@ -6,6 +6,22 @@ use std::{
     process::{Child, Command},
 };
 
+/// a built game's executable is a copy of SwitchRecomp's runtime (the game's code is in Game_code.so): when the
+/// installed runtime has changed since the game was built (a fix), Play uses the new one without a rebuild
+pub fn refresh_runtime(game: &Path) {
+    let rt = tools().join("bin/runtime_linux_x11");
+    let (Ok(a), Ok(b)) = (fs::read(&rt), fs::read(game)) else { return };
+    if a == b || a.len() < 1 << 20 {
+        return;
+    }
+    let tmp = game.with_file_name(".Game.new");
+    if fs::copy(&rt, &tmp).is_ok() {
+        let _ = fs::rename(&tmp, game);
+    } else {
+        let _ = fs::remove_file(&tmp);
+    }
+}
+
 pub fn tools() -> PathBuf {
     dirs_next::home_dir()
         .unwrap_or_default()
@@ -276,6 +292,7 @@ impl Game {
         }
         let guard = reserve(&self.out)?;
         self.validate_launch()?;
+        refresh_runtime(&self.out.join("Game"));
         let mut cmd = Command::new(self.out.join("Game").canonicalize()?);
         settings.apply(&mut cmd);
         Running::locked(Task::Play(self.clone()), cmd, "play.log", guard)
