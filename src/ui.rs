@@ -80,7 +80,7 @@ fn fmt_bytes(n: u64) -> String {
 fn card_frame() -> Frame {
     Frame::new()
         .fill(BG_CARD)
-        .stroke(Stroke::new(1.0, BORDER))
+        .stroke(Stroke::new(1.0f32, BORDER))
         .corner_radius(CornerRadius::same(16))
         .inner_margin(Margin::same(18))
         .shadow(egui::epaint::Shadow { offset: [0, 6], blur: 22, spread: 0, color: Color32::from_black_alpha(110) })
@@ -118,7 +118,7 @@ fn page_header(ui: &mut egui::Ui, _icon: &str, title: &str, subtitle: &str) {
 fn big_button(text: &str, fill: Color32, enabled: bool) -> egui::Button<'static> {
     egui::Button::new(bold(text, 16.0).color(Color32::WHITE))
         .fill(if enabled { fill } else { Color32::from_rgb(0x26, 0x2F, 0x44) })
-        .stroke(if enabled { Stroke::new(1.0, fill.gamma_multiply(1.4)) } else { Stroke::NONE })
+        .stroke(if enabled { Stroke::new(1.0f32, fill.gamma_multiply(1.4)) } else { Stroke::NONE })
         .corner_radius(CornerRadius::same(22))
         .min_size(Vec2::new(150.0, 42.0))
 }
@@ -126,7 +126,7 @@ fn big_button(text: &str, fill: Color32, enabled: bool) -> egui::Button<'static>
 fn code_frame() -> Frame {
     Frame::new()
         .fill(BG_CODE)
-        .stroke(Stroke::new(1.0, BORDER))
+        .stroke(Stroke::new(1.0f32, BORDER))
         .corner_radius(CornerRadius::same(10))
         .inner_margin(Margin::same(12))
 }
@@ -181,6 +181,7 @@ pub struct SwitchStudioApp {
     build_logs: Vec<String>,
     build_report: Option<crate::builder::BuildReport>,
     target:crate::target::Target,
+    platform:crate::target::Platform,
     build_after_decompile: bool,
     build_filter: String,
     build_error_view: Option<(String, String)>,
@@ -196,6 +197,8 @@ pub struct SwitchStudioApp {
     library: Vec<shell::LibGame>,
     lib_sel: Option<PathBuf>,
     card_state: Option<(std::time::Instant, shell::CardState)>,
+    /// the game to start once its native build finishes (one-click Play)
+    play_after: Option<PathBuf>,
 }
 
 impl SwitchStudioApp {
@@ -242,6 +245,7 @@ impl SwitchStudioApp {
             build_logs: Vec::new(),
             build_report: None,
             target:crate::target::Target::C,
+            platform:crate::target::Platform::Linux,
             build_after_decompile: true,
             build_filter: String::new(),
             build_error_view: None,
@@ -252,6 +256,7 @@ impl SwitchStudioApp {
             library: Vec::new(),
             lib_sel: None,
             card_state: None,
+            play_after: None,
         };
         if let Ok(p) = std::env::var("SWITCHSTUDIO_PROJECT") {
             app.open_project(Path::new(&p));
@@ -303,17 +308,17 @@ impl SwitchStudioApp {
         visuals.extreme_bg_color = BG_INPUT;
         visuals.faint_bg_color = BG_SIDEBAR;
         visuals.widgets.noninteractive.bg_fill = BG_CARD;
-        visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, BORDER);
-        visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, TEXT_PRIMARY);
+        visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0f32, BORDER);
+        visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0f32, TEXT_PRIMARY);
         visuals.widgets.inactive.bg_fill = Color32::from_rgb(0x1B, 0x25, 0x38);
-        visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, BORDER);
-        visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, TEXT_PRIMARY);
+        visuals.widgets.inactive.bg_stroke = Stroke::new(1.0f32, BORDER);
+        visuals.widgets.inactive.fg_stroke = Stroke::new(1.0f32, TEXT_PRIMARY);
         visuals.widgets.hovered.bg_fill = Color32::from_rgb(0x24, 0x31, 0x4A);
-        visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, ACCENT_CYAN);
+        visuals.widgets.hovered.bg_stroke = Stroke::new(1.0f32, ACCENT_CYAN);
         visuals.widgets.active.bg_fill = Color32::from_rgb(0x16, 0x23, 0x38);
-        visuals.widgets.active.bg_stroke = Stroke::new(1.5, ACCENT_CYAN);
+        visuals.widgets.active.bg_stroke = Stroke::new(1.5f32, ACCENT_CYAN);
         visuals.selection.bg_fill = Color32::from_rgb(0x18, 0x30, 0x4E);
-        visuals.selection.stroke = Stroke::new(1.0, ACCENT_CYAN);
+        visuals.selection.stroke = Stroke::new(1.0f32, ACCENT_CYAN);
         for w in [&mut visuals.widgets.inactive, &mut visuals.widgets.hovered, &mut visuals.widgets.active, &mut visuals.widgets.noninteractive] {
             w.corner_radius = CornerRadius::same(10);
         }
@@ -536,9 +541,9 @@ impl SwitchStudioApp {
         self.build_logs.clear();
         self.build_error_view = None;
         self.page = Page::Build;
-        let target=self.target;
+        let (target, plat)=(self.target, self.platform);
         std::thread::spawn(move || {
-            let r = crate::builder::build(&dir, target, &tx, cancel);
+            let r = crate::builder::build_on(&dir, target, plat, &tx, cancel);
             let _ = tx.send(crate::builder::BuildEvent::Finished(r));
         });
     }
@@ -601,12 +606,18 @@ impl SwitchStudioApp {
         ui.add_enabled_ui(!self.build_running && !self.pipeline_running,|ui|{
             ui.horizontal_wrapped(|ui|{
                 ui.label("Rebuild in");
+                let mut changed=false;
                 for t in [Target::C,Target::Cpp,Target::Rust] {
-                    if ui.selectable_value(&mut self.target,t,t.label()).changed(){
-                        self.build_report=self.current_project.as_ref().and_then(|p|crate::builder::BuildReport::load(&p.project_dir,t));
-                        self.build_error_view=None;
-                        self.build_logs.clear();
-                    }
+                    changed|=ui.selectable_value(&mut self.target,t,t.label()).changed();
+                }
+                ui.label("for");
+                for p in [crate::target::Platform::Linux,crate::target::Platform::Windows] {
+                    changed|=ui.selectable_value(&mut self.platform,p,p.label()).changed();
+                }
+                if changed {
+                    self.build_report=self.current_project.as_ref().and_then(|p|crate::builder::BuildReport::load_on(&p.project_dir,self.target,self.platform));
+                    self.build_error_view=None;
+                    self.build_logs.clear();
                 }
             });
         });
@@ -617,15 +628,15 @@ impl SwitchStudioApp {
             page_header(ui, "🔨", "Build", "");
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let can = self.current_project.is_some() && !self.build_running && !self.pipeline_running;
-                let b = big_button(&format!("Rebuild {}",self.target.label()), ACCENT_GREEN, can);
-                if ui.add_enabled(can, b).on_hover_text("Rebuild the existing Ghidra export in the selected language").clicked() {
+                let b = big_button(&format!("Rebuild {} · {}",self.target.label(),self.platform.label()), ACCENT_GREEN, can);
+                if ui.add_enabled(can, b).on_hover_text("Rebuild the existing Ghidra export in the selected language, for the selected platform").clicked() {
                     self.start_build();
                 }
                 if self.build_running && ui.button("Cancel").clicked() {
                     self.cancel_flag.store(true, std::sync::atomic::Ordering::Relaxed);
                 }
                 if let Some(ref p) = self.current_project {
-                    let bdir = p.project_dir.join(self.target.folder());
+                    let bdir = p.project_dir.join(self.target.folder_on(self.platform));
                     if bdir.is_dir() && ui.button("📂  Open build folder").clicked() {
                         let _ = std::process::Command::new("xdg-open").arg(&bdir).spawn();
                     }
@@ -710,13 +721,13 @@ impl SwitchStudioApp {
         let err = self
             .current_project
             .as_ref()
-            .and_then(|p| fs::read_to_string(p.project_dir.join(self.target.folder()).join("errors").join(format!("{}.txt", name))).ok());
+            .and_then(|p| fs::read_to_string(p.project_dir.join(self.target.folder_on(self.platform)).join("errors").join(format!("{}.txt", name))).ok());
         self.build_error_view = err.map(|e| (name.to_string(), e));
         self.page = Page::Decompiler;
     }
 
     fn open_project(&mut self, dir: &Path) {
-        self.build_report = crate::builder::BuildReport::load(dir,self.target);
+        self.build_report = crate::builder::BuildReport::load_on(dir,self.target,self.platform);
         self.build_error_view = None;
         let proj = load_project(dir);
         self.selected_func_idx = None;
@@ -749,7 +760,7 @@ impl SwitchStudioApp {
             .frame(
                 Frame::new()
                     .fill(BG_SIDEBAR)
-                    .stroke(Stroke::new(1.0, BORDER))
+                    .stroke(Stroke::new(1.0f32, BORDER))
                     .inner_margin(Margin::same(16)),
             )
             .show(ctx, |ui| {
@@ -802,7 +813,7 @@ impl SwitchStudioApp {
                     let fill = if active { Color32::from_rgb(0x12, 0x2C, 0x48) } else { fill };
                     let btn = egui::Button::new(if active { bold(label, 15.5) } else { RichText::new(label).size(15.5) }.color(txt_col))
                         .fill(fill)
-                        .stroke(if active { Stroke::new(1.0, ACCENT_CYAN.gamma_multiply(0.6)) } else { Stroke::NONE })
+                        .stroke(if active { Stroke::new(1.0f32, ACCENT_CYAN.gamma_multiply(0.6)) } else { Stroke::NONE })
                         .corner_radius(CornerRadius::same(12))
                         .min_size(Vec2::new(ui.available_width(), 36.0));
                     let resp = ui.add(btn);
@@ -914,7 +925,7 @@ impl SwitchStudioApp {
                 };
                 Frame::new()
                     .fill(fill)
-                    .stroke(Stroke::new(1.0, border))
+                    .stroke(Stroke::new(1.0f32, border))
                     .corner_radius(CornerRadius::same(10))
                     .inner_margin(Margin::symmetric(12, 8))
                     .show(&mut cols[idx], |ui| {
@@ -938,6 +949,8 @@ impl SwitchStudioApp {
             Err(e)=>e.to_string()
         };
         self.native_job=None;
+        self.card_state=None;
+        self.play_after_build();
     }
 
     fn treasure_panel(&mut self,ui:&mut egui::Ui,root:&std::path::Path) {
@@ -1170,7 +1183,7 @@ impl SwitchStudioApp {
         // Drop Zone Card
         Frame::new()
             .fill(Color32::from_rgb(0x10, 0x18, 0x27))
-            .stroke(Stroke::new(1.5, Color32::from_rgb(0x2A, 0x3B, 0x59)))
+            .stroke(Stroke::new(1.5f32, Color32::from_rgb(0x2A, 0x3B, 0x59)))
             .corner_radius(CornerRadius::same(14))
             .inner_margin(Margin::same(22))
             .show(ui, |ui| {
@@ -1387,7 +1400,7 @@ impl SwitchStudioApp {
                 ui.add_space(6.0);
                 Frame::new()
                     .fill(Color32::from_rgb(0x2A, 0x12, 0x1A))
-                    .stroke(Stroke::new(1.0, ACCENT_RED))
+                    .stroke(Stroke::new(1.0f32, ACCENT_RED))
                     .corner_radius(CornerRadius::same(8))
                     .inner_margin(Margin::same(10))
                     .show(ui, |ui| {

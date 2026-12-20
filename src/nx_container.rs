@@ -27,6 +27,7 @@ pub fn is_container(path: &Path) -> bool {
 pub struct Keys {
     map: HashMap<String, Vec<u8>>,
     title: HashMap<[u8; 16], [u8; 16]>, // rights id -> encrypted title key (title.keys)
+    #[allow(dead_code)]
     pub source: PathBuf,
 }
 

@@ -31,6 +31,7 @@ pub struct PipelineResult {
     pub project_dir: PathBuf,
     pub elf_path: Option<PathBuf>,
     pub ghidra_project_file: Option<PathBuf>,
+    #[allow(dead_code)]
     pub export_dir: Option<PathBuf>,
     pub binary_info: Option<SwitchBinaryInfo>,
     pub error_message: String,

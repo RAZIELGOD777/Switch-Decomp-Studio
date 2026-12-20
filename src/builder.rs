@@ -44,8 +44,8 @@ pub struct BuildReport {
 }
 
 impl BuildReport {
-    pub fn load(project_dir: &Path, target:crate::target::Target) -> Option<BuildReport> {
-        serde_json::from_str(&fs::read_to_string(project_dir.join(target.folder()).join("report.json")).ok()?).ok()
+    pub fn load_on(project_dir: &Path, target:crate::target::Target, plat: crate::target::Platform) -> Option<BuildReport> {
+        serde_json::from_str(&fs::read_to_string(project_dir.join(target.folder_on(plat)).join("report.json")).ok()?).ok()
     }
 }
 
@@ -110,7 +110,8 @@ pub fn ghidra_h() -> String {
         "typedef struct { uint64_t lo, hi; } undefined16;".into(),
         "typedef uint8_t byte; typedef int8_t sbyte; typedef uint16_t word; typedef uint32_t dword;".into(),
         "typedef uint64_t qword; typedef unsigned int uint; typedef uint16_t ushort; typedef uint8_t uchar;".into(),
-        "typedef unsigned long ulong; typedef long long longlong; typedef unsigned long long ulonglong;".into(),
+        // AArch64's long is 64-bit; on Windows (LLP64) it is 32-bit, so ulong must not be unsigned long there
+        "#ifdef _WIN32\ntypedef unsigned long long ulong;\n#else\ntypedef unsigned long ulong;\n#endif\ntypedef long long longlong; typedef unsigned long long ulonglong;".into(),
         "typedef uint32_t uint3; typedef int32_t int3; typedef uint64_t uint5; typedef int64_t int5;".into(),
         "typedef uint64_t uint6; typedef int64_t int6; typedef uint64_t uint7; typedef int64_t int7;".into(),
         "typedef __int128 int16; typedef unsigned __int128 uint16;".into(),
@@ -153,6 +154,9 @@ pub fn ghidra_h() -> String {
     l.push("#define SUB168(v, off) ((uint64_t)0)".into());
     l.push("#define POPCOUNT(v) __builtin_popcountll((uint64_t)(v))".into());
     l.push("#define LZCOUNT(v) ((v) ? __builtin_clzll((uint64_t)(v)) : 64)".into());
+    // The game is AArch64 (LP64): its long is 64-bit. Windows is LLP64, so there the decompiled code's
+    // long must become long long or values and pointers held in longs are cut to 32 bits.
+    l.push("#if defined(_WIN32) || defined(SWITCH_LONG64)\n#define long long long\n#endif".into());
     l.join("\n") + "\n"
 }
 
@@ -266,13 +270,13 @@ fn loose_prototype(sig: &str) -> String {
     }
 }
 
-pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool>) -> Result<BuildReport, String> {
+pub fn build_on(project_dir: &Path, target:crate::target::Target, plat: crate::target::Platform, tx: &Sender<BuildEvent>, cancel: Arc<AtomicBool>) -> Result<BuildReport, String> {
     let t0 = std::time::Instant::now();
     let log = |m: String| {
         let _ = tx.send(BuildEvent::Log(m));
     };
-    target.check()?;
-    let cc = find_compiler().ok_or("No C compiler found: install gcc or clang (sudo pacman -S gcc)")?;
+    target.check_on(plat)?;
+    let cc = plat.cc().ok_or("No C compiler found: install gcc or clang (sudo pacman -S gcc)")?;
     let export = project_dir.join("export");
     let funcs: Vec<Func> = serde_json::from_str(
         &fs::read_to_string(export.join("functions.json")).map_err(|_| "Decompile the game first (no export/functions.json)")?,
@@ -286,7 +290,7 @@ pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<Build
         log("This project was decompiled before the Build feature: globals are guessed. Decompile it again for a better build.".into());
     }
 
-    let build = project_dir.join(target.folder());
+    let build = project_dir.join(target.folder_on(plat));
     let inc = build.join("include");
     let obj = build.join("obj");
     let errs = build.join("errors");
@@ -443,9 +447,10 @@ pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<Build
         return Err(format!("The generated game.h does not compile, so nothing can be built:\n{}", e));
     }
     log(format!(
-        "Compiling {} functions with {} ({} globals declared{}) …",
+        "Compiling {} functions with {} for {} ({} globals declared{}) …",
         units.len(),
         target.label(),
+        plat.label(),
         gl.len(),
         if with_types { ", the program's data types included" } else { "" }
     ));
@@ -511,7 +516,7 @@ pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<Build
             }
             let (name, c_file, code) = &jobs[i];
             let stem = c_file.trim_end_matches(".c");
-            let err = target.compile(&cc,&src,&inc,&obj,stem,code).err();
+            let err = target.compile_on(plat,&cc,&src,&inc,&obj,stem,code).err();
             if let Some(e) = err {
                 let _ = fs::write(errs.join(format!("{}.txt", name)), &e);
                 let first = e.lines().find(|l| l.contains("error")).unwrap_or("").to_string();
@@ -540,12 +545,13 @@ pub fn build(project_dir: &Path, target:crate::target::Target, tx: &Sender<Build
     let objs: Vec<PathBuf> = fs::read_dir(&obj).into_iter().flatten().flatten().map(|e| e.path()).collect();
     if !objs.is_empty() {
         for chunk in objs.chunks(2000) {
-            let out = Command::new("ar").arg("rcs").arg(&lib).args(chunk).output().map_err(|e|e.to_string())?;
+            let out = Command::new(plat.ar()).arg("rcs").arg(&lib).args(chunk).output().map_err(|e|e.to_string())?;
             if !out.status.success(){return Err(String::from_utf8_lossy(&out.stderr).into_owned());}
         }
     }
     let report = BuildReport {
-        compiler: match target {crate::target::Target::C=>cc,crate::target::Target::Cpp=>"g++ (C++17)".into(),crate::target::Target::Rust=>"C2Rust + rustc".into()},
+        compiler: format!("{}{}", match target {crate::target::Target::C=>cc,crate::target::Target::Cpp=>format!("{} (C++17)", plat.cxx()),crate::target::Target::Rust=>"C2Rust + rustc".into()},
+            if plat == crate::target::Platform::Windows { " · Windows" } else { "" }),
         total,
         ok,
         failed,

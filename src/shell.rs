@@ -2,7 +2,7 @@
 //! game (its steps and every action as buttons), and the studio's pages as tabs under it.
 
 use super::*;
-use crate::target::Target;
+use crate::target::{Platform, Target};
 
 /// One game in the library: a dump in the games folder, its extracted ExeFS, or both
 #[derive(Clone)]
@@ -71,7 +71,7 @@ fn chip(ui: &mut egui::Ui, num: &str, label: &str, on: bool, running: bool) {
     };
     Frame::new()
         .fill(fill)
-        .stroke(Stroke::new(1.0, stroke))
+        .stroke(Stroke::new(1.0f32, stroke))
         .corner_radius(CornerRadius::same(14))
         .inner_margin(Margin::symmetric(10, 4))
         .show(ui, |ui| {
@@ -87,7 +87,7 @@ fn chip(ui: &mut egui::Ui, num: &str, label: &str, on: bool, running: bool) {
 fn action(text: &str, fill: Color32) -> egui::Button<'static> {
     egui::Button::new(bold(text, 14.5).color(Color32::WHITE))
         .fill(fill)
-        .stroke(Stroke::new(1.0, fill.gamma_multiply(1.3)))
+        .stroke(Stroke::new(1.0f32, fill.gamma_multiply(1.3)))
         .corner_radius(CornerRadius::same(12))
         .min_size(Vec2::new(0.0, 40.0))
 }
@@ -96,7 +96,7 @@ fn action(text: &str, fill: Color32) -> egui::Button<'static> {
 fn outline(text: &str, tint: Color32) -> egui::Button<'static> {
     egui::Button::new(bold(text, 13.5).color(TEXT_PRIMARY))
         .fill(tint.gamma_multiply(0.10))
-        .stroke(Stroke::new(1.0, tint.gamma_multiply(0.7)))
+        .stroke(Stroke::new(1.0f32, tint.gamma_multiply(0.7)))
         .corner_radius(CornerRadius::same(12))
         .min_size(Vec2::new(0.0, 36.0))
 }
@@ -219,9 +219,10 @@ impl SwitchStudioApp {
             s.imported |= g.is_none();
             s.analysed = !p.ghidra_project_file.is_empty() && Path::new(&p.ghidra_project_file).is_file();
             s.exported = p.functions.iter().any(|f| f.decompiled);
-            s.built = crate::builder::BuildReport::load(&p.project_dir, Target::C).is_some();
-            s.cpp = crate::builder::BuildReport::load(&p.project_dir, Target::Cpp).is_some();
-            s.rust = crate::builder::BuildReport::load(&p.project_dir, Target::Rust).is_some();
+            let has = |t: Target| [Platform::Linux, Platform::Windows].iter().any(|&pl| crate::builder::BuildReport::load_on(&p.project_dir, t, pl).is_some());
+            s.cpp = has(Target::Cpp);
+            s.rust = has(Target::Rust);
+            s.built = has(Target::C) || s.cpp || s.rust;
         }
         self.card_state = Some((std::time::Instant::now(), s.clone()));
         s
@@ -238,7 +239,7 @@ impl SwitchStudioApp {
         egui::SidePanel::left("sidebar")
             .exact_width(300.0)
             .resizable(false)
-            .frame(Frame::new().fill(BG_SIDEBAR).stroke(Stroke::new(1.0, BORDER)).inner_margin(Margin::symmetric(16, 16)))
+            .frame(Frame::new().fill(BG_SIDEBAR).stroke(Stroke::new(1.0f32, BORDER)).inner_margin(Margin::symmetric(16, 16)))
             .show(ctx, |ui| {
                 // brand: two Joy-Con with the name between them
                 ui.horizontal(|ui| {
@@ -270,7 +271,7 @@ impl SwitchStudioApp {
                 paint_gradient(ui.painter(), inner, ACCENT_CYAN, ACCENT_RED);
                 ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(inner.right(), r.top()), r.right_bottom()), CornerRadius { nw: 0, sw: 0, ne: 12, se: 12 }, ACCENT_RED);
                 if hover {
-                    ui.painter().rect_stroke(r.expand(1.5), CornerRadius::same(13), Stroke::new(2.0, Color32::WHITE.gamma_multiply(0.5)), egui::StrokeKind::Outside);
+                    ui.painter().rect_stroke(r.expand(1.5), CornerRadius::same(13), Stroke::new(2.0f32, Color32::WHITE.gamma_multiply(0.5)), egui::StrokeKind::Outside);
                 }
                 ui.painter().text(r.center(), egui::Align2::CENTER_CENTER, "+  Import game…", FontId::new(16.0, egui::FontFamily::Name("bold".into())), Color32::WHITE);
                 if resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text("Import a Switch game dump (.xci / .nsp), or a .nso / .nro / .elf").clicked() && !self.busy() {
@@ -451,16 +452,30 @@ impl SwitchStudioApp {
             // first row: play, build native, decompile, Ghidra, files, folder
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(10.0, 10.0);
-                let can_play = st.playable && !busy;
+                // like Dreamcast Studio: Play does every step that is missing (native build), then plays
+                let one_click = !st.playable && st.problem.is_none() && st.romfs && (ng.is_some() || g.as_ref().is_some_and(|g| g.dump.is_some()));
+                let (label, tip) = if st.playable {
+                    ("▶  Play", "Play the native build of the game".to_string())
+                } else if one_click {
+                    ("▶  Make it playable & Play", format!("Builds the native PC game{}, then plays it. The first build takes a while.",
+                        if ng.is_none() { " (after extracting its ExeFS)" } else { "" }))
+                } else {
+                    ("▶  Play", String::new())
+                };
+                let why = if let Some(p) = &st.problem { p.clone() } else if !st.romfs { "The native build needs the game's RomFS: use Extract RomFS first".into() } else { "Busy".into() };
                 if ui
-                    .add_enabled(can_play, action("▶  Play", Color32::from_rgb(0x00, 0xB8, 0x5C)))
-                    .on_hover_text("Play the native build of the game")
-                    .on_disabled_hover_text(if st.native { "Busy, or the native build has no game data (RomFS) yet" } else { "Build native PC game first (it needs the game's RomFS)" })
+                    .add_enabled((st.playable || one_click) && !busy, action(label, Color32::from_rgb(0x00, 0xB8, 0x5C)))
+                    .on_hover_text(tip)
+                    .on_disabled_hover_text(why)
                     .clicked()
                 {
-                    if let Some(ng) = &ng {
-                        let r = ng.play_with(self.native_options);
-                        self.after_native_launch(&ng.name, r, false);
+                    if st.playable {
+                        if let Some(ng) = &ng {
+                            let r = ng.play_with(self.native_options);
+                            self.after_native_launch(&ng.name, r, false);
+                        }
+                    } else {
+                        self.make_playable_and_play();
                     }
                 }
                 let nat_label = if st.native { "🎮  Rebuild native PC game" } else { "🎮  Build native PC game" };
@@ -518,26 +533,31 @@ impl SwitchStudioApp {
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(10.0, 10.0);
                 let can = has_c && !busy;
-                let mut pick: Option<Target> = None;
-                ui.add_enabled_ui(can, |ui| {
-                    let r = egui::menu::menu_custom_button(ui, outline("🐧  Build for Linux  ▾", Color32::from_rgb(0x43, 0xA0, 0x47)), |ui| {
-                        ui.set_min_width(170.0);
-                        for (t, label) in [(Target::C, "From C"), (Target::Cpp, "From C++"), (Target::Rust, "From Rust")] {
-                            if ui.button(label).clicked() {
-                                pick = Some(t);
-                                ui.close_menu();
+                let mut pick: Option<(Target, Platform)> = None;
+                for (plat, label, tint, tip) in [
+                    (Platform::Linux, "🐧  Build for Linux  ▾", Color32::from_rgb(0x43, 0xA0, 0x47), "Compile every decompiled function for Linux (as C, C++ or Rust) into libgame.a; failures are listed on the Builds tab"),
+                    (Platform::Windows, "⊞  Build for Windows  ▾", Color32::from_rgb(0x1E, 0x88, 0xE5), "Compile every decompiled function for Windows with MinGW (as C, C++ or Rust) into a Windows libgame.a; failures are listed on the Builds tab"),
+                ] {
+                    ui.add_enabled_ui(can, |ui| {
+                        let r = egui::menu::menu_custom_button(ui, outline(label, tint), |ui| {
+                            ui.set_min_width(170.0);
+                            for (t, l) in [(Target::C, "From C"), (Target::Cpp, "From C++"), (Target::Rust, "From Rust")] {
+                                let ok = t.check_on(plat);
+                                if ui.add_enabled(ok.is_ok(), egui::Button::new(l)).on_disabled_hover_text(ok.err().unwrap_or_default()).clicked() {
+                                    pick = Some((t, plat));
+                                    ui.close_menu();
+                                }
                             }
-                        }
+                        });
+                        r.response.on_hover_text(tip).on_disabled_hover_text("Decompile with Ghidra first: the build starts from its C export");
                     });
-                    r.response.on_hover_text("Compile every decompiled function for Linux (as C, C++ or Rust) into libgame.a; failures are listed on the Builds tab")
-                        .on_disabled_hover_text("Decompile with Ghidra first: the build starts from its C export");
-                });
+                }
                 if ui
                     .add_enabled(can, outline(if st.cpp { "➕  C → C++ again" } else { "➕  C → C++" }, Color32::from_rgb(0x00, 0xAC, 0xC1)))
                     .on_hover_text("Turn the decompiled C into C++ and compile it (build-cpp)")
                     .clicked()
                 {
-                    pick = Some(Target::Cpp);
+                    pick = Some((Target::Cpp, Platform::Linux));
                 }
                 let rust_ok = Target::Rust.check();
                 if ui
@@ -546,10 +566,10 @@ impl SwitchStudioApp {
                     .on_disabled_hover_text(rust_ok.err().unwrap_or_else(|| "Decompile with Ghidra first".into()))
                     .clicked()
                 {
-                    pick = Some(Target::Rust);
+                    pick = Some((Target::Rust, Platform::Linux));
                 }
-                if let Some(t) = pick {
-                    self.build_in(t);
+                if let Some((t, pl)) = pick {
+                    self.build_in(t, pl);
                 }
                 ui.add_space(8.0);
                 ui.add_enabled(!busy, egui::Checkbox::new(&mut self.build_after_decompile, RichText::new("Rebuild after Ghidra").size(13.0).color(TEXT_SECONDARY)));
@@ -559,7 +579,7 @@ impl SwitchStudioApp {
                 ui.add(egui::ProgressBar::new(self.pipeline_progress).text(self.pipeline_stage.clone()).animate(true));
             } else if self.build_running {
                 let (a, b) = self.build_progress;
-                ui.add(egui::ProgressBar::new(if b > 0 { a as f32 / b as f32 } else { 0.0 }).text(if b > 0 { format!("Compiling {} · {a} / {b}", self.target.label()) } else { "Preparing headers …".into() }).animate(true));
+                ui.add(egui::ProgressBar::new(if b > 0 { a as f32 / b as f32 } else { 0.0 }).text(if b > 0 { format!("Compiling {} for {} · {a} / {b}", self.target.label(), self.platform.label()) } else { "Preparing headers …".into() }).animate(true));
             } else if self.native_job.is_some() {
                 ui.add(egui::ProgressBar::new(0.0).text(self.native_message.clone()).animate(true));
             }
@@ -567,6 +587,43 @@ impl SwitchStudioApp {
         // Joy-Con gradient along the top edge of the card
         let r = resp.response.rect;
         paint_gradient(ui.painter(), egui::Rect::from_min_size(r.left_top() + Vec2::new(18.0, 0.0), Vec2::new(r.width() - 36.0, 3.0)), ACCENT_CYAN, ACCENT_RED);
+    }
+
+    /// one-click Play: extract the ExeFS if needed, build native, and play when the build is done
+    fn make_playable_and_play(&mut self) {
+        let Some(mut g) = self.lib_game().cloned() else { return };
+        if g.extracted.is_none() {
+            let Some(d) = g.dump.clone() else { return };
+            self.load_input_path(d.clone());
+            self.scan_library(true);
+            match self.library.iter().find(|x| x.dump.as_deref() == Some(d.as_path())).cloned() {
+                Some(x) if x.extracted.is_some() => {
+                    self.lib_sel = Some(x.key());
+                    g = x;
+                }
+                _ => return, // load_input_path left its error in the toast
+            }
+        }
+        let Some(ng) = self.native_game(&g) else { return };
+        self.play_after = Some(ng.input.clone());
+        let r = ng.compile(None, self.optimize_native);
+        let failed = r.is_err();
+        self.after_native_launch(&ng.name, r, true);
+        if failed {
+            self.play_after = None;
+        }
+    }
+
+    /// called when a native job ends: start the game if one-click Play asked for it
+    pub(super) fn play_after_build(&mut self) {
+        let Some(input) = self.play_after.take() else { return };
+        let Ok(ng) = crate::native::Game::new(&input, Path::new(&self.settings.projects_dir)) else { return };
+        if ng.ready() {
+            let r = ng.play_with(self.native_options);
+            self.after_native_launch(&ng.name, r, false);
+        } else {
+            self.status_toast = Some((format!("{}: the native build did not finish with its game data, so it can't play yet. See the Native tab and its build log.", ng.name), true));
+        }
     }
 
     fn after_native_launch(&mut self, name: &str, r: std::io::Result<crate::native::Running>, building: bool) {
@@ -587,14 +644,15 @@ impl SwitchStudioApp {
         self.card_state = None;
     }
 
-    fn build_in(&mut self, t: Target) {
-        if let Err(e) = t.check() {
+    fn build_in(&mut self, t: Target, pl: Platform) {
+        if let Err(e) = t.check_on(pl) {
             self.status_toast = Some((e, true));
             return;
         }
-        if self.target != t {
+        if self.target != t || self.platform != pl {
             self.target = t;
-            self.build_report = self.current_project.as_ref().and_then(|p| crate::builder::BuildReport::load(&p.project_dir, t));
+            self.platform = pl;
+            self.build_report = self.current_project.as_ref().and_then(|p| crate::builder::BuildReport::load_on(&p.project_dir, t, pl));
         }
         self.start_build();
         self.card_state = None;

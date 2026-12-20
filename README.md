@@ -1,42 +1,70 @@
 # Switch Decomp Studio
 
-Decompile Nintendo Switch games you own to C with Ghidra, browse the code, and check how much of it
-compiles. A Rust (egui) desktop app for Linux.
+Decompile Nintendo Switch games you own to C with Ghidra, read the code, rebuild it as C, C++ or Rust
+for Linux or Windows, and try native PC builds. A Rust (egui) desktop app for Linux.
 
-**No games, keys or firmware are included.** You need your own `prod.keys`, dumped from your own Switch.
+**No games, keys or firmware are included.** You need your own `prod.keys`, dumped from your own Switch,
+and your own game dumps.
 
-## What it does
+## The window
 
-- **Reads your dumps itself**: `.xci` and `.nsp` (or an extracted `exefs/`, `.nso`, `.nro`, `.elf`).
-  It decrypts the game's program (main, rtld, sdk, subsdk*) with your keys.
-- **Game library**: tiles for the games in your games folder (Settings), with search.
-- **Decompile**: Ghidra (found in `/opt/ghidra` or set in Settings) exports per-function C, disassembly,
-  strings and a CMake starter project.
-- **Build page**: compiles every decompiled function with gcc into `build/libgame.a` and lists the
-  ones that fail, with the error; click one to open it. **⚡ Decompile & Build** does both in one go.
-- Code browser with syntax colouring.
+- **Sidebar: your library.** The dumps in your games folder (`.xci` / `.nsp`) and the games you have
+  already extracted. **+ Import game…** takes a dump, `.nso`, `.nro` or `.elf`; the second button takes an
+  extracted game or ExeFS folder. You can also drop any of these on the window.
+- **The game card.** Title ID, dump, modules and Ghidra project, the steps done so far
+  (① Imported → ⑧ Native PC build), and every action as a button:
+  - **▶ Play** runs the native build. When the game isn't built yet it becomes
+    **▶ Make it playable & Play**: it builds the native PC game, then starts it.
+  - **🎮 Build native PC game**, **⚙ Decompile with Ghidra**, **🐉 Open in Ghidra**, **📦 Extract RomFS**,
+    **📁 Project folder**
+  - **Build for Linux ▾** / **Build for Windows ▾** (from C, C++ or Rust), **C → C++**, **C → Rust**
+- **Tabs:** Functions & C (code browser with syntax colouring and notes), Files (RomFS extractor),
+  Builds (what compiled, and the error for each function that didn't), Native (launch options and
+  game-specific runtimes), Modules, Inspector, Strings & Symbols, Log (Ghidra's output).
+
+## Rebuilding the code
+
+Every decompiled function is compiled on its own, with headers made from what Ghidra knows (types,
+globals, prototypes). Each build makes a `libgame.a` static library in its own folder:
+
+|         | Linux        | Windows (MinGW-w64)  |
+|---------|--------------|----------------------|
+| C       | `build`      | `build-win`          |
+| C++     | `build-cpp`  | `build-cpp-win`      |
+| Rust    | `build-rust` | `build-rust-win`     |
+
+Windows builds keep the game's 64-bit `long` (the Switch is LP64, Windows is LLP64). The output is code
+for studying the game; it is not a playable port.
+
+## Native Play (experimental)
+
+Native PC builds use SwitchRecomp, which is installed separately in
+`~/.local/share/switch-decomp-studio/SwitchRecomp`. A game also needs its RomFS (Extract RomFS).
+Compatibility varies by game; LEGO City Undercover, Breath of the Wild and Captain Toad (SuperTreasure)
+have their own support on the Native tab.
 
 ## Use
 
-1. Settings: Ghidra path and your `prod.keys` (`title.keys` beside it is read too).
-2. Drop a game on the window (or pick it in the library), choose an executable, press
-   **Decompile & Build**. Projects go to `~/SwitchDecompProjects/<name>`.
+1. Settings: Ghidra folder (12+, with a JDK 21+), your `prod.keys` (`title.keys` beside it is read too)
+   and your games folder. Projects go to `~/SwitchDecompProjects/<name>`.
+2. Pick a game in the library and press **Decompile with Ghidra**.
 
 Command line:
 
 ```
-switch-decomp-studio --extract <game.xci|nsp> [out]   # unpack the code only
-switch-decomp-studio --build <project folder>         # compile the decompiled C
+switch-decomp-studio --extract <game.xci|nsp> [out]                 # unpack the code only
+switch-decomp-studio --build[-cpp|-rust] <project folder> [windows] # rebuild the decompiled C
 ```
 
 ## Build
 
 ```
-cargo build --release        # needs Rust; gcc for the Build page; Ghidra for decompiling
+cargo build --release        # needs Rust; gcc for builds; Ghidra for decompiling
 ./build_appimage.sh          # makes an AppImage
 ```
 
-The output is code for studying the game; it is not a playable port.
+For Windows builds: `mingw-w64-gcc`, and for Rust `rustup target add x86_64-pc-windows-gnu`.
+For Rust builds: `c2rust`.
 
 ## License
 
