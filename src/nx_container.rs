@@ -373,7 +373,6 @@ pub struct RomfsReader {
 
 impl RomfsReader {
     pub fn read_at(&self, buf: &mut [u8], off: u64) -> std::io::Result<()> {
-        use std::os::unix::fs::FileExt;
         if off.checked_add(buf.len() as u64).is_none_or(|e| e > self.size) {
             return Err(std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "read past the end of the RomFS"));
         }
@@ -387,7 +386,7 @@ impl RomfsReader {
         if have < pad + buf.len() {
             return Err(std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "the dump is shorter than its RomFS (bad trim?)"));
         }
-        self.file.read_exact_at(&mut b[..have], a)?;
+        crate::plat::read_exact_at(&self.file, &mut b[..have], a)?;
         if self.crypt != 1 {
             let mut iv = [0u8; 16];
             iv[..8].copy_from_slice(&self.ctr_hi);

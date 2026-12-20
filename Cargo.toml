@@ -1,13 +1,12 @@
 [package]
 name = "switch-decomp-studio"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
 license = "MIT"
 description = "Nintendo Switch (AArch64) Decompilation & Reverse Engineering Studio powered by Ghidra and Rust"
 
 [dependencies]
 tempfile = "3.27"
-rustix = { version = "1.1", features = ["fs"] }
 eframe = "0.31.1"
 egui = "0.31.1"
 rfd = "0.15.4"
@@ -21,6 +20,9 @@ aes = "0.8"
 xts-mode = "0.5"
 ctr = "0.9"
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["fs"] }
 
 [profile.release]
 opt-level = 3

@@ -6,6 +6,16 @@ for Linux or Windows, and try native PC builds. A Rust (egui) desktop app for Li
 **No games, keys or firmware are included.** You need your own `prod.keys`, dumped from your own Switch,
 and your own game dumps.
 
+## Windows
+
+Download `Switch-Decomp-Studio-Windows.zip` from [Releases](../../releases), unzip it and run `Switch Decomp Studio.exe`.
+You also need [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) and a [JDK 25 or newer](https://adoptium.net) (tick "Set JAVA_HOME" in its installer). Unpack Ghidra to `C:\` or your Downloads or Documents folder and the studio finds it.
+
+- **Works on Windows:** opening dumps, extracting the game data, decompiling with Ghidra, browsing and saving the C code. Compile checks need `gcc` (MinGW-w64) in the PATH.
+- **Linux only for now:** building and playing a game natively. The studio tells you so when you press those buttons.
+
+The Windows version was tested with Wine, not yet on a real Windows PC. Please report problems under Issues.
+
 ## The window
 
 - **Sidebar: your library.** The dumps in your games folder (`.xci` / `.nsp`) and the games you have

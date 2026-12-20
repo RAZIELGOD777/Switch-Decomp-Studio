@@ -155,7 +155,7 @@ impl Game {
         }
         let attached = self.out.join("input/romfs");
         if attached.is_symlink() {
-            return attached.canonicalize().map(Some).map_err(|_| {
+            return crate::plat::real(&attached).map(Some).map_err(|_| {
                 io::Error::other("Attached RomFS disconnected. Reattach it or select a new folder.")
             });
         }

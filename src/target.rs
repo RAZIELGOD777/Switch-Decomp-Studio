@@ -10,12 +10,12 @@ pub enum Platform {
     Windows,
 }
 fn works(tool: &str) -> bool {
-    Command::new(tool).arg("--version").output().is_ok_and(|o| o.status.success())
+    crate::plat::cmd(tool).arg("--version").output().is_ok_and(|o| o.status.success())
 }
 impl Platform {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Linux => "Linux",
+            Self::Linux => if cfg!(windows) { "this PC" } else { "Linux" },
             Self::Windows => "Windows",
         }
     }
@@ -90,7 +90,7 @@ impl Target {
                 Self::Rust => "",
             };
             if self == Self::Rust {
-                let lib = Command::new(rust_tool("rustc")).args(["--print", "target-libdir", "--target", "x86_64-pc-windows-gnu"]).output();
+                let lib = crate::plat::cmd(rust_tool("rustc")).args(["--print", "target-libdir", "--target", "x86_64-pc-windows-gnu"]).output();
                 let ok = lib.is_ok_and(|o| o.status.success() && Path::new(String::from_utf8_lossy(&o.stdout).trim()).is_dir());
                 if !ok {
                     return Err("Rust's Windows target is missing: rustup target add x86_64-pc-windows-gnu".into());
@@ -108,7 +108,7 @@ impl Target {
             Self::Rust => vec![rust_tool("rustc"), rust_tool("c2rust-transpile")],
         };
         for tool in tools {
-            if !Command::new(&tool)
+            if !crate::plat::cmd(&tool)
                 .arg("--version")
                 .output()
                 .is_ok_and(|o| o.status.success())
@@ -161,7 +161,7 @@ impl Target {
             }
         };
         if self == Self::Rust {
-            run(Command::new(rust_tool("c2rust-transpile"))
+            run(crate::plat::cmd(rust_tool("c2rust-transpile"))
                 .args(["--disable-rustfmt", "--overwrite-existing"])
                 .arg(&input)
                 .args([
@@ -202,7 +202,7 @@ impl Target {
                 )
                 .map_err(|e| e.to_string())?;
             }
-            return run(Command::new(rust_tool("rustc"))
+            return run(crate::plat::cmd(rust_tool("rustc"))
                 .args([
                     "--edition=2021",
                     "--crate-name",
@@ -218,7 +218,7 @@ impl Target {
                 .arg("-o")
                 .arg(object));
         }
-        let mut cmd = Command::new(if self == Self::Cpp { plat.cxx() } else { cc });
+        let mut cmd = crate::plat::cmd(if self == Self::Cpp { plat.cxx() } else { cc });
         if self == Self::Cpp {
             cmd.args(["-std=gnu++17", "-fpermissive"]);
         } else {

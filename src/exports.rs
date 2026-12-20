@@ -34,7 +34,7 @@ fn search(home: &Path, id: &str) -> Vec<PathBuf> {
                 if !p.is_dir() {
                     continue;
                 }
-                let Ok(dir) = p.canonicalize() else { continue };
+                let Ok(dir) = crate::plat::real(&p) else { continue };
                 if results.contains(&dir)
                     || dir.components().any(|c| {
                         matches!(

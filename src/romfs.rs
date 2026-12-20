@@ -1,11 +1,9 @@
 //! Read-only Switch RomFS reader for plain images, homebrew NRO assets and game dumps (.xci / .nsp, decrypted
 //! on the fly with the user's keys).
-use rustix::fs::{renameat_with, RenameFlags, CWD};
 use std::{
     collections::HashSet,
     fs::{self, File},
     io::{self, Write},
-    os::unix::fs::FileExt,
     path::{Path, PathBuf},
     sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed},
 };
@@ -27,7 +25,7 @@ pub trait Src: Send + Sync {
 }
 impl Src for File {
     fn pread(&self, buf: &mut [u8], off: u64) -> Result<()> {
-        FileExt::read_exact_at(self, buf, off)
+        crate::plat::read_exact_at(self, buf, off)
     }
 }
 impl Src for crate::nx_container::RomfsReader {
@@ -367,7 +365,18 @@ impl Image {
         }
         self.unchanged()?;
         p.check()?;
-        renameat_with(CWD, staging.path(), CWD, dest, RenameFlags::NOREPLACE)?;
+        #[cfg(unix)]
+        {
+            use rustix::fs::{renameat_with, RenameFlags, CWD};
+            renameat_with(CWD, staging.path(), CWD, dest, RenameFlags::NOREPLACE)?;
+        }
+        #[cfg(not(unix))]
+        {
+            if dest.exists() {
+                return Err(io::ErrorKind::AlreadyExists.into());
+            }
+            fs::rename(staging.path(), dest)?;
+        }
         let _ = staging.keep();
         Ok(())
     }

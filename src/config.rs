@@ -65,6 +65,7 @@ pub fn detect_ghidra_installations() -> Vec<String> {
         }
     }
 
+    candidates.extend(crate::plat::ghidra_dirs());
     candidates.push(PathBuf::from("/opt/ghidra"));
     candidates.push(PathBuf::from("/usr/share/ghidra"));
     candidates.push(PathBuf::from("/usr/local/ghidra"));
@@ -106,10 +107,10 @@ pub fn detect_ghidra_installations() -> Vec<String> {
     // Check PATH for analyzeHeadless / ghidraRun
     if let Ok(path_var) = env::var("PATH") {
         for dir in env::split_paths(&path_var) {
-            for tool in ["analyzeHeadless", "ghidraRun"] {
+            for tool in [crate::plat::HEADLESS, crate::plat::GHIDRA_RUN] {
                 let p = dir.join(tool);
                 if p.is_file() {
-                    if let Ok(resolved) = fs::canonicalize(&p) {
+                    if let Ok(resolved) = crate::plat::real(&p) {
                         if let Some(parent) = resolved.parent() {
                             if parent.file_name().and_then(|n| n.to_str()) == Some("support") {
                                 if let Some(grand) = parent.parent() {
@@ -128,12 +129,12 @@ pub fn detect_ghidra_installations() -> Vec<String> {
     let mut valid = Vec::new();
     let mut seen = HashSet::new();
     for c in candidates {
-        let resolved = fs::canonicalize(&c).unwrap_or(c);
+        let resolved = crate::plat::real(&c).unwrap_or(c);
         let s = resolved.to_string_lossy().into_owned();
         if seen.contains(&s) {
             continue;
         }
-        if resolved.join("support").join("analyzeHeadless").is_file() {
+        if resolved.join("support").join(crate::plat::HEADLESS).is_file() {
             seen.insert(s.clone());
             valid.push(s);
         }
@@ -145,7 +146,7 @@ pub fn get_analyze_headless_path(ghidra_dir: &str) -> Option<PathBuf> {
     if ghidra_dir.is_empty() {
         return None;
     }
-    let p = Path::new(ghidra_dir).join("support").join("analyzeHeadless");
+    let p = Path::new(ghidra_dir).join("support").join(crate::plat::HEADLESS);
     if p.is_file() {
         Some(p)
     } else {
@@ -188,7 +189,7 @@ impl StudioSettings {
     }
 
     pub fn add_recent_project(&mut self, project_path: &Path) {
-        let norm = fs::canonicalize(project_path)
+        let norm = crate::plat::real(project_path)
             .unwrap_or_else(|_| project_path.to_path_buf())
             .to_string_lossy()
             .into_owned();

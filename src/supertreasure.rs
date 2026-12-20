@@ -70,9 +70,9 @@ impl Treasure {
             return Err(io::Error::other("SuperTreasure Linux AppImage is missing."));
         }
         fs::create_dir_all(self.data())?;
-        let mut cmd = Command::new(&self.image);
+        let mut cmd = crate::plat::cmd(&self.image);
         cmd.arg("--appimage-extract-and-run")
-            .env("NX_DATA_ROOT", self.data().canonicalize()?);
+            .env("NX_DATA_ROOT", crate::plat::real(&self.data())?);
         Ok(cmd)
     }
 
@@ -116,7 +116,7 @@ impl Treasure {
         .canonicalize()?;
         check_toad_data(&assets)?;
         let mut cmd = self.command()?;
-        let data = self.data().canonicalize()?;
+        let data = crate::plat::real(&self.data())?;
         if [&assets, &game.input]
             .into_iter()
             .any(|p| p.starts_with(&data) || data.starts_with(p))

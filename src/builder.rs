@@ -13,7 +13,6 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
@@ -71,7 +70,7 @@ struct Global {
 
 pub fn find_compiler() -> Option<String> {
     for cc in ["gcc", "clang", "cc"] {
-        if Command::new(cc).arg("--version").output().map(|o| o.status.success()).unwrap_or(false) {
+        if crate::plat::cmd(cc).arg("--version").output().map(|o| o.status.success()).unwrap_or(false) {
             return Some(cc.to_string());
         }
     }
@@ -181,7 +180,7 @@ fn own_types(types_h: &str) -> String {
 fn compiles(cc: &str, dir: &Path, header: &str, cpp:bool) -> Result<(), String> {
     let probe = dir.join("probe.c");
     fs::write(&probe, format!("#include \"{}\"\nint dummy_probe;\n", header)).map_err(|e| e.to_string())?;
-    let out = Command::new(cc)
+    let out = crate::plat::cmd(cc)
         .args(if cpp {["-x","c++","-std=gnu++17","-w","-fsyntax-only","-I"]}else{["-x","c","-std=gnu17","-w","-fsyntax-only","-I"]})
         .arg(dir)
         .arg(&probe)
@@ -545,7 +544,7 @@ pub fn build_on(project_dir: &Path, target:crate::target::Target, plat: crate::t
     let objs: Vec<PathBuf> = fs::read_dir(&obj).into_iter().flatten().flatten().map(|e| e.path()).collect();
     if !objs.is_empty() {
         for chunk in objs.chunks(2000) {
-            let out = Command::new(plat.ar()).arg("rcs").arg(&lib).args(chunk).output().map_err(|e|e.to_string())?;
+            let out = crate::plat::cmd(plat.ar()).arg("rcs").arg(&lib).args(chunk).output().map_err(|e|e.to_string())?;
             if !out.status.success(){return Err(String::from_utf8_lossy(&out.stderr).into_owned());}
         }
     }

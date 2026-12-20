@@ -215,7 +215,7 @@ impl Panel {
                 ui.colored_label(ACCENT_GREEN, "Extraction complete");
                 if ui.button("Open romfs folder").clicked() {
                     if let Some(p) = &self.dest {
-                        let _ = Command::new("xdg-open").arg(p).spawn();
+                        crate::plat::open(p);
                     }
                 }
             });

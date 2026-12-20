@@ -143,7 +143,7 @@ pub struct Game {
 }
 impl Game {
     pub fn new(input: &Path, root: &Path) -> Result<Self, String> {
-        let path = input.canonicalize().map_err(|e| e.to_string())?;
+        let path = crate::plat::real(&input).map_err(|e| e.to_string())?;
         let nro = path.is_file()
             && path
                 .extension()
@@ -239,12 +239,15 @@ impl Game {
             return Err(io::Error::other(e.clone()));
         }
         let tool = tools();
+        if cfg!(windows) {
+            return Err(io::Error::other("Playing games natively works only in the Linux version of the studio for now. Decompiling works on Windows too."));
+        }
         if !tool.join("bin/runtime_linux_x11").is_file() {
             return Err(io::Error::other("Missing SwitchRecomp X11 runtime"));
         }
         fs::create_dir_all(&self.out)?;
         let guard = reserve(&self.out)?;
-        let root = self.out.canonicalize()?;
+        let root = crate::plat::real(&self.out)?;
         let mut input = self.input.clone();
         let attached = root.join("input/romfs");
         let chosen = match assets {
@@ -255,7 +258,7 @@ impl Game {
             if self.input.is_file() {
                 return Err(io::Error::other("NRO files carry their own game data."));
             }
-            let path = path.canonicalize()?;
+            let path = crate::plat::real(&path)?;
             if root.starts_with(&path)
                 || path.starts_with(&root)
                 || path == self.input
@@ -273,17 +276,17 @@ impl Game {
             fs::create_dir_all(root.join("input"))?;
             let link = root.join("input/exefs");
             if !link.exists() {
-                std::os::unix::fs::symlink(&self.input, link)?
+                link_to(&self.input, link)?
             }
-            if attached.canonicalize().ok().as_ref() != Some(&path) {
+            if crate::plat::real(&attached).ok().as_ref() != Some(&path) {
                 if attached.is_symlink() {
                     fs::remove_file(&attached)?;
                 }
-                std::os::unix::fs::symlink(path, &attached)?;
+                link_to(path, &attached)?;
             }
             input = root.join("input");
         }
-        let mut cmd = Command::new("python3");
+        let mut cmd = crate::plat::cmd(crate::plat::PYTHON);
         cmd.arg("-u");
         crate::lego_city::compiler(&mut cmd, &self.input, tool.join("switchrecomp.py"))?;
         cmd.arg(input)
@@ -313,7 +316,7 @@ impl Game {
         let guard = reserve(&self.out)?;
         self.validate_launch()?;
         refresh_runtime(&self.out.join("Game"));
-        let mut cmd = Command::new(self.out.join("Game").canonicalize()?);
+        let mut cmd = crate::plat::cmd(crate::plat::real(&self.out.join("Game"))?);
         settings.apply(&mut cmd);
         Running::locked(Task::Play(self.clone()), cmd, "play.log", guard)
     }
@@ -436,6 +439,16 @@ pub fn tail(path: &Path) -> io::Result<String> {
         .rev()
         .collect::<Vec<_>>()
         .join("\n"))
+}
+
+fn link_to(target: impl AsRef<Path>, link: impl AsRef<Path>) -> io::Result<()> {
+    #[cfg(unix)]
+    return std::os::unix::fs::symlink(target, link);
+    #[cfg(not(unix))]
+    {
+        let _ = (target.as_ref(), link.as_ref());
+        Err(io::Error::other("the native build needs Linux"))
+    }
 }
 
 #[cfg(test)]

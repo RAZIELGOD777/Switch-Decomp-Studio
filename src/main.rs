@@ -1,3 +1,5 @@
+#![cfg_attr(windows, windows_subsystem = "windows")]
+mod plat;
 mod lego_city;
 mod botw;
 mod exports;
@@ -20,6 +22,7 @@ use crate::config::StudioSettings;
 use crate::ui::SwitchStudioApp;
 
 fn main() -> eframe::Result<()> {
+    plat::attach_console();
     let args: Vec<String> = std::env::args().collect();
     let action=args.get(1).map(String::as_str).unwrap_or_default();
     if action=="--romfs-extractor"{

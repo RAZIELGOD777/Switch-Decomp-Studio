@@ -21,7 +21,6 @@ use egui::{
 };
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver};
 use std::sync::Arc;
@@ -297,7 +296,7 @@ impl SwitchStudioApp {
         // Noto Sans Bold when it is there, otherwise the normal font under the same name
         let mut fonts = egui::FontDefinitions::default();
         let bold_file = ["/usr/share/fonts/noto/NotoSans-Bold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-                         "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+                         "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", crate::plat::WIN_BOLD]
             .iter()
             .find_map(|p| fs::read(p).ok());
         let mut fam: Vec<String> = Vec::new();
@@ -309,7 +308,8 @@ impl SwitchStudioApp {
         fonts.families.insert(egui::FontFamily::Name("bold".into()), fam);
         // symbols the text fonts lack (① ▾ → 🐧 …), tried last
         for (name, file) in [("sym-dejavu", "/usr/share/fonts/TTF/DejaVuSans.ttf"), ("sym-dejavu2", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-                             ("sym-noto2", "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf"), ("sym-noto", "/usr/share/fonts/noto/NotoSansSymbols-Regular.ttf")] {
+                             ("sym-noto2", "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf"), ("sym-noto", "/usr/share/fonts/noto/NotoSansSymbols-Regular.ttf"),
+                             ("sym-win", crate::plat::WIN_SYMBOLS)] {
             if let Ok(data) = fs::read(file) {
                 fonts.font_data.insert(name.into(), std::sync::Arc::new(egui::FontData::from_owned(data)));
                 for f in [egui::FontFamily::Proportional, egui::FontFamily::Name("bold".into()), egui::FontFamily::Monospace] {
@@ -341,6 +341,7 @@ impl SwitchStudioApp {
         }
         visuals.widgets.hovered.expansion = 1.5;
         visuals.window_corner_radius = CornerRadius::same(16);
+        ctx.set_theme(egui::Theme::Dark); // not the system's light mode: the design is dark only
         ctx.set_visuals(visuals);
         ctx.style_mut(|st| {
             use egui::{FontId, TextStyle};
@@ -655,7 +656,7 @@ impl SwitchStudioApp {
                 if let Some(ref p) = self.current_project {
                     let bdir = p.project_dir.join(self.target.folder_on(self.platform));
                     if bdir.is_dir() && ui.button("📂  Open build folder").clicked() {
-                        let _ = std::process::Command::new("xdg-open").arg(&bdir).spawn();
+                        crate::plat::open(&bdir);
                     }
                 }
             });
@@ -1006,7 +1007,7 @@ impl SwitchStudioApp {
                     launch=Some(runtime.launch(true));
                 }
                 if runtime.dir.is_dir() && ui.button("Folder & logs").clicked(){
-                    let _=Command::new("xdg-open").arg(&runtime.dir).spawn();
+                    crate::plat::open(&runtime.dir);
                 }
             });
             if let Some(result)=launch {
@@ -1072,7 +1073,7 @@ impl SwitchStudioApp {
                 if !games.iter().any(|g|g.out==game.out){games.push(game)}
             }
         }
-        if let Some(ex)=self.lib_game().and_then(|g|g.extracted.clone()).and_then(|e|e.canonicalize().ok()) {
+        if let Some(ex)=self.lib_game().and_then(|g|g.extracted.clone()).and_then(|e|crate::plat::real(&e).ok()) {
             let manual=self.manual_game.clone();
             games.retain(|g|g.input.starts_with(&ex)||manual.as_ref().is_some_and(|m|g.input.starts_with(m)));
         }
@@ -1171,7 +1172,7 @@ impl SwitchStudioApp {
                     if ui.add_enabled(!busy&&playable,big_button("▶  Play native",ACCENT_GREEN,!busy&&playable)).on_disabled_hover_text("Finish a native build with game data first.").clicked(){
                         launch=Some(game.play_with(self.native_options));
                     }
-                    if game.out.is_dir()&&ui.button("Folder & logs").clicked(){let _=Command::new("xdg-open").arg(&game.out).spawn();}
+                    if game.out.is_dir()&&ui.button("Folder & logs").clicked(){crate::plat::open(&game.out);}
                 });
                 if let Some((_,paths))=self.exports.as_ref().filter(|(input,_)|*input==game.input){
                     for path in paths{
@@ -1538,7 +1539,7 @@ impl SwitchStudioApp {
                             ui.horizontal(|ui| {
                                 if ui.button("Open Folder").clicked() {
                                     if let Some(ref p) = self.current_project {
-                                        let _ = Command::new("xdg-open").arg(&p.project_dir).spawn();
+                                        crate::plat::open(&p.project_dir);
                                     }
                                 }
                                 if ui.button("Save .c").clicked() {

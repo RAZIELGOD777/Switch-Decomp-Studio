@@ -616,7 +616,7 @@ impl SwitchStudioApp {
                 let folder = st.project.clone().or_else(|| ex_base.clone());
                 if ui.add_enabled(folder.is_some(), outline("📁  Project folder", ACCENT_GREEN)).on_hover_text("Open the project folder").clicked() {
                     if let Some(f) = folder {
-                        let _ = Command::new("xdg-open").arg(f).spawn();
+                        crate::plat::open(f);
                     }
                 }
             });

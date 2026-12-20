@@ -4,7 +4,7 @@ use regex::Regex;
 use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::Arc;
@@ -272,7 +272,7 @@ pub fn run_ghidra_pipeline(
     send_stage("Running Ghidra Headless auto-analysis & AArch64 decompilation...", 0.25);
     let safe_proj_name = sanitize_ident(&cfg.project_name, "switch_proj");
 
-    let mut cmd = Command::new(&headless);
+    let mut cmd = crate::plat::cmd(&headless);
     cmd.arg(&ghidra_proj_dir)
         .arg(&safe_proj_name)
         .arg("-import")
@@ -412,7 +412,7 @@ pub fn launch_ghidra_gui(settings: &StudioSettings, gpr_file: Option<&Path>) -> 
     let ghidra_run = get_ghidra_run_path(&settings.ghidra_dir)
         .ok_or_else(|| format!("ghidraRun not found in {}", settings.ghidra_dir))?;
 
-    let mut cmd = Command::new(&ghidra_run);
+    let mut cmd = crate::plat::cmd(&ghidra_run);
     if let Some(gpr) = gpr_file {
         if gpr.is_file() {
             cmd.arg(gpr);
@@ -458,7 +458,7 @@ pub fn config_for(settings: &StudioSettings, binary_path: PathBuf, project_dir: 
 
 pub fn import_cli(input: &Path, root: &Path) -> Result<PathBuf, String> {
     let settings = StudioSettings::load();
-    let file = input.canonicalize().map_err(|e| e.to_string())?;
+    let file = crate::plat::real(&input).map_err(|e| e.to_string())?;
     crate::nso_parser::inspect_binary(&file, false)?;
     get_analyze_headless_path(&settings.ghidra_dir).ok_or("Set Ghidra's directory in Studio settings.")?;
     let dir = fresh_project(root, &file.file_name().unwrap().to_string_lossy())?;
