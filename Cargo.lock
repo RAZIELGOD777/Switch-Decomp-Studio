@@ -1630,6 +1630,8 @@ dependencies = [
  "num-traits",
  "png",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -3081,6 +3083,7 @@ dependencies = [
  "eframe",
  "egui",
  "hex",
+ "image",
  "regex",
  "rfd",
  "rustix 1.1.6",

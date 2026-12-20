@@ -201,6 +201,12 @@ pub struct SwitchStudioApp {
     play_after: Option<PathBuf>,
     /// one-click Play is waiting for the RomFS extraction
     play_after_romfs: bool,
+    /// each dump's own title, publisher, version and icon (read in the background)
+    meta: crate::meta::Shared,
+    meta_wanted: bool,
+    /// the library row last scrolled into view (a selection made elsewhere scrolls the list to it)
+    lib_scrolled: Option<PathBuf>,
+    icons: std::collections::HashMap<PathBuf, Option<egui::TextureHandle>>,
 }
 
 impl SwitchStudioApp {
@@ -260,6 +266,10 @@ impl SwitchStudioApp {
             card_state: None,
             play_after: None,
             play_after_romfs: false,
+            meta: Default::default(),
+            meta_wanted: true,
+            lib_scrolled: None,
+            icons: Default::default(),
         };
         if let Ok(p) = std::env::var("SWITCHSTUDIO_PROJECT") {
             app.open_project(Path::new(&p));

@@ -195,6 +195,34 @@ impl Image {
             let (image, kind) = locate(&file, path)?;
             (Box::new(file.try_clone()?), image, kind)
         };
+        Self::parse(file, meta, src, image, kind, p)
+    }
+
+    /// a dump's control data (control.nacp, icon_*.dat): the game's title, publisher, version and icons
+    pub fn open_control(path: &Path, keys: &crate::nx_container::Keys) -> Result<Self> {
+        let file = File::open(path)?;
+        let meta = file.metadata()?;
+        let r = crate::nx_container::open_romfs_of(path, keys, 2).map_err(bad)?;
+        let len = r.size;
+        Self::parse(file, meta, Box::new(r), Region { start: 0, len }, "Game dump · control data", &Progress::default())
+    }
+
+    /// one file's bytes (small files: the whole file is read)
+    pub fn read(&self, name: &str) -> Option<Vec<u8>> {
+        let r = self.entries.iter().find(|e| e.path == Path::new(name))?.data?;
+        if r.len > 64 << 20 {
+            return None;
+        }
+        let mut b = vec![0; r.len as usize];
+        self.src.pread(&mut b, r.start).ok()?;
+        Some(b)
+    }
+
+    pub fn names(&self) -> impl Iterator<Item = &Path> {
+        self.entries.iter().filter(|e| e.data.is_some()).map(|e| e.path.as_path())
+    }
+
+    fn parse(file: File, meta: fs::Metadata, src: Box<dyn Src>, image: Region, kind: &'static str, p: &Progress) -> Result<Self> {
         let src_ref: &dyn Src = &*src;
         let h = image.read::<0x50>(src_ref, 0)?;
         if u64_at(&h, 0) != 80 {

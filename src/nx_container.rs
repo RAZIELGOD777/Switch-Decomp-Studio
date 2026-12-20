@@ -402,6 +402,11 @@ impl RomfsReader {
 
 /// The largest RomFS of the dump's program NCAs (the game's own data), ready to read.
 pub fn open_romfs(dump: &Path, keys: &Keys) -> Result<RomfsReader, String> {
+    open_romfs_of(dump, keys, 0)
+}
+
+/// The largest RomFS of the dump's NCAs of one content type: 0 program (the game's data), 2 control (title, icons)
+pub fn open_romfs_of(dump: &Path, keys: &Keys, content_type: u8) -> Result<RomfsReader, String> {
     let mut f = File::open(dump).map_err(|e| format!("Cannot open {}: {}", dump.display(), e))?;
     let (ncas, tickets) = list_ncas(&mut f, dump)?;
     let mut errors = Vec::new();
@@ -418,7 +423,7 @@ pub fn open_romfs(dump: &Path, keys: &Keys) -> Result<RomfsReader, String> {
                 continue;
             }
         };
-        if nca.content_type != 0 {
+        if nca.content_type != content_type {
             continue;
         }
         for sec in nca.sections.iter().filter(|s| s.fs_type == 0) {
