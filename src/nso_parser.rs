@@ -177,6 +177,7 @@ pub struct NpdmInfo {
 
 #[derive(Debug, Clone, Default)]
 pub struct ExeFSScanResult {
+    #[allow(dead_code)]
     pub root_dir: String,
     pub exefs_dir: Option<String>,
     pub romfs_dir: Option<String>,

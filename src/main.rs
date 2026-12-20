@@ -92,7 +92,7 @@ fn main() -> eframe::Result<()> {
         return Ok(());
     }
 
-    // --build[-c|-cpp|-rust] <project folder>: compile the project export (the Build button, without the window)
+    // --build[-c|-cpp|-rust] <project folder> [windows]: compile the project export (the Build button, without the window)
     let target = match action {
         "--build" | "--build-c" | "--ghidra-c" => Some(target::Target::C),
         "--build-cpp" | "--ghidra-cpp" => Some(target::Target::Cpp),
@@ -109,6 +109,8 @@ fn main() -> eframe::Result<()> {
             target.check().and_then(|_| ghidra_bridge::import_cli(&input, std::path::Path::new(&root)))
                 .unwrap_or_else(|e| {eprintln!("{e}"); std::process::exit(1)})
         } else { input };
+        // a trailing "windows" builds with MinGW instead of for this PC
+        let plat = if args.iter().skip(2).any(|a| a.eq_ignore_ascii_case("windows")) { target::Platform::Windows } else { target::Platform::Linux };
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::spawn(move || {
             for ev in rx {
@@ -119,13 +121,13 @@ fn main() -> eframe::Result<()> {
                 }
             }
         });
-        match builder::build(&dir, target, &tx, Default::default()) {
+        match builder::build_on(&dir, target, plat, &tx, Default::default()) {
             Ok(r) => {
                 println!("{} of {} functions compile; {} failed; {:.0} s", r.ok, r.total, r.failed.len(), r.seconds);
                 for f in r.failed.iter().take(15) {
                     println!("  FAIL {}: {}", f.name, f.error);
                 }
-                if r.ok > 0 { println!("Library {}", dir.join(target.folder()).join("libgame.a").display()); }
+                if r.ok > 0 { println!("Library {}", dir.join(target.folder_on(plat)).join("libgame.a").display()); }
                 std::process::exit(if r.ok > 0 && r.failed.is_empty() { 0 } else { 1 })
             }
             Err(e) => {
