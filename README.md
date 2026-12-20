@@ -9,9 +9,9 @@ and your own game dumps.
 ## The window
 
 - **Sidebar: your library.** The dumps in your games folder (`.xci` / `.nsp`) and the games you have
-  already extracted. **+ Import game…** takes a dump, `.nso`, `.nro` or `.elf`; the second button takes an
+  already extracted, with each game's own icon and title (read from the dump with your keys, then cached). **+ Import game…** takes a dump, `.nso`, `.nro` or `.elf`; the second button takes an
   extracted game or ExeFS folder. You can also drop any of these on the window.
-- **The game card.** Title ID, dump, modules and Ghidra project, the steps done so far
+- **The game card.** Icon, title, publisher and version, Title ID, dump, modules and Ghidra project, the steps done so far
   (① Imported → ⑧ Native PC build), and every action as a button:
   - **▶ Play** runs the native build. When the game isn't built yet it becomes
     **▶ Make it playable & Play**: from a bare dump it extracts the code and the data (RomFS), builds the
@@ -56,6 +56,7 @@ Command line:
 ```
 switch-decomp-studio --extract <game.xci|nsp> [out]                 # unpack the code only
 switch-decomp-studio --romfs <game.xci|nsp> [out]                   # list (or unpack) the game's data
+switch-decomp-studio --meta <game.xci|nsp>                          # title, publisher, version, icon
 switch-decomp-studio --build[-cpp|-rust] <project folder> [windows] # rebuild the decompiled C
 ```
 

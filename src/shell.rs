@@ -229,7 +229,7 @@ impl SwitchStudioApp {
         s
     }
 
-    fn busy(&self) -> bool {
+    pub(super) fn busy(&self) -> bool {
         self.pipeline_running || self.build_running || self.native_job.is_some() || self.romfs.busy()
     }
 
@@ -552,14 +552,7 @@ impl SwitchStudioApp {
                     .on_disabled_hover_text(why)
                     .clicked()
                 {
-                    if st.playable {
-                        if let Some(ng) = &ng {
-                            let r = ng.play_with(self.native_options);
-                            self.after_native_launch(&ng.name, r, false);
-                        }
-                    } else {
-                        self.make_playable_and_play();
-                    }
+                    self.press_play();
                 }
                 let nat_label = if st.native { "🎮  Rebuild native PC game" } else { "🎮  Build native PC game" };
                 if ui
@@ -688,6 +681,19 @@ impl SwitchStudioApp {
     }
 
     /// one-click Play: extract the ExeFS if needed, build native, and play when the build is done
+    /// what the card's Play button does
+    pub(super) fn press_play(&mut self) {
+        let st = self.card_state();
+        if st.playable {
+            if let Some(ng) = self.lib_game().cloned().and_then(|g| self.native_game(&g)) {
+                let r = ng.play_with(self.native_options);
+                self.after_native_launch(&ng.name, r, false);
+            }
+        } else {
+            self.make_playable_and_play();
+        }
+    }
+
     /// the selected game, with its ExeFS extracted from the dump if it wasn't yet
     fn ensure_extracted(&mut self) -> Option<LibGame> {
         let g = self.lib_game().cloned()?;
@@ -746,6 +752,11 @@ impl SwitchStudioApp {
                 self.native_job = Some(job);
                 if building {
                     self.page = Page::Native;
+                }
+                // an info message from an earlier step (one-click Play) moves on with it; errors stay
+                if self.status_toast.as_ref().is_some_and(|(_, err)| !err) {
+                    let what = if building { "building the native PC game (the Native tab shows its progress)…" } else { "playing. Close the game's window to stop it." };
+                    self.status_toast = Some((format!("{name}: {what}"), false));
                 }
             }
             Err(e) => {
