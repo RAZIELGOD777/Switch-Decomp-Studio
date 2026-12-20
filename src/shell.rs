@@ -143,6 +143,7 @@ impl SwitchStudioApp {
         }
         lib.sort_by_key(|g| g.name.to_lowercase());
         self.library = lib;
+        self.meta_wanted = true;
     }
 
     pub(super) fn lib_game(&self) -> Option<&LibGame> {
@@ -228,14 +229,43 @@ impl SwitchStudioApp {
         s
     }
 
-    fn busy(&self) -> bool {
+    pub(super) fn busy(&self) -> bool {
         self.pipeline_running || self.build_running || self.native_job.is_some() || self.romfs.busy()
     }
 
     // ── sidebar ──────────────────────────────────────────────────────────────
 
+    /// the dump's own metadata (title, publisher, version, icon), once read
+    pub(super) fn game_meta(&self, g: &LibGame) -> Option<crate::meta::GameMeta> {
+        self.meta.lock().ok()?.get(g.dump.as_ref()?).cloned().filter(|m| !m.title.is_empty())
+    }
+
+    /// the game's icon as a texture (decoded once)
+    fn game_icon(&mut self, ctx: &egui::Context, g: &LibGame) -> Option<egui::TextureHandle> {
+        let path = self.game_meta(g)?.icon?;
+        if let Some(t) = self.icons.get(&path) {
+            return t.clone();
+        }
+        let tex = image::open(&path).ok().map(|img| {
+            let img = img.into_rgba8();
+            let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
+            ctx.load_texture(path.to_string_lossy(), ci, egui::TextureOptions::LINEAR)
+        });
+        self.icons.insert(path, tex.clone());
+        tex
+    }
+
+    /// the name to show: the game's own title once known, else the file name
+    pub(super) fn display_name(&self, g: &LibGame) -> String {
+        self.game_meta(g).map(|m| m.title).unwrap_or_else(|| g.name.clone())
+    }
+
     pub(super) fn render_library_sidebar(&mut self, ctx: &egui::Context) {
         self.scan_library(false);
+        if std::mem::take(&mut self.meta_wanted) {
+            let dumps = self.library.iter().filter_map(|g| g.dump.clone()).collect();
+            crate::meta::load_all(dumps, self.settings.keys_path.clone(), self.meta.clone(), ctx.clone());
+        }
         egui::SidePanel::left("sidebar")
             .exact_width(300.0)
             .resizable(false)
@@ -304,10 +334,22 @@ impl SwitchStudioApp {
                 let q = self.games_filter.to_lowercase();
                 let bottom_h = 132.0;
                 let mut pick = None;
+                let rows: Vec<(LibGame, String, Option<egui::TextureHandle>)> = self
+                    .library
+                    .clone()
+                    .into_iter()
+                    .filter_map(|g| {
+                        let name = self.display_name(&g);
+                        (q.is_empty() || name.to_lowercase().contains(&q) || g.name.to_lowercase().contains(&q)).then(|| {
+                            let icon = self.game_icon(ui.ctx(), &g);
+                            (g, name, icon)
+                        })
+                    })
+                    .collect();
                 ScrollArea::vertical().id_salt("library").max_height((ui.available_height() - bottom_h).max(80.0)).auto_shrink([false, false]).show(ui, |ui| {
-                    for g in self.library.iter().filter(|g| q.is_empty() || g.name.to_lowercase().contains(&q)) {
+                    for (g, name, icon) in &rows {
                         let sel = self.lib_sel.as_ref() == Some(&g.key());
-                        let (r, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 50.0), egui::Sense::click());
+                        let (r, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 56.0), egui::Sense::click());
                         let p = ui.painter();
                         if sel {
                             p.rect_filled(r, CornerRadius::same(12), ACCENT_CYAN);
@@ -318,16 +360,36 @@ impl SwitchStudioApp {
                             p.rect_filled(r, CornerRadius::same(12), Color32::from_rgb(0x16, 0x20, 0x33));
                         }
                         let (dot, sub) = if g.extracted.is_some() { (if sel { Color32::WHITE } else { ACCENT_GREEN }, "Extracted") } else { (if sel { Color32::WHITE } else { TEXT_MUTED }, "Not imported yet") };
-                        p.circle_filled(egui::pos2(r.left() + 14.0, r.top() + 17.0), 3.5, dot);
+                        // the game's icon, or its initial on a tile while the icon is read
+                        let ir = egui::Rect::from_min_size(egui::pos2(r.left() + 7.0, r.top() + 7.0), Vec2::splat(42.0));
+                        match icon {
+                            Some(t) => {
+                                egui::Image::new((t.id(), ir.size())).corner_radius(CornerRadius::same(9)).paint_at(ui, ir);
+                            }
+                            None => {
+                                ui.painter().rect_filled(ir, CornerRadius::same(9), Color32::from_rgb(0x1B, 0x27, 0x3D));
+                                let ch = name.chars().find(|c| c.is_alphanumeric()).unwrap_or('?').to_uppercase().to_string();
+                                ui.painter().text(ir.center(), egui::Align2::CENTER_CENTER, ch, FontId::new(18.0, egui::FontFamily::Name("bold".into())), TEXT_SECONDARY);
+                            }
+                        }
+                        let p = ui.painter();
+                        p.circle_filled(ir.right_bottom() - Vec2::splat(1.0), 5.0, if sel { ACCENT_CYAN.gamma_multiply(0.95) } else { BG_SIDEBAR });
+                        p.circle_filled(ir.right_bottom() - Vec2::splat(1.0), 3.5, dot);
+                        let tx = r.left() + 60.0;
                         let txt = if sel { Color32::WHITE } else { TEXT_PRIMARY };
-                        let mut job = egui::text::LayoutJob::simple_singleline(g.name.clone(), FontId::new(14.0, egui::FontFamily::Name("bold".into())), txt);
-                        job.wrap = egui::text::TextWrapping::truncate_at_width(r.width() - 36.0);
+                        let mut job = egui::text::LayoutJob::simple_singleline(name.clone(), FontId::new(14.0, egui::FontFamily::Name("bold".into())), txt);
+                        job.wrap = egui::text::TextWrapping::truncate_at_width(r.right() - tx - 8.0);
                         let galley = ui.fonts(|f| f.layout_job(job));
-                        ui.painter().galley(egui::pos2(r.left() + 26.0, r.top() + 7.0), galley, txt);
+                        ui.painter().galley(egui::pos2(tx, r.top() + 9.0), galley, txt);
                         let sub = match g.title_id() { Some(id) => format!("{id}  ·  {sub}"), None => sub.to_string() };
-                        ui.painter().text(egui::pos2(r.left() + 26.0, r.top() + 34.0), egui::Align2::LEFT_CENTER, sub, FontId::proportional(12.0), if sel { Color32::WHITE.gamma_multiply(0.85) } else { TEXT_SECONDARY });
+                        ui.painter().text(egui::pos2(tx, r.top() + 37.0), egui::Align2::LEFT_CENTER, sub, FontId::proportional(12.0), if sel { Color32::WHITE.gamma_multiply(0.85) } else { TEXT_SECONDARY });
+                        if sel && self.lib_scrolled.as_ref() != Some(&g.key()) {
+                            resp.scroll_to_me(Some(Align::Center));
+                            self.lib_scrolled = Some(g.key());
+                        }
                         if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
                             pick = Some(g.key());
+                            self.lib_scrolled = Some(g.key()); // already in view
                         }
                         ui.add_space(2.0);
                     }
@@ -399,8 +461,23 @@ impl SwitchStudioApp {
         let resp = card_frame().inner_margin(Margin::symmetric(26, 20)).show(ui, |ui| {
             ui.set_width(ui.available_width());
             // title and what we know about the game
-            let title = g.as_ref().map(|g| g.name.clone()).or_else(|| self.current_project.as_ref().map(|p| p.name.clone())).unwrap_or_else(|| "No game selected".into());
-            ui.label(bold(&title, 30.0).color(TEXT_PRIMARY));
+            let title = g.as_ref().map(|g| self.display_name(g)).or_else(|| self.current_project.as_ref().map(|p| p.name.clone())).unwrap_or_else(|| "No game selected".into());
+            let gm = g.as_ref().and_then(|g| self.game_meta(g));
+            let icon = g.as_ref().and_then(|g| self.game_icon(ui.ctx(), g));
+            ui.horizontal(|ui| {
+                if let Some(t) = &icon {
+                    ui.add(egui::Image::new((t.id(), Vec2::splat(64.0))).corner_radius(CornerRadius::same(12)));
+                    ui.add_space(6.0);
+                }
+                ui.vertical(|ui| {
+                    ui.label(bold(&title, 30.0).color(TEXT_PRIMARY));
+                    if let Some(m) = &gm {
+                        let line = [m.publisher.clone(), if m.version.is_empty() { String::new() } else { format!("version {}", m.version) }]
+                            .into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join("  ·  ");
+                        ui.label(RichText::new(line).size(14.0).color(ACCENT_CYAN));
+                    }
+                });
+            });
             let mut meta: Vec<String> = Vec::new();
             if let Some(g) = &g {
                 if let Some(id) = g.title_id() {
@@ -453,12 +530,18 @@ impl SwitchStudioApp {
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(10.0, 10.0);
                 // like Dreamcast Studio: Play does every step that is missing (native build), then plays
-                let one_click = !st.playable && st.problem.is_none() && st.romfs && (ng.is_some() || g.as_ref().is_some_and(|g| g.dump.is_some()));
+                let has_dump = g.as_ref().is_some_and(|g| g.dump.is_some());
+                let one_click = !st.playable && st.problem.is_none() && (st.romfs || has_dump) && (ng.is_some() || has_dump);
                 let (label, tip) = if st.playable {
                     ("▶  Play", "Play the native build of the game".to_string())
                 } else if one_click {
-                    ("▶  Make it playable & Play", format!("Builds the native PC game{}, then plays it. The first build takes a while.",
-                        if ng.is_none() { " (after extracting its ExeFS)" } else { "" }))
+                    ("▶  Make it playable & Play", format!("{}Builds the native PC game, then plays it. The first build takes a while.",
+                        match (ng.is_none(), st.romfs) {
+                            (true, false) => "Extracts the game's code and data from the dump, then b",
+                            (false, false) => "Extracts the game's data (RomFS) from the dump, then b",
+                            (true, true) => "Extracts the game's code from the dump, then b",
+                            _ => "B",
+                        }).replace("then bB", "then b"))
                 } else {
                     ("▶  Play", String::new())
                 };
@@ -469,14 +552,7 @@ impl SwitchStudioApp {
                     .on_disabled_hover_text(why)
                     .clicked()
                 {
-                    if st.playable {
-                        if let Some(ng) = &ng {
-                            let r = ng.play_with(self.native_options);
-                            self.after_native_launch(&ng.name, r, false);
-                        }
-                    } else {
-                        self.make_playable_and_play();
-                    }
+                    self.press_play();
                 }
                 let nat_label = if st.native { "🎮  Rebuild native PC game" } else { "🎮  Build native PC game" };
                 if ui
@@ -511,13 +587,28 @@ impl SwitchStudioApp {
                     }
                 }
                 let ex_base = g.as_ref().and_then(|g| g.extracted.clone());
+                let dump = g.as_ref().and_then(|g| g.dump.clone());
+                let (label, tip) = if st.romfs {
+                    ("📦  RomFS extracted", "The game's data is already unpacked: open the Files tab")
+                } else if dump.is_some() {
+                    ("📦  Extract RomFS", "Decrypt the game's data (RomFS) from its dump with your keys, into this game's folder, for the native build")
+                } else {
+                    ("📦  Extract RomFS", "Unpack a RomFS image (the game's data) into this game's folder, for the native build")
+                };
                 if ui
-                    .add_enabled(ex_base.is_some() && !busy, outline("📦  Extract RomFS", ACCENT_CYAN))
-                    .on_hover_text("Unpack the game's RomFS (its data files) into this game's folder, for the native build")
+                    .add_enabled((ex_base.is_some() || dump.is_some()) && !busy, outline(label, ACCENT_CYAN))
+                    .on_hover_text(tip)
                     .on_disabled_hover_text("Import the game first")
                     .clicked()
                 {
-                    if let Some(b) = &ex_base {
+                    if st.romfs {
+                    } else if dump.is_some() {
+                        if let Some(g) = self.ensure_extracted() {
+                            if let (Some(d), Some(b)) = (g.dump.clone(), g.extracted.clone()) {
+                                self.romfs.extract_into(d, &b);
+                            }
+                        }
+                    } else if let Some(b) = &ex_base {
                         self.romfs.for_game(b);
                     }
                     self.page = Page::Romfs;
@@ -590,21 +681,48 @@ impl SwitchStudioApp {
     }
 
     /// one-click Play: extract the ExeFS if needed, build native, and play when the build is done
-    fn make_playable_and_play(&mut self) {
-        let Some(mut g) = self.lib_game().cloned() else { return };
-        if g.extracted.is_none() {
-            let Some(d) = g.dump.clone() else { return };
-            self.load_input_path(d.clone());
-            self.scan_library(true);
-            match self.library.iter().find(|x| x.dump.as_deref() == Some(d.as_path())).cloned() {
-                Some(x) if x.extracted.is_some() => {
-                    self.lib_sel = Some(x.key());
-                    g = x;
-                }
-                _ => return, // load_input_path left its error in the toast
+    /// what the card's Play button does
+    pub(super) fn press_play(&mut self) {
+        let st = self.card_state();
+        if st.playable {
+            if let Some(ng) = self.lib_game().cloned().and_then(|g| self.native_game(&g)) {
+                let r = ng.play_with(self.native_options);
+                self.after_native_launch(&ng.name, r, false);
+            }
+        } else {
+            self.make_playable_and_play();
+        }
+    }
+
+    /// the selected game, with its ExeFS extracted from the dump if it wasn't yet
+    fn ensure_extracted(&mut self) -> Option<LibGame> {
+        let g = self.lib_game().cloned()?;
+        if g.extracted.is_some() {
+            return Some(g);
+        }
+        let d = g.dump.clone()?;
+        self.load_input_path(d.clone());
+        self.scan_library(true);
+        let x = self.library.iter().find(|x| x.dump.as_deref() == Some(d.as_path())).cloned()?;
+        // otherwise load_input_path left its error in the toast
+        x.extracted.as_ref()?;
+        self.lib_sel = Some(x.key());
+        self.card_state = None;
+        Some(x)
+    }
+
+    pub(super) fn make_playable_and_play(&mut self) {
+        let Some(g) = self.ensure_extracted() else { return };
+        let Some(ng) = self.native_game(&g) else { return };
+        // the native build needs the game's data: decrypt it from the dump first
+        if !ng.input.is_file() && !ng.source_data().is_ok_and(|p| p.is_some()) && !ng.ready() {
+            if let (Some(d), Some(root)) = (g.dump.clone(), g.extracted.clone()) {
+                self.play_after_romfs = true;
+                self.romfs.extract_into(d, &root);
+                self.status_toast = Some((format!("{}: extracting the game's data (RomFS) from the dump, then building…", ng.name), false));
+                return;
             }
         }
-        let Some(ng) = self.native_game(&g) else { return };
         self.play_after = Some(ng.input.clone());
         let r = ng.compile(None, self.optimize_native);
         let failed = r.is_err();
@@ -634,6 +752,11 @@ impl SwitchStudioApp {
                 self.native_job = Some(job);
                 if building {
                     self.page = Page::Native;
+                }
+                // an info message from an earlier step (one-click Play) moves on with it; errors stay
+                if self.status_toast.as_ref().is_some_and(|(_, err)| !err) {
+                    let what = if building { "building the native PC game (the Native tab shows its progress)…" } else { "playing. Close the game's window to stop it." };
+                    self.status_toast = Some((format!("{name}: {what}"), false));
                 }
             }
             Err(e) => {

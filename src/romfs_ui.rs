@@ -24,6 +24,10 @@ pub(super) struct Panel {
     error: Option<String>,
     done: bool,
     closing: bool,
+    /// extract as soon as the image is open (the game card's Extract RomFS)
+    auto: bool,
+    /// set when an automatic extraction ends: Some(true) = extracted
+    pub(super) outcome: Option<bool>,
 }
 impl Panel {
     pub(super) fn busy(&self) -> bool {
@@ -36,6 +40,15 @@ impl Panel {
                 ..Default::default()
             };
         }
+    }
+    /// open a dump (or image) and extract it into `root/romfs` without further clicks
+    pub(super) fn extract_into(&mut self, input: PathBuf, root: &Path) {
+        if self.busy() {
+            return;
+        }
+        self.for_game(root);
+        self.auto = true;
+        self.open(input);
     }
     pub(super) fn open(&mut self, path: PathBuf) {
         if self.busy() {
@@ -81,9 +94,25 @@ impl Panel {
             Ok(Ok(img)) => {
                 self.done = self.image.is_some();
                 self.image = Some(img);
+                if self.auto {
+                    if self.done {
+                        self.auto = false;
+                        self.outcome = Some(true);
+                    } else if !self.closing && self.dest.as_ref().is_some_and(|d| d.symlink_metadata().is_err()) {
+                        self.extract();
+                    } else {
+                        self.auto = false;
+                        self.outcome = Some(false);
+                        self.error = Some("A romfs folder already exists here.".into());
+                    }
+                }
             }
             Ok(Err(e)) => self.error = Some(e.to_string()),
             Err(_) => self.error = Some("The RomFS worker stopped unexpectedly.".into()),
+        }
+        if self.error.is_some() && self.auto {
+            self.auto = false;
+            self.outcome = Some(false);
         }
         if self.closing {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
@@ -94,7 +123,7 @@ impl Panel {
             ui,
             "",
             "RomFS Extractor",
-            "Extract a plain Switch RomFS image or the data bundled with a homebrew NRO.",
+            "Extract a game's data from its dump (.xci / .nsp), a plain Switch RomFS image, or a homebrew NRO.",
         );
         let busy = self.busy();
         card_frame().show(ui, |ui| {
@@ -107,7 +136,7 @@ impl Panel {
                     .clicked()
                 {
                     if let Some(path) = rfd::FileDialog::new()
-                        .add_filter("RomFS or homebrew", &["bin", "romfs", "nro", "img"])
+                        .add_filter("Game dump, RomFS or homebrew", &["xci", "nsp", "bin", "romfs", "nro", "img"])
                         .add_filter("All files", &["*"])
                         .pick_file()
                     {
@@ -120,7 +149,7 @@ impl Panel {
                     ui.label("or drop a file here");
                 }
             });
-            ui.small("Protected XCI, NSP and NCA containers cannot be decrypted here.");
+            ui.small("Game dumps are decrypted with your own prod.keys (set in Settings); title.keys beside it is read for eShop titles.");
             if let Some(img) = &self.image {
                 ui.add_space(8.);
                 ui.label(bold(

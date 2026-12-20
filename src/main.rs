@@ -2,6 +2,7 @@ mod lego_city;
 mod botw;
 mod exports;
 mod romfs;
+mod meta;
 mod supertreasure;
 mod native_check;
 mod native;
@@ -138,6 +139,44 @@ fn main() -> eframe::Result<()> {
     }
 
     // --extract <game.xci|nsp> [out dir]: unpack the game's ExeFS without the window
+    if let Some(i) = args.iter().position(|a| a == "--meta") {
+        // the game's own title, publisher, version and icon, from the dump's control data
+        let settings = StudioSettings::load();
+        let res = nx_container::find_keys(&settings.keys_path)
+            .ok_or_else(|| "prod.keys not found (set it in Settings)".to_string())
+            .and_then(|k| nx_container::Keys::load(&k))
+            .and_then(|k| meta::read(std::path::Path::new(args.get(i + 1).map(String::as_str).unwrap_or_default()), &k));
+        match res {
+            Ok(m) => {
+                println!("{}\t{}\t{}\t{}", m.title, m.publisher, m.version, m.icon.map(|p| p.display().to_string()).unwrap_or_else(|| "no icon".into()));
+                std::process::exit(0)
+            }
+            Err(e) => {
+                eprintln!("{e}");
+                std::process::exit(1)
+            }
+        }
+    }
+    if let Some(i) = args.iter().position(|a| a == "--romfs") {
+        // the game's RomFS (its data), decrypted from an .xci / .nsp with the user's keys
+        let dump = std::path::PathBuf::from(args.get(i + 1).cloned().unwrap_or_default());
+        let p = romfs::Progress::default();
+        let res = romfs::Image::open(&dump, &p).and_then(|img| {
+            println!("{}: {} files, {} dirs, {} MB", img.kind, img.files, img.dirs(), img.bytes >> 20);
+            for s in img.sample() {
+                println!("  {}", s.display());
+            }
+            match args.get(i + 2) {
+                Some(out) => img.extract(std::path::Path::new(out), &p).map(|_| println!("extracted to {}", out)),
+                None => Ok(()),
+            }
+        });
+        if let Err(e) = res {
+            eprintln!("{}", e);
+            std::process::exit(1)
+        }
+        std::process::exit(0)
+    }
     if let Some(i) = args.iter().position(|a| a == "--extract") {
         let settings = StudioSettings::load();
         let dump = std::path::PathBuf::from(args.get(i + 1).cloned().unwrap_or_default());

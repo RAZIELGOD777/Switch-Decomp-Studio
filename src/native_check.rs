@@ -255,6 +255,9 @@ impl Game {
     }
     pub fn validate_launch(&self) -> io::Result<()> {
         self.check_files()?;
+        if self.stale() {
+            return Err(io::Error::other("SwitchRecomp was updated since this game was built: rebuild it (Make it playable & Play does it)."));
+        }
         if !self.ready() {
             return Err(io::Error::other("Build with matching RomFS data first."));
         }
@@ -347,6 +350,7 @@ mod tests {
         for name in ["Game", "Game_code.so", "Game_data/romfs/test"] {
             fs::write(g.out.join(name), [1]).unwrap();
         }
+        fs::write(g.out.join("recomp.stamp"), crate::native::recomp_stamp()).unwrap();
         fs::write(data.join("exefs/main"), header).unwrap();
         assert!(g.validate_launch().is_ok());
         header[254] = 2;

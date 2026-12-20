@@ -1630,6 +1630,8 @@ dependencies = [
  "num-traits",
  "png",
  "tiff",
+ "zune-core",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -3073,7 +3075,7 @@ dependencies = [
 
 [[package]]
 name = "switch-decomp-studio"
-version = "1.0.0"
+version = "1.2.0"
 dependencies = [
  "aes",
  "ctr",
@@ -3081,6 +3083,7 @@ dependencies = [
  "eframe",
  "egui",
  "hex",
+ "image",
  "regex",
  "rfd",
  "rustix 1.1.6",

@@ -199,6 +199,16 @@ pub struct SwitchStudioApp {
     card_state: Option<(std::time::Instant, shell::CardState)>,
     /// the game to start once its native build finishes (one-click Play)
     play_after: Option<PathBuf>,
+    /// one-click Play is waiting for the RomFS extraction
+    play_after_romfs: bool,
+    /// each dump's own title, publisher, version and icon (read in the background)
+    meta: crate::meta::Shared,
+    meta_wanted: bool,
+    /// the library row last scrolled into view (a selection made elsewhere scrolls the list to it)
+    lib_scrolled: Option<PathBuf>,
+    shot_said: Option<String>,
+    shot_taken: bool,
+    icons: std::collections::HashMap<PathBuf, Option<egui::TextureHandle>>,
 }
 
 impl SwitchStudioApp {
@@ -257,6 +267,13 @@ impl SwitchStudioApp {
             lib_sel: None,
             card_state: None,
             play_after: None,
+            play_after_romfs: false,
+            meta: Default::default(),
+            meta_wanted: true,
+            lib_scrolled: None,
+            shot_said: None,
+            shot_taken: false,
+            icons: Default::default(),
         };
         if let Ok(p) = std::env::var("SWITCHSTUDIO_PROJECT") {
             app.open_project(Path::new(&p));
@@ -2002,7 +2019,9 @@ impl SwitchStudioApp {
 
 impl SwitchStudioApp {
     /// SWITCHSTUDIO_SHOT=<file.ppm>: picture of the window after a few frames, then quit
-    /// (SWITCHSTUDIO_PAGE=build|decompiler|settings picks the page; SWITCHSTUDIO_FUNC=<name> opens a function)
+    /// (SWITCHSTUDIO_PAGE=build|decompiler|settings picks the page; SWITCHSTUDIO_FUNC=<name> opens a function;
+    /// SWITCHSTUDIO_PLAY=1 presses the game's Play button, prints the studio's messages, and takes the picture once
+    /// everything it started is done, the game included: it waits for the game to quit)
     fn self_shot(&mut self, ctx: &egui::Context) {
         let Ok(out) = std::env::var("SWITCHSTUDIO_SHOT") else { return };
         self.shot_frames += 1;
@@ -2030,9 +2049,26 @@ impl SwitchStudioApp {
             if let Ok(f) = std::env::var("SWITCHSTUDIO_FUNC") {
                 self.open_function_by_name(&f);
             }
+            if std::env::var_os("SWITCHSTUDIO_PLAY").is_some() {
+                self.press_play();
+            }
         }
-        if self.shot_frames == 30 {
+        let playing = std::env::var_os("SWITCHSTUDIO_PLAY").is_some();
+        if playing {
+            if let Some((m, err)) = &self.status_toast {
+                if self.shot_said.as_deref() != Some(m.as_str()) {
+                    eprintln!("{}{m}", if *err { "error: " } else { "" });
+                    self.shot_said = Some(m.clone());
+                }
+            }
+        }
+        let done = !playing || (self.shot_frames > 30 && !self.busy() && !self.play_after_romfs && self.play_after.is_none());
+        if self.shot_frames >= 30 && done && !self.shot_taken {
+            self.shot_taken = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(Default::default()));
+        }
+        if playing {
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
         ctx.request_repaint();
         let shots: Vec<std::sync::Arc<egui::ColorImage>> = ctx.input(|i| {
@@ -2055,6 +2091,16 @@ impl eframe::App for SwitchStudioApp {
         self.poll_build(ctx);
         self.native_tick(ctx);
         self.romfs.tick(ctx);
+        if let Some(ok) = self.romfs.outcome.take() {
+            self.card_state = None;
+            if std::mem::take(&mut self.play_after_romfs) {
+                if ok {
+                    self.make_playable_and_play();
+                } else {
+                    self.status_toast = Some(("Couldn't extract the game's RomFS, so it can't be built and played yet: see the Files tab.".into(), true));
+                }
+            }
+        }
         self.self_shot(ctx);
 
         // Native Drag-and-Drop anywhere on the window

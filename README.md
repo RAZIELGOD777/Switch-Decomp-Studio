@@ -9,14 +9,16 @@ and your own game dumps.
 ## The window
 
 - **Sidebar: your library.** The dumps in your games folder (`.xci` / `.nsp`) and the games you have
-  already extracted. **+ Import game…** takes a dump, `.nso`, `.nro` or `.elf`; the second button takes an
+  already extracted, with each game's own icon and title (read from the dump with your keys, then cached). **+ Import game…** takes a dump, `.nso`, `.nro` or `.elf`; the second button takes an
   extracted game or ExeFS folder. You can also drop any of these on the window.
-- **The game card.** Title ID, dump, modules and Ghidra project, the steps done so far
+- **The game card.** Icon, title, publisher and version, Title ID, dump, modules and Ghidra project, the steps done so far
   (① Imported → ⑧ Native PC build), and every action as a button:
   - **▶ Play** runs the native build. When the game isn't built yet it becomes
-    **▶ Make it playable & Play**: it builds the native PC game, then starts it.
-  - **🎮 Build native PC game**, **⚙ Decompile with Ghidra**, **🐉 Open in Ghidra**, **📦 Extract RomFS**,
-    **📁 Project folder**
+    **▶ Make it playable & Play**: from a bare dump it extracts the code and the data (RomFS), builds the
+    native PC game, then starts it.
+  - **🎮 Build native PC game**, **⚙ Decompile with Ghidra**, **🐉 Open in Ghidra**, **📁 Project folder**
+  - **📦 Extract RomFS** decrypts the game's data straight from its `.xci` / `.nsp` with your keys, into the
+    game's folder, where the native build finds it.
   - **Build for Linux ▾** / **Build for Windows ▾** (from C, C++ or Rust), **C → C++**, **C → Rust**
 - **Tabs:** Functions & C (code browser with syntax colouring and notes), Files (RomFS extractor),
   Builds (what compiled, and the error for each function that didn't), Native (launch options and
@@ -39,7 +41,7 @@ for studying the game; it is not a playable port.
 ## Native Play (experimental)
 
 Native PC builds use SwitchRecomp, which is installed separately in
-`~/.local/share/switch-decomp-studio/SwitchRecomp`. A game also needs its RomFS (Extract RomFS).
+`~/.local/share/switch-decomp-studio/SwitchRecomp`. A game also needs its RomFS, which Extract RomFS (or one-click Play) takes from the dump.
 Compatibility varies by game; LEGO City Undercover, Breath of the Wild and Captain Toad (SuperTreasure)
 have their own support on the Native tab.
 
@@ -53,6 +55,8 @@ Command line:
 
 ```
 switch-decomp-studio --extract <game.xci|nsp> [out]                 # unpack the code only
+switch-decomp-studio --romfs <game.xci|nsp> [out]                   # list (or unpack) the game's data
+switch-decomp-studio --meta <game.xci|nsp>                          # title, publisher, version, icon
 switch-decomp-studio --build[-cpp|-rust] <project folder> [windows] # rebuild the decompiled C
 ```
 

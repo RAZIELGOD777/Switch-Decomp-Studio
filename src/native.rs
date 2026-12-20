@@ -6,6 +6,36 @@ use std::{
     process::{Child, Command},
 };
 
+/// what a build's translated code depends on in SwitchRecomp: the CPU helpers compiled into every game's code and
+/// the translator. when one changes (a fix in cpu_helpers.c, say) a game built before has the old code in
+/// Game_code.so, which a runtime refresh doesn't reach: it has to be rebuilt. "" when SwitchRecomp isn't installed
+pub fn recomp_stamp() -> String {
+    let t = tools();
+    let mut out = String::new();
+    for f in ["runtime/cpu.h", "runtime/cpu_helpers.c", "codegen.py", "a64.py"] {
+        let Ok(m) = t.join(f).metadata() else { return String::new() };
+        let secs = m.modified().ok().and_then(|x| x.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0);
+        out.push_str(&format!("{f} {} {secs}\n", m.len()));
+    }
+    out
+}
+
+/// a built game's executable is a copy of SwitchRecomp's runtime (the game's code is in Game_code.so): when the
+/// installed runtime has changed since the game was built (a fix), Play uses the new one without a rebuild
+pub fn refresh_runtime(game: &Path) {
+    let rt = tools().join("bin/runtime_linux_x11");
+    let (Ok(a), Ok(b)) = (fs::read(&rt), fs::read(game)) else { return };
+    if a == b || a.len() < 1 << 20 {
+        return;
+    }
+    let tmp = game.with_file_name(".Game.new");
+    if fs::copy(&rt, &tmp).is_ok() {
+        let _ = fs::rename(&tmp, game);
+    } else {
+        let _ = fs::remove_file(&tmp);
+    }
+}
+
 pub fn tools() -> PathBuf {
     dirs_next::home_dir()
         .unwrap_or_default()
@@ -188,9 +218,15 @@ impl Game {
     pub fn ready(&self) -> bool {
         self.ready_with(&self.profile())
     }
+    /// built with an older SwitchRecomp translator or CPU helpers: rebuild before playing
+    pub fn stale(&self) -> bool {
+        let cur = recomp_stamp();
+        !cur.is_empty() && self.built() && fs::read_to_string(self.out.join("recomp.stamp")).ok().as_deref() != Some(cur.as_str())
+    }
     pub fn ready_with(&self, profile: &crate::native_check::Profile) -> bool {
         profile.problem.is_none()
             && self.built()
+            && !self.stale()
             && (self.input.is_file()
                 || self.raw_data(profile)
                 || profile
@@ -276,6 +312,7 @@ impl Game {
         }
         let guard = reserve(&self.out)?;
         self.validate_launch()?;
+        refresh_runtime(&self.out.join("Game"));
         let mut cmd = Command::new(self.out.join("Game").canonicalize()?);
         settings.apply(&mut cmd);
         Running::locked(Task::Play(self.clone()), cmd, "play.log", guard)
@@ -368,6 +405,7 @@ impl Running {
                 ));
             }
             fs::remove_file(game.out.join("building"))?;
+            let _ = fs::write(game.out.join("recomp.stamp"), recomp_stamp());
             Ok(Some(format!(
                 "{} built. {}",
                 name,
@@ -493,9 +531,17 @@ mod tests {
         for file in ["Game", "Game_code.so"] {
             fs::write(game.out.join(file), b"fixture").unwrap();
         }
+        fs::write(game.out.join("recomp.stamp"), recomp_stamp()).unwrap();
         assert!(game.built() && !game.ready());
         fs::write(data.join("asset"), b"data").unwrap();
         assert!(game.ready());
+        // built with another SwitchRecomp translator: not ready until rebuilt
+        if !recomp_stamp().is_empty() {
+            fs::write(game.out.join("recomp.stamp"), "older").unwrap();
+            assert!(game.stale() && !game.ready());
+            fs::write(game.out.join("recomp.stamp"), recomp_stamp()).unwrap();
+            assert!(game.ready());
+        }
         let mut meta = [0; 128];
         meta[..4].copy_from_slice(b"META");
         meta[12] = 4;
