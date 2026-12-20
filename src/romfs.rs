@@ -1,4 +1,5 @@
-//! Read-only Switch RomFS reader for plain images and homebrew NRO assets.
+//! Read-only Switch RomFS reader for plain images, homebrew NRO assets and game dumps (.xci / .nsp, decrypted
+//! on the fly with the user's keys).
 use rustix::fs::{renameat_with, RenameFlags, CWD};
 use std::{
     collections::HashSet,
@@ -19,6 +20,24 @@ fn u64_at(b: &[u8], p: usize) -> u64 {
     u64::from_le_bytes(b[p..p + 8].try_into().unwrap())
 }
 const END: u32 = u32::MAX;
+
+/// Where the image's bytes come from: a plain file, or a dump's RomFS decrypted on the fly
+pub trait Src: Send + Sync {
+    fn pread(&self, buf: &mut [u8], off: u64) -> Result<()>;
+}
+impl Src for File {
+    fn pread(&self, buf: &mut [u8], off: u64) -> Result<()> {
+        FileExt::read_exact_at(self, buf, off)
+    }
+}
+impl Src for crate::nx_container::RomfsReader {
+    fn pread(&self, buf: &mut [u8], off: u64) -> Result<()> {
+        self.read_at(buf, off)
+    }
+}
+fn is_dump(path: &Path) -> bool {
+    crate::nx_container::is_container(path)
+}
 
 #[derive(Default)]
 pub struct Progress {
@@ -54,9 +73,9 @@ impl Region {
             len,
         })
     }
-    fn read<const N: usize>(self, f: &File, off: u64) -> Result<[u8; N]> {
+    fn read<const N: usize>(self, f: &dyn Src, off: u64) -> Result<[u8; N]> {
         let mut buf = [0; N];
-        f.read_exact_at(&mut buf, self.part(off, N as u64)?.start)?;
+        f.pread(&mut buf, self.part(off, N as u64)?.start)?;
         Ok(buf)
     }
     fn intersects(self, b: Self) -> bool {
@@ -65,12 +84,12 @@ impl Region {
             && self.start < b.start + b.len
             && b.start < self.start + self.len
     }
-    fn name(self, f: &File, off: u64, len: u32) -> Result<String> {
+    fn name(self, f: &dyn Src, off: u64, len: u32) -> Result<String> {
         if len == 0 || len > 255 {
             return Err(bad("Invalid RomFS name length."));
         }
         let mut bytes = vec![0; len as usize];
-        f.read_exact_at(&mut bytes, self.part(off, len as u64)?.start)?;
+        f.pread(&mut bytes, self.part(off, len as u64)?.start)?;
         let name = String::from_utf8(bytes).map_err(|_| bad("Invalid UTF-8 filename."))?;
         if name == "." || name == ".." || name.contains(['/', '\\', '\0']) {
             return Err(bad("Unsafe path component in RomFS."));
@@ -93,8 +112,8 @@ fn locate(f: &File, path: &Path) -> Result<(Region, &'static str)> {
         .unwrap_or_default()
         .to_string_lossy()
         .to_ascii_lowercase();
-    if matches!(ext.as_str(), "xci" | "nsp" | "nca" | "nsz" | "xcz") {
-        return Err(bad("This is a game container. Choose a plain RomFS image or an NRO with embedded data. This tool does not decrypt game containers."));
+    if matches!(ext.as_str(), "nca" | "nsz" | "xcz") {
+        return Err(bad("Compressed dumps and loose NCAs are not supported: choose the .xci / .nsp, or a plain RomFS image."));
     }
     let h = whole.read::<0x20>(f, 0)?;
     if u64_at(&h, 0) == 0x50 {
@@ -138,7 +157,8 @@ struct Entry {
     data: Option<Region>,
 }
 pub struct Image {
-    file: File,
+    file: File, // the input as chosen: checked for changes before extracting
+    src: Box<dyn Src>,
     meta: fs::Metadata,
     entries: Vec<Entry>,
     pub kind: &'static str,
@@ -167,8 +187,16 @@ impl Image {
         }
         let file = File::open(path)?;
         let meta = file.metadata()?;
-        let (image, kind) = locate(&file, path)?;
-        let h = image.read::<0x50>(&file, 0)?;
+        let (src, image, kind): (Box<dyn Src>, Region, &'static str) = if is_dump(path) {
+            let r = crate::nx_container::open_romfs_with_settings(path).map_err(bad)?;
+            let len = r.size;
+            (Box::new(r), Region { start: 0, len }, "Game dump · RomFS decrypted with your keys")
+        } else {
+            let (image, kind) = locate(&file, path)?;
+            (Box::new(file.try_clone()?), image, kind)
+        };
+        let src_ref: &dyn Src = &*src;
+        let h = image.read::<0x50>(src_ref, 0)?;
         if u64_at(&h, 0) != 80 {
             return Err(bad("Invalid RomFS header."));
         }
@@ -186,7 +214,7 @@ impl Image {
             return Err(bad("Invalid RomFS data offset."));
         }
         let data = image.part(origin, image.len - origin)?;
-        let root = dirs.read::<24>(&file, 0)?;
+        let root = dirs.read::<24>(src_ref, 0)?;
         if u32_at(&root, 20) != 0 || u32_at(&root, 4) != END {
             return Err(bad("Invalid RomFS root."));
         }
@@ -208,23 +236,23 @@ impl Image {
                         return Err(bad("Invalid or cyclic RomFS entry."));
                     }
                     let off = index as u64;
-                    let common = table.read::<8>(&file, off)?;
+                    let common = table.read::<8>(src_ref, off)?;
                     if u32_at(&common, 0) != parent {
                         return Err(bad("Incorrect RomFS parent."));
                     }
                     let (name, region, children) = if is_file {
-                        let e = table.read::<32>(&file, off)?;
+                        let e = table.read::<32>(src_ref, off)?;
                         let r = data.part(u64_at(&e, 8), u64_at(&e, 16))?;
                         if tables.iter().any(|t| t.intersects(r)) || r.len > image.len - total {
                             return Err(bad("Invalid RomFS file extent."));
                         }
                         count += 1;
                         total += r.len;
-                        (table.name(&file, off + 32, u32_at(&e, 28))?, Some(r), None)
+                        (table.name(src_ref, off + 32, u32_at(&e, 28))?, Some(r), None)
                     } else {
-                        let e = table.read::<24>(&file, off)?;
+                        let e = table.read::<24>(src_ref, off)?;
                         (
-                            table.name(&file, off + 24, u32_at(&e, 20))?,
+                            table.name(src_ref, off + 24, u32_at(&e, 20))?,
                             None,
                             Some((u32_at(&e, 8), u32_at(&e, 12))),
                         )
@@ -253,6 +281,7 @@ impl Image {
         }
         Ok(Self {
             file,
+            src,
             meta,
             entries,
             kind,
@@ -300,7 +329,7 @@ impl Image {
             while cursor < r.len {
                 p.check()?;
                 let n = (r.len - cursor).min(buf.len() as u64) as usize;
-                self.file.read_exact_at(&mut buf[..n], r.start + cursor)?;
+                self.src.pread(&mut buf[..n], r.start + cursor)?;
                 out.write_all(&buf[..n])?;
                 cursor += n as u64;
                 p.bytes.fetch_add(n as u64, Relaxed);

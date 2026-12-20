@@ -453,12 +453,18 @@ impl SwitchStudioApp {
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(10.0, 10.0);
                 // like Dreamcast Studio: Play does every step that is missing (native build), then plays
-                let one_click = !st.playable && st.problem.is_none() && st.romfs && (ng.is_some() || g.as_ref().is_some_and(|g| g.dump.is_some()));
+                let has_dump = g.as_ref().is_some_and(|g| g.dump.is_some());
+                let one_click = !st.playable && st.problem.is_none() && (st.romfs || has_dump) && (ng.is_some() || has_dump);
                 let (label, tip) = if st.playable {
                     ("▶  Play", "Play the native build of the game".to_string())
                 } else if one_click {
-                    ("▶  Make it playable & Play", format!("Builds the native PC game{}, then plays it. The first build takes a while.",
-                        if ng.is_none() { " (after extracting its ExeFS)" } else { "" }))
+                    ("▶  Make it playable & Play", format!("{}Builds the native PC game, then plays it. The first build takes a while.",
+                        match (ng.is_none(), st.romfs) {
+                            (true, false) => "Extracts the game's code and data from the dump, then b",
+                            (false, false) => "Extracts the game's data (RomFS) from the dump, then b",
+                            (true, true) => "Extracts the game's code from the dump, then b",
+                            _ => "B",
+                        }).replace("then bB", "then b"))
                 } else {
                     ("▶  Play", String::new())
                 };
@@ -511,13 +517,28 @@ impl SwitchStudioApp {
                     }
                 }
                 let ex_base = g.as_ref().and_then(|g| g.extracted.clone());
+                let dump = g.as_ref().and_then(|g| g.dump.clone());
+                let (label, tip) = if st.romfs {
+                    ("📦  RomFS extracted", "The game's data is already unpacked: open the Files tab")
+                } else if dump.is_some() {
+                    ("📦  Extract RomFS", "Decrypt the game's data (RomFS) from its dump with your keys, into this game's folder, for the native build")
+                } else {
+                    ("📦  Extract RomFS", "Unpack a RomFS image (the game's data) into this game's folder, for the native build")
+                };
                 if ui
-                    .add_enabled(ex_base.is_some() && !busy, outline("📦  Extract RomFS", ACCENT_CYAN))
-                    .on_hover_text("Unpack the game's RomFS (its data files) into this game's folder, for the native build")
+                    .add_enabled((ex_base.is_some() || dump.is_some()) && !busy, outline(label, ACCENT_CYAN))
+                    .on_hover_text(tip)
                     .on_disabled_hover_text("Import the game first")
                     .clicked()
                 {
-                    if let Some(b) = &ex_base {
+                    if st.romfs {
+                    } else if dump.is_some() {
+                        if let Some(g) = self.ensure_extracted() {
+                            if let (Some(d), Some(b)) = (g.dump.clone(), g.extracted.clone()) {
+                                self.romfs.extract_into(d, &b);
+                            }
+                        }
+                    } else if let Some(b) = &ex_base {
                         self.romfs.for_game(b);
                     }
                     self.page = Page::Romfs;
@@ -590,21 +611,35 @@ impl SwitchStudioApp {
     }
 
     /// one-click Play: extract the ExeFS if needed, build native, and play when the build is done
-    fn make_playable_and_play(&mut self) {
-        let Some(mut g) = self.lib_game().cloned() else { return };
-        if g.extracted.is_none() {
-            let Some(d) = g.dump.clone() else { return };
-            self.load_input_path(d.clone());
-            self.scan_library(true);
-            match self.library.iter().find(|x| x.dump.as_deref() == Some(d.as_path())).cloned() {
-                Some(x) if x.extracted.is_some() => {
-                    self.lib_sel = Some(x.key());
-                    g = x;
-                }
-                _ => return, // load_input_path left its error in the toast
+    /// the selected game, with its ExeFS extracted from the dump if it wasn't yet
+    fn ensure_extracted(&mut self) -> Option<LibGame> {
+        let g = self.lib_game().cloned()?;
+        if g.extracted.is_some() {
+            return Some(g);
+        }
+        let d = g.dump.clone()?;
+        self.load_input_path(d.clone());
+        self.scan_library(true);
+        let x = self.library.iter().find(|x| x.dump.as_deref() == Some(d.as_path())).cloned()?;
+        // otherwise load_input_path left its error in the toast
+        x.extracted.as_ref()?;
+        self.lib_sel = Some(x.key());
+        self.card_state = None;
+        Some(x)
+    }
+
+    pub(super) fn make_playable_and_play(&mut self) {
+        let Some(g) = self.ensure_extracted() else { return };
+        let Some(ng) = self.native_game(&g) else { return };
+        // the native build needs the game's data: decrypt it from the dump first
+        if !ng.input.is_file() && !ng.source_data().is_ok_and(|p| p.is_some()) && !ng.ready() {
+            if let (Some(d), Some(root)) = (g.dump.clone(), g.extracted.clone()) {
+                self.play_after_romfs = true;
+                self.romfs.extract_into(d, &root);
+                self.status_toast = Some((format!("{}: extracting the game's data (RomFS) from the dump, then building…", ng.name), false));
+                return;
             }
         }
-        let Some(ng) = self.native_game(&g) else { return };
         self.play_after = Some(ng.input.clone());
         let r = ng.compile(None, self.optimize_native);
         let failed = r.is_err();

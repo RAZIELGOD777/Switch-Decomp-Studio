@@ -3,6 +3,7 @@
 //! A dump holds NCA archives encrypted with the console's keys. With the user's own prod.keys we decrypt the
 //! program NCA's ExeFS (main, main.npdm, rtld, sdk, subsdk*) to a folder the rest of the studio already reads.
 //! No keys ship with the studio: it looks for the user's prod.keys (and title.keys for eShop titles).
+//! The program NCA's RomFS (the game's data) is read in place: `RomfsReader` decrypts any range on demand.
 
 use aes::cipher::{generic_array::GenericArray, BlockDecrypt, KeyInit, KeyIvInit, StreamCipher};
 use aes::Aes128;
@@ -186,6 +187,7 @@ struct Section {
     crypt: u8,   // 1 none, 2 XTS, 3 CTR, 4 BKTR
     ctr_hi: [u8; 8],
     pfs0_offset: u64, // within the section
+    romfs: Option<(u64, u64)>, // RomFS (IVFC): the data level's offset within the section, and its size
 }
 
 struct Nca {
@@ -237,7 +239,11 @@ fn open_nca(f: &mut File, at: u64, keys: &Keys, tickets: &HashMap<[u8; 16], [u8;
         }
         // hierarchical SHA-256 (PFS0): the data layer's offset follows the hash table
         let pfs0_offset = if fh[3] == 2 { u64le(fh, 0x08 + 0x28 + 0x10) } else { 0 };
-        sections.push(Section { start: at + s, end: at + en, fs_type: fh[2], crypt: fh[4], ctr_hi, pfs0_offset });
+        // hierarchical integrity (RomFS): IVFC header at 0x08, six levels of 0x18 bytes from 0x18; the last is the data
+        let romfs = (fh[2] == 0 && fh[3] == 3 && &fh[0x08..0x0C] == b"IVFC")
+            .then(|| (u64le(fh, 0x18 + 5 * 0x18), u64le(fh, 0x18 + 5 * 0x18 + 8)))
+            .filter(|&(o, n)| n > 0 && o + n <= en - s);
+        sections.push(Section { start: at + s, end: at + en, fs_type: fh[2], crypt: fh[4], ctr_hi, pfs0_offset, romfs });
     }
     Ok(Nca { content_type, title_id: u64le(&hdr, 0x210), key, sections })
 }
@@ -351,6 +357,101 @@ pub fn extract_exefs(dump: &Path, keys: &Keys, out_root: &Path) -> Result<Extrac
     Ok(Extracted { exefs_dir: dir, title_id, files })
 }
 
+// ---------------------------------------------------------------- RomFS
+
+/// The game's RomFS inside a dump, decrypted on the fly: reads are positional, like a plain image file.
+pub struct RomfsReader {
+    file: File,
+    key: [u8; 16],
+    ctr_hi: [u8; 8],
+    crypt: u8,
+    nca_start: u64,
+    data_start: u64, // absolute in the dump
+    file_len: u64,
+    pub size: u64,
+}
+
+impl RomfsReader {
+    pub fn read_at(&self, buf: &mut [u8], off: u64) -> std::io::Result<()> {
+        use std::os::unix::fs::FileExt;
+        if off.checked_add(buf.len() as u64).is_none_or(|e| e > self.size) {
+            return Err(std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "read past the end of the RomFS"));
+        }
+        let at = self.data_start + off;
+        let a = at & !0xF;
+        let pad = (at - a) as usize;
+        let n = (pad + buf.len() + 15) & !15;
+        let mut b = vec![0u8; n];
+        // the 16-byte rounding may pass the end of the file (a trimmed dump): only the asked bytes must exist
+        let have = self.file_len.saturating_sub(a).min(n as u64) as usize;
+        if have < pad + buf.len() {
+            return Err(std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "the dump is shorter than its RomFS (bad trim?)"));
+        }
+        self.file.read_exact_at(&mut b[..have], a)?;
+        if self.crypt != 1 {
+            let mut iv = [0u8; 16];
+            iv[..8].copy_from_slice(&self.ctr_hi);
+            iv[8..].copy_from_slice(&((a - self.nca_start) >> 4).to_be_bytes());
+            let mut c = Aes128Ctr::new(GenericArray::from_slice(&self.key), GenericArray::from_slice(&iv));
+            c.apply_keystream(&mut b);
+        }
+        buf.copy_from_slice(&b[pad..pad + buf.len()]);
+        Ok(())
+    }
+}
+
+/// The largest RomFS of the dump's program NCAs (the game's own data), ready to read.
+pub fn open_romfs(dump: &Path, keys: &Keys) -> Result<RomfsReader, String> {
+    let mut f = File::open(dump).map_err(|e| format!("Cannot open {}: {}", dump.display(), e))?;
+    let (ncas, tickets) = list_ncas(&mut f, dump)?;
+    let mut errors = Vec::new();
+    let mut best: Option<RomfsReader> = None;
+    for e in &ncas {
+        if e.name.ends_with(".ncz") {
+            errors.push(format!("{}: compressed NCZ is not supported", e.name));
+            continue;
+        }
+        let nca = match open_nca(&mut f, e.offset, keys, &tickets) {
+            Ok(n) => n,
+            Err(err) => {
+                errors.push(format!("{}: {}", e.name, err));
+                continue;
+            }
+        };
+        if nca.content_type != 0 {
+            continue;
+        }
+        for sec in nca.sections.iter().filter(|s| s.fs_type == 0) {
+            let Some((off, size)) = sec.romfs else { continue };
+            if !matches!(sec.crypt, 1 | 3) {
+                errors.push(format!("{}: RomFS encryption type {} is not supported (an update patch?)", e.name, sec.crypt));
+                continue;
+            }
+            if best.as_ref().is_none_or(|b| size > b.size) {
+                let file = File::open(dump).map_err(|err| err.to_string())?;
+                let file_len = file.metadata().map_err(|err| err.to_string())?.len();
+                best = Some(RomfsReader { file, key: nca.key, ctr_hi: sec.ctr_hi, crypt: sec.crypt, nca_start: e.offset, data_start: sec.start + off, file_len, size });
+            }
+        }
+    }
+    let r = best.ok_or_else(|| if errors.is_empty() { "This dump has no program RomFS".to_string() } else { errors.join("\n") })?;
+    // a RomFS starts with its 0x50-byte header size: anything else means the key was wrong
+    let mut h = [0u8; 8];
+    r.read_at(&mut h, 0).map_err(|e| e.to_string())?;
+    if u64::from_le_bytes(h) != 0x50 {
+        return Err("The RomFS did not decrypt (wrong or missing key in prod.keys / title.keys)".into());
+    }
+    Ok(r)
+}
+
+/// open_romfs with the keys from Settings
+pub fn open_romfs_with_settings(dump: &Path) -> Result<RomfsReader, String> {
+    let settings = crate::config::StudioSettings::load();
+    let k = find_keys(&settings.keys_path)
+        .ok_or("prod.keys not found: set its location in Settings (your own keys, dumped from your Switch)")?;
+    open_romfs(dump, &Keys::load(&k)?)
+}
+
 /// Decrypted bytes `off` into a section of the NCA starting at `nca_start`.
 fn read_sec(nca: &Nca, f: &mut File, nca_start: u64, sec: &Section, off: u64, len: usize) -> Result<Vec<u8>, String> {
     let a = off & !0xF;
@@ -373,4 +474,33 @@ fn read_sec(nca: &Nca, f: &mut File, nca_start: u64, sec: &Section, off: u64, le
         t => return Err(format!("NCA section encryption type {} is not supported", t)),
     }
     Ok(b[pad..pad + len].to_vec())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn romfs_reads_any_range_of_ctr_data() {
+        // an "NCA" at 0x40 in the file whose section data starts at 0x240, encrypted like a real one
+        let (key, ctr_hi, nca_start, data_start) = ([7u8; 16], [1, 2, 3, 4, 5, 6, 7, 8], 0x40u64, 0x240u64);
+        let plain: Vec<u8> = (0..5000u32).map(|i| (i * 31 % 251) as u8).collect();
+        let mut enc = plain.clone();
+        let mut iv = [0u8; 16];
+        iv[..8].copy_from_slice(&ctr_hi);
+        iv[8..].copy_from_slice(&((data_start - nca_start) >> 4).to_be_bytes());
+        Aes128Ctr::new(GenericArray::from_slice(&key), GenericArray::from_slice(&iv)).apply_keystream(&mut enc);
+        let mut file = vec![0xAAu8; data_start as usize];
+        file.extend(&enc);
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("dump");
+        fs::write(&p, &file).unwrap();
+        let r = RomfsReader { file: File::open(&p).unwrap(), key, ctr_hi, crypt: 3, nca_start, data_start, file_len: file.len() as u64, size: plain.len() as u64 };
+        for (off, len) in [(0, 16), (3, 1), (15, 2), (17, 1000), (4093, 7), (4990, 10)] {
+            let mut b = vec![0u8; len];
+            r.read_at(&mut b, off as u64).unwrap();
+            assert_eq!(b, plain[off..off + len], "range {off}+{len}");
+        }
+        assert!(r.read_at(&mut [0u8; 2], 4999).is_err());
+    }
 }

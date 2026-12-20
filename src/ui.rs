@@ -199,6 +199,8 @@ pub struct SwitchStudioApp {
     card_state: Option<(std::time::Instant, shell::CardState)>,
     /// the game to start once its native build finishes (one-click Play)
     play_after: Option<PathBuf>,
+    /// one-click Play is waiting for the RomFS extraction
+    play_after_romfs: bool,
 }
 
 impl SwitchStudioApp {
@@ -257,6 +259,7 @@ impl SwitchStudioApp {
             lib_sel: None,
             card_state: None,
             play_after: None,
+            play_after_romfs: false,
         };
         if let Ok(p) = std::env::var("SWITCHSTUDIO_PROJECT") {
             app.open_project(Path::new(&p));
@@ -2055,6 +2058,16 @@ impl eframe::App for SwitchStudioApp {
         self.poll_build(ctx);
         self.native_tick(ctx);
         self.romfs.tick(ctx);
+        if let Some(ok) = self.romfs.outcome.take() {
+            self.card_state = None;
+            if std::mem::take(&mut self.play_after_romfs) {
+                if ok {
+                    self.make_playable_and_play();
+                } else {
+                    self.status_toast = Some(("Couldn't extract the game's RomFS, so it can't be built and played yet: see the Files tab.".into(), true));
+                }
+            }
+        }
         self.self_shot(ctx);
 
         // Native Drag-and-Drop anywhere on the window

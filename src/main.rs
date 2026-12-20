@@ -138,6 +138,26 @@ fn main() -> eframe::Result<()> {
     }
 
     // --extract <game.xci|nsp> [out dir]: unpack the game's ExeFS without the window
+    if let Some(i) = args.iter().position(|a| a == "--romfs") {
+        // the game's RomFS (its data), decrypted from an .xci / .nsp with the user's keys
+        let dump = std::path::PathBuf::from(args.get(i + 1).cloned().unwrap_or_default());
+        let p = romfs::Progress::default();
+        let res = romfs::Image::open(&dump, &p).and_then(|img| {
+            println!("{}: {} files, {} dirs, {} MB", img.kind, img.files, img.dirs(), img.bytes >> 20);
+            for s in img.sample() {
+                println!("  {}", s.display());
+            }
+            match args.get(i + 2) {
+                Some(out) => img.extract(std::path::Path::new(out), &p).map(|_| println!("extracted to {}", out)),
+                None => Ok(()),
+            }
+        });
+        if let Err(e) = res {
+            eprintln!("{}", e);
+            std::process::exit(1)
+        }
+        std::process::exit(0)
+    }
     if let Some(i) = args.iter().position(|a| a == "--extract") {
         let settings = StudioSettings::load();
         let dump = std::path::PathBuf::from(args.get(i + 1).cloned().unwrap_or_default());
